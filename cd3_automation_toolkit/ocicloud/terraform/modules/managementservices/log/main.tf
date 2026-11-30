@@ -22,6 +22,7 @@ resource "oci_logging_log" "log" {
       resource    = var.source_resource
       service     = var.source_service
       source_type = var.source_type
+      parameters  = var.source_parameters
     }
 
     #Optional

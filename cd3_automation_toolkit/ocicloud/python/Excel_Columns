@@ -330,6 +330,16 @@
         "Shape Name" : "shape",
         "users_variable_name" : "users_variable_name",
         "users_variable_value" : "users_variable_value"
+    },
+    "Logging": {
+        "Log Display Name": "display_name",
+        "Log Group Name": "log_group_id",
+        "Is Enabled": "is_enabled",
+        "Retention Duration (Days)": "retention_duration",
+        "Source Resource Name": "configuration.source.resource",
+        "Log Category": "configuration.source.category",
+        "Log Service": "configuration.source.service",
+        "Description": "description",
+        "Capture Filter": "configuration.source.parameters.capture_filter"
     }
-
 }

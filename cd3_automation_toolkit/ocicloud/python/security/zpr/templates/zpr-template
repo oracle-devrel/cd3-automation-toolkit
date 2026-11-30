@@ -1,0 +1,35 @@
+{% if count == 0 %}
+# Copyright (c) 2026, Oracle and/or its affiliates. All rights reserved.
+# Licensed under the Universal Permissive License v 1.0 as shown at https://oss.oracle.com/licenses/upl.
+#
+############################
+# Security
+# Create ZPR Namespaces and Attributes
+# Sample import commands:
+# terraform import "module.zpr-namespaces[\"<<namespace terraform variable name>>\"].oci_security_attribute_security_attribute_namespace.zpr_security_attribute_namespace" <<namespace ocid>>
+# terraform import "module.zpr-attributes[\"<<attribute terraform variable name>>\"].oci_security_attribute_security_attribute.zpr_security_attribute" <<attribute import id>>
+############################
+
+zpr_namespaces = {
+    ##Add New ZPR Namespaces for {{ region|lower }} here##
+}
+
+zpr_attributes = {
+    ##Add New ZPR Attributes for {{ region|lower }} here##
+}
+{% elif resource_type == "namespace" %}
+
+    {{ namespace_tf_name }} = {
+            compartment_id = "{{ compartment_tf_name }}"
+            description    = "{{ namespace_description }}"
+            name           = "{{ namespace_name }}"
+    },
+{% elif resource_type == "attribute" %}
+
+    {{ attribute_tf_name }} = {
+            name                            = "{{ attribute_name }}"
+            description                     = "{{ attribute_description }}"
+            security_attribute_namespace_id = "{{ namespace_tf_name }}"
+            validator_values                = [{% for value in validator_values %}"{{ value }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+    },
+{% endif %}

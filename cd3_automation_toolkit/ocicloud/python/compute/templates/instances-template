@@ -316,6 +316,11 @@ instances = {
             are_legacy_imds_endpoints_disabled = {{ are_legacy_imds_endpoints_disabled }}
             {% endif %}
 
+
+            {% if licensing_configs %}
+            licensing_configs = ["{{ licensing_configs.upper() }}"]
+            {% endif %}
+
             {% if boot_volume_type %}
             boot_volume_type = "{{ boot_volume_type }}"
             {% endif %}
@@ -440,8 +445,8 @@ instances = {
             {% endfor %}
             }
             {% endif %}
-           {% endif %}
-                {% if freeform_tags and freeform_tags != 'nan' and freeform_tags != '' and freeform_tags != [['nan']] %}
+        {% endif %}
+        {% if freeform_tags and freeform_tags != 'nan' and freeform_tags != '' and freeform_tags != [['nan']] %}
                     {% if freeform_tags[0] %}
             freeform_tags = {
                         {% for tags in freeform_tags %}
@@ -453,7 +458,20 @@ instances = {
                         {% endfor %}
                         }
                     {% endif %}
+        {% endif %}
+        {% if security_attributes and security_attributes != 'nan' and security_attributes != '' and security_attributes != [['nan']] %}
+          {% if security_attributes[0] %}
+            security_attributes = {
+            {% for tags in security_attributes  %}
+                {% if not loop.last %}
+                    "{{ tags[0]  }}"= "{{ tags[1] }}" ,
+                {% else %}
+                    "{{ tags[0]  }}"= "{{ tags[1] }}"
                 {% endif %}
+            {% endfor %}
+            }
+          {% endif %}
+        {% endif %}
         {#  ###Section for adding Defined and Freeform Tags ends here###  #}
 
     },

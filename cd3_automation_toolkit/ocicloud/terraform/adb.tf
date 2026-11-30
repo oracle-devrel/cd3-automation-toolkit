@@ -107,6 +107,7 @@ module "adb" {
   refreshable_mode                       = each.value.refreshable_mode != null ? each.value.refreshable_mode : null
   remote_disaster_recovery_type          = each.value.remote_disaster_recovery_type != null ? each.value.remote_disaster_recovery_type : null
   time_of_auto_refresh_start             = each.value.time_of_auto_refresh_start != null ? each.value.time_of_auto_refresh_start : null
+  security_attributes                    = each.value.security_attributes
   timestamp                              = each.value.timestamp != null ? each.value.timestamp : null
   use_latest_available_backup_time_stamp = each.value.use_latest_available_backup_time_stamp != null ? each.value.use_latest_available_backup_time_stamp : null
   whitelisted_ips                        = each.value.whitelisted_ips != null ? each.value.whitelisted_ips : null

@@ -3,4 +3,4 @@
 from .cloudguard import *
 from .keyvault import *
 from .firewall import *
-
+from .zpr import *

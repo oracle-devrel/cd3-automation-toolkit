@@ -18,6 +18,7 @@ resource "oci_load_balancer_load_balancer" "load_balancer" {
   #Optional
   defined_tags               = var.defined_tags
   freeform_tags              = var.freeform_tags
+  security_attributes        = var.security_attributes
   ip_mode                    = var.ip_mode
   is_private                 = var.is_private
   network_security_group_ids = var.network_security_group_ids != null ? (local.nsg_ids == [] ? ["INVALID NSG Name"] : local.nsg_ids) : null

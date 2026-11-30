@@ -22,6 +22,11 @@ variable "shape" {
   default     = null
 }
 
+variable "licensing_configs" {
+  type = list(string)
+  default = []
+}
+
 variable "ocpu_count" {
   type    = number
   default = null
@@ -33,6 +38,10 @@ variable "dedicated_vm_host_name" {
 }
 
 variable "defined_tags" {
+  type    = map(string)
+  default = {}
+}
+variable "security_attributes" {
   type    = map(string)
   default = {}
 }

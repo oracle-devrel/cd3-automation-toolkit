@@ -48,6 +48,11 @@ variable "freeform_tags" {
   default = {}
 }
 
+variable "security_attributes" {
+  type    = map(string)
+  default = {}
+}
+
 variable "ip_mode" {
   type        = string
   description = "Whether the load balancer has an IPv4 or IPv6 IP address"

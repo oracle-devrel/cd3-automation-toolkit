@@ -188,6 +188,23 @@ dbsystems_vm_bm = {
                 {% else %}
             freeform_tags = {}
                 {% endif %}
+        {% if security_attributes and security_attributes != 'nan' and security_attributes != '' and security_attributes != [['nan']] %}
+      {% if security_attributes[0] %}
+        security_attributes = {
+        {% for tags in security_attributes  %}
+            {% if not loop.last %}
+                "{{ tags[0]  }}"= "{{ tags[1] }}" ,
+            {% else %}
+                "{{ tags[0]  }}"= "{{ tags[1] }}"
+            {% endif %}
+        {% endfor %}
+        }
+      {% else %}
+        security_attributes = {}
+                {% endif %}
+            {% else %}
+        security_attributes = {}
+            {% endif %}
         {#  ###Section for adding Defined and Freeform Tags ends here###  #}
       },
 }

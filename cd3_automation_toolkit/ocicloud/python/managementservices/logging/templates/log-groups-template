@@ -1,0 +1,44 @@
+{% if count == 0 %}
+# Copyright (c) 2026, Oracle and/or its affiliates. All rights reserved.
+# Licensed under the Universal Permissive License v 1.0 as shown at https://oss.oracle.com/licenses/upl.
+#
+# Logging - tfvars for {{ region }}. Generated from the Logging worksheet.
+
+log_groups = {
+  ##Add New Log Groups for {{ region }} here##
+}
+{% elif count == 1 %}
+  "{{ key }}" = {
+    compartment_id = "{{ compartment_id }}"
+    display_name   = "{{ display_name }}"
+    {% if description is defined and description %}
+    description    = "{{ description }}"
+    {% endif %}
+    {% if defined_tags and defined_tags != 'nan' and defined_tags != '' and defined_tags != [['nan']] %}
+        {% if defined_tags[0] %}
+    defined_tags = {
+            {% for tags in defined_tags %}
+                {% if not loop.last %}
+      "{{ tags[0] }}" = "{{ tags[1] }}",
+                {% else %}
+      "{{ tags[0] }}" = "{{ tags[1] }}"
+                {% endif %}
+            {% endfor %}
+    }
+        {% endif %}
+    {% endif %}
+    {% if freeform_tags and freeform_tags != 'nan' and freeform_tags != '' and freeform_tags != [['nan']] %}
+        {% if freeform_tags[0] %}
+    freeform_tags = {
+            {% for tags in freeform_tags %}
+                {% if not loop.last %}
+      "{{ tags[0] }}" = "{{ tags[1] }}",
+                {% else %}
+      "{{ tags[0] }}" = "{{ tags[1] }}"
+                {% endif %}
+            {% endfor %}
+    }
+        {% endif %}
+    {% endif %}
+  }
+{% endif %}

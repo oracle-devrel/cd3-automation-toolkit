@@ -14,17 +14,28 @@ data "oci_core_instances" "instance" {
   state = "RUNNING"
 }
 */
+locals {
+  block_volume_attachment_details = {
+    for volume_name, volume in(var.blockvolumes != null ? var.blockvolumes : {}) :
+    volume_name => volume.attachment_details == null ? null : [
+      for attachment in volume.attachment_details : merge(attachment, {
+        attach_to_instance_ocid = startswith(attachment.attach_to_instance, "ocid1.instance.") ? attachment.attach_to_instance : merge(module.instances.*...)[attachment.attach_to_instance]["instance_tf_id"]
+      })
+    ]
+  }
+  block_volume_instance_ocids = {
+    for volume_name, attachments in local.block_volume_attachment_details :
+    volume_name => attachments == null ? [] : [for attachment in attachments : attachment.attach_to_instance]
+  }
+}
+
 
 module "block-volumes" {
   source             = "./modules/storage/block-volume"
   for_each           = var.blockvolumes != null ? var.blockvolumes : {}
-  attachment_type    = each.value.attachment_type
-  attach_to_instance = each.value.attach_to_instance != null ? length(regexall("ocid1.instance.oc*", each.value.attach_to_instance)) > 0 ? each.value.attach_to_instance : merge(module.instances.*...)[each.value.attach_to_instance]["instance_tf_id"] : null
-  #attach_to_instance  = length(each.value.attach_to_instance) > 0 ? [data.oci_core_instances.instance[each.value.display_name].instances[0].id] : []
   availability_domain            = each.value.availability_domain != "" && each.value.availability_domain != null ? data.oci_identity_availability_domains.availability_domains.availability_domains[each.value.availability_domain].name : null
   compartment_id                 = each.value.compartment_id != null ? (length(regexall("ocid1.compartment.oc*", each.value.compartment_id)) > 0 ? each.value.compartment_id : var.compartment_ocids[each.value.compartment_id]) : null
   vpus_per_gb                    = each.value.vpus_per_gb != null ? each.value.vpus_per_gb : null
-  device                         = each.value.device
   defined_tags                   = each.value.defined_tags
   display_name                   = each.value.display_name
   freeform_tags                  = each.value.freeform_tags
@@ -37,14 +48,7 @@ module "block-volumes" {
   source_details                 = each.value.source_details
   block_volume_replicas          = each.value.block_volume_replicas
   block_volume_replicas_deletion = each.value.block_volume_replicas_deletion
-
-  #Volume Attachment Optional Params
-  #  attachment_display_name   = each.value.attachment_display_name
-  #  encryption_in_transit_type          = each.value.encryption_in_transit_type                  # Applicable when attachment_type=iscsi
-  is_pv_encryption_in_transit_enabled = each.value.is_pv_encryption_in_transit_enabled # Applicable when attachment_type=paravirtualized
-  is_read_only                        = each.value.is_read_only
-  is_shareable                        = each.value.is_shareable
-  use_chap                            = each.value.use_chap
-  is_agent_auto_iscsi_login_enabled   = each.value.is_agent_auto_iscsi_login_enabled # Applicable when attachment_type=iscsi
+  is_reservations_enabled        = each.value.is_reservations_enabled != null ? each.value.is_reservations_enabled : null
+  attachment_details             = local.block_volume_attachment_details[each.key]
   blockvolume_source_ocids            = var.blockvolume_source_ocids
 }

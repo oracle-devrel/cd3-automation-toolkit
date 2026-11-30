@@ -10,7 +10,10 @@ data "aws_odb_networks" "all" {}
 
 locals {
   infra_id = [for i in data.aws_odb_cloud_exadata_infrastructures.all.cloud_exadata_infrastructures : i.id if i.display_name == var.cluster_config.exadata_infrastructure_name][0]
-  net_id   = [for n in data.aws_odb_networks.all.odb_networks : n.id if n.display_name == var.cluster_config.odb_network_name][0]
+  net_id = var.create_odb_network ? var.created_odb_network_id : one([
+    for n in data.aws_odb_networks.all.odb_networks : n.id
+    if n.display_name == var.cluster_config.odb_network_name
+  ])
 }
 
 data "aws_odb_db_servers" "exa_db_servers" {

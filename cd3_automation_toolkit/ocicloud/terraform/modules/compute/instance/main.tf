@@ -15,6 +15,7 @@ resource "oci_core_instance" "instance" {
   dedicated_vm_host_id                = var.dedicated_vm_host_name != null ? data.oci_core_dedicated_vm_hosts.existing_vm_host[0].dedicated_vm_hosts[0]["id"] : null
   defined_tags                        = var.defined_tags
   display_name                        = var.display_name
+  security_attributes                 = var.security_attributes
   extended_metadata                   = var.extended_metadata
   fault_domain                        = var.fault_domain
   freeform_tags                       = var.freeform_tags
@@ -25,7 +26,20 @@ resource "oci_core_instance" "instance" {
     user_data           = fileexists("${path.root}/scripts/${local.cloud_init_script}") ? "${base64encode(file("${path.root}/scripts/${local.cloud_init_script}"))}" : null
   }
   preserve_boot_volume = var.preserve_boot_volume
+  dynamic "licensing_configs" {
+  for_each = {
+    for item in var.licensing_configs :
+    split(":", item)[0] => split(":", item)[1]
+  }
 
+  content {
+    # Required
+    type = licensing_configs.key
+
+    # Optional
+    license_type = licensing_configs.value
+  }
+}
   dynamic "preemptible_instance_config" {
     for_each = var.preemptible_instance_config
     content {

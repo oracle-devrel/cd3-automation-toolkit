@@ -5,21 +5,21 @@
 variable "aws_region" {
   description = "AWS region"
   type        = string
-  default     = "us-west-2"
+  default = "<AWS_REGION>"
 }
 
 variable "aws_access_key" {
   description = "AWS Access Key ID"
   type        = string
   sensitive   = true
-  default     = "<ACCESSKEY"
+  default = "<AWS_ACCESS_KEY>"
 }
 
 variable "aws_secret_key" {
   description = "AWS Secret Access Key"
   type        = string
   sensitive   = true
-  default     = "ACCESSSECRETKEY"
+  default = "<AWS_SECRET_KEY>"
 }
 
 # ========================================

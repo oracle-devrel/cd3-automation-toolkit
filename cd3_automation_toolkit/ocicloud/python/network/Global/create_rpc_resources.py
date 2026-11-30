@@ -188,10 +188,10 @@ def create_rpc_resource(inputfile, outdir, service_dir, prefix, auth_mechanism, 
 
             # Check if values are entered for mandatory fields
             if (str(df.loc[i, 'Region']).lower() == 'nan' or str(
-                    df.loc[i, 'Compartment Name']).lower() == 'nan' or str(
-                df.loc[i, 'Attached To']).lower() == 'nan' or str(
-                df.loc[i, 'DRG Name']).lower() == 'nan' or str(
-                df.loc[i, 'RPC Display Name']).lower() == 'nan'
+                    df.loc[i, 'Compartment Name']).lower() == 'nan' or
+                    #str(df.loc[i, 'Attached To']).lower() == 'nan' or
+                    str(df.loc[i, 'DRG Name']).lower() == 'nan'
+                    #str(df.loc[i, 'RPC Display Name']).lower() == 'nan'
             ):
                 print(
                     "\nColumn Region, Compartment Name, DRG Name,"

@@ -10,7 +10,7 @@
 # Example : compartment_id = "ocid1.compartment.oc1..aaaaaaaahwwiefb56epvdlzfic6ah6jy3xf3c" or compartment_id = "AppDev--Prod" where "AppDev" is the parent of "Prod" compartment
 # Sample import command for block volume:
 # terraform import "module.block-volumes[\"<<blockvolumes terraform variable name>>\"].oci_core_volume.block_volume" <<block volume ocid>>
-# terraform import "module.block-volumes[\"<<blockvolumes terraform variable name>>\"].oci_core_volume_attachment.block_vol_instance_attachment[0]" <<block volume attachment ocid>>
+# terraform import "module.block-volumes[\"<<blockvolumes terraform variable name>>\"].oci_core_volume_attachment.block_vol_instance_attachment[\"<<blockvolumes terraform variable name>>_<<instance terraform variable name>>_attachment\"]" <<block volume attachment ocid>>
 # terraform import "module.block-volumes[\"<<blockvolumes terraform variable name>>\"].oci_core_volume_backup_policy_assignment.volume_backup_policy_assignment[0]" <<block volume policy assignment ocid>>
 ############################
 
@@ -71,14 +71,61 @@ blockvolumes = {
                {% endfor %}
              ]
            {% endif %}
-
-            {% if attached_to_instance %}
-            attach_to_instance = "{{ attached_to_instance }}"
+            {% if is_reservations_enabled is defined and is_reservations_enabled is not none and is_reservations_enabled!='' %}
+            is_reservations_enabled = {{ is_reservations_enabled }}
             {% endif %}
 
-            {% if attach_type %}
-            attachment_type = "{{ attach_type }}"
+            {% if attachment_details %}
+
+            attachment_details = [
+            {% for attachment in attachment_details %}
+            {
+            {% if attachment['attach_to_instance'] %}
+            attach_to_instance = "{{ attachment['attach_to_instance'] }}"
             {% endif %}
+
+            {% if attachment['attach_type'] %}
+            attachment_type = "{{ attachment['attach_type'] }}"
+            {% endif %}
+
+            {% if attachment['attachment_display_name'] %}
+            attachment_display_name = "{{ attachment['attachment_display_name'] }}"
+            {% endif %}
+
+            {% if attachment['is_read_only'] %}
+            is_read_only = "{{ attachment['is_read_only'] }}"
+            {% endif %}
+
+            {% if attachment['is_shareable'] %}
+            is_shareable = "{{ attachment['is_shareable'] }}"
+            {% endif %}
+
+            {% if attachment['use_chap'] %}
+            use_chap = "{{ attachment['use_chap'] }}"
+            {% endif %}
+
+            {% if attachment['device'] %}
+            device = "{{ attachment['device'] }}"
+            {% endif %}
+
+            {% if attachment['encryption_in_transit_type'] %}
+            encryption_in_transit_type = "{{ attachment['encryption_in_transit_type'] }}"
+            {% endif %}
+
+            {% if attachment['is_pv_encryption_in_transit_enabled'] %}
+            is_pv_encryption_in_transit_enabled = "{{ attachment['is_pv_encryption_in_transit_enabled'] }}"
+            {% endif %}
+
+            {% if attachment['is_agent_auto_iscsi_login_enabled'] %}
+            is_agent_auto_iscsi_login_enabled = "{{ attachment['is_agent_auto_iscsi_login_enabled'] }}"
+            {% endif %}
+
+            },
+            {% endfor %}
+            ]
+            {% endif %}
+
+
 
             {% if backup_policy %}
             backup_policy          = "{{ backup_policy }}"
@@ -88,37 +135,7 @@ blockvolumes = {
             policy_compartment_id = "{{ custom_policy_compartment_name }}"
             {% endif %}
 
-            {% if device %}
-            device = "{{ device }}"
-            {% endif %}
 
-            {% if encryption_in_transit_type %}
-            encryption_in_transit_type = "{{ encryption_in_transit_type }}"
-            {% endif %}
-
-            {% if attachment_display_name %}
-            attachment_display_name = "{{ attachment_display_name }}"
-            {% endif %}
-
-            {% if is_read_only %}
-            is_read_only = {{ is_read_only }}
-            {% endif %}
-
-            {% if is_pv_encryption_in_transit_enabled %}
-            is_pv_encryption_in_transit_enabled = {{ is_pv_encryption_in_transit_enabled }}
-            {% endif %}
-
-            {% if is_shareable %}
-            is_shareable = {{ is_shareable }}
-            {% endif %}
-
-            {% if use_chap %}
-            use_chap = {{ use_chap }}
-            {% endif %}
-
-            {% if is_agent_auto_iscsi_login_enabled %}
-            is_agent_auto_iscsi_login_enabled = {{ is_agent_auto_iscsi_login_enabled }}
-            {% endif %}
 
         {#  ##Do not modify below this line##  #}
         {#                                     #}

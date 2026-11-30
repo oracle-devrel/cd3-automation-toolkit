@@ -22,9 +22,18 @@ def create_region_terraform_files(regions, terraform_root, aws_access_key_id, aw
         region_dir = os.path.join(terraform_root, region)
         os.makedirs(region_dir, exist_ok=True)
 
-        provider_src = os.path.join(tf_modules_dir, "provider.tf")
-        provider_dest = os.path.join(region_dir, "provider.tf")
-        shutil.copy(provider_src, provider_dest)
+        # Copy every root .tf file except the variables template.
+        for source_file in Path(tf_modules_dir).glob("*.tf"):
+            if not source_file.is_file():
+                continue
+
+            if source_file.name == "variables_example.tf":
+                continue
+
+            shutil.copy(
+                source_file,
+                os.path.join(region_dir, source_file.name)
+            )
 
         # Read variables template
         variables_template = os.path.join(tf_modules_dir, "variables_example.tf")
@@ -33,7 +42,8 @@ def create_region_terraform_files(regions, terraform_root, aws_access_key_id, aw
             variable_data = f.read()
 
         # Replace placeholders in variables
-        variable_data = variable_data.replace("<AWS_REGION>", region)
+        aws_region = "" if region == "tf-region" else region
+        variable_data = variable_data.replace("<AWS_REGION>", aws_region)
         variable_data = variable_data.replace("<AWS_ACCESS_KEY>", aws_access_key_id)
         variable_data = variable_data.replace("<AWS_SECRET_KEY>", aws_secret_access_key)
 
@@ -78,15 +88,15 @@ if os.path.exists(safe_file):
     safe_file_lines = f.readlines()
 
     for l in safe_file_lines:
-        if "SUCCESS" in l:
+        if "SUCCESS" in l or "LOCAL_ONLY" in l:
             prefixes.append(l.split("\t")[0])
 
 
 if prefixes != []:
     if prefix in prefixes:
 
-        print("WARNING!!! Container has already been successfully connected to AWS with same prefix.")
-        print("Please proceed only if you are re-running the script for new project subscription")
+        print("WARNING: A workspace has already been generated with this prefix.")
+        print("Continue only if you intend to regenerate its files.")
 
         inp = input("\nDo you want to proceed (y/n):")
 
@@ -101,44 +111,54 @@ terraform_files = prefix_dir + "/terraform_files"
 setupcloud_props_file_path = prefix_dir + "/" + prefix + "_setUpAWS.properties"
 
 
+
+# Praseed
+# Read AWS Credentials
+aws_access_key_id = config.get(
+    'Default', 'aws_access_key_id', fallback=''
+).strip()
+
+aws_secret_access_key = config.get(
+    'Default', 'aws_secret_access_key', fallback=''
+).strip()
+
+connected = 0
+
+if aws_access_key_id and aws_secret_access_key:
+    try:
+        session = awsCommonTools().authenticate(args.propsfile)
+    except Exception as e:
+        print("AWS authentication failed:", e)
+        sys.exit(1)
+
+    try:
+        response = session.client("ec2").describe_regions()
+        regions = [r["RegionName"] for r in response["Regions"]]
+    except Exception as e:
+        print("Unable to retrieve enabled AWS regions:", e)
+        sys.exit(1)
+
+    connected = 1
+
+elif not aws_access_key_id and not aws_secret_access_key:
+    regions = ["common"]
+    print("No credentials provided.")
+    print("Creating offline Terraform directory: "+regions[0])
+    print("AWS region and credentials will be left empty.")
+    print("AWS account access has not been verified.")
+
+else:
+    print("Incomplete credentials.")
+    print("Provide both AWS credentials.")
+    sys.exit(1)
+
+
+# Copy Terraform modules
 os.makedirs(prefix_dir, exist_ok=True)
 os.makedirs(config_files, exist_ok=True)
 os.makedirs(terraform_files, exist_ok=True)
 
 shutil.copy(args.propsfile, config_files + "/" + prefix + "_connectAWS.properties")
-
-
-# Read AWS Credentials
-
-try:
-    aws_access_key_id=''
-    aws_secret_access_key=''
-
-    aws_access_key_id = config.get('Default', 'aws_access_key_id').strip()
-    aws_secret_access_key = config.get('Default', 'aws_secret_access_key').strip()
-
-    if (aws_access_key_id == '' or aws_secret_access_key == ''):
-        print("\n\nCreating "+prefix_dir + " without setting up authentication\n")
-        connected=0
-except Exception as e:
-    print(e)
-    print('Check if input properties exist and try again..exiting...')
-    exit(1)
-
-if connected == 1:
-    auth = awsCommonTools()
-    session = auth.authenticate(args.propsfile)
-
-    ec2 = session.client("ec2")
-
-    response = ec2.describe_regions()
-    #print(response["Regions"])
-    regions = [r["RegionName"] for r in response["Regions"]]
-
-else:
-    ##By Praseed
-
-# Copy Terraform modules
 modules_src = os.path.join(tf_modules_dir, "modules")
 modules_dest = os.path.join(terraform_files, "modules")
 
@@ -175,25 +195,43 @@ print(outfile)
 logging.basicConfig(filename=outfile, format='%(message)s', filemode='w', level=logging.INFO)
 
 print("==================================================================================================================================")
-print("\nThe toolkit has been setup successfully. !!!\n")
+
 
 # Write success entry
 f = open(safe_file, "a")
-data = prefix + "\t" + "SUCCESS\t" + current_time + "\n"
+status = "SUCCESS" if connected == 1 else "LOCAL_ONLY"
+data = prefix + "\t" + status + "\t" + current_time + "\n"
 f.write(data)
 f.close()
 
 # Logging
 
-logging.info("Prefix Specific Working Directory Path: " + prefix_dir + "\n")
+logging.info(
+    "Prefix Specific Working Directory Path: " + prefix_dir + "\n"
+)
 
-logging.info("\n######################################")
-logging.info("Next Steps for using toolkit via CLI")
-logging.info("######################################")
+if connected == 1:
+    logging.info("AWS authentication successful.")
+    logging.info(
+        "Terraform directories generated for enabled AWS regions."
+    )
 
-logging.info("Modify " + prefix_dir + "/" + prefix + "_setUpAWS.properties with input values for cd3file and workflow_type")
-logging.info("cd /cd3user/oci_tools/cd3_automation_toolkit")
-logging.info("python setUpCloud.py aws " + prefix_dir + "/" + prefix + "_setUpAWS.properties")
+    logging.info("\n######################################")
+    logging.info("Next Steps for using toolkit via CLI")
+    logging.info("######################################")
+
+    logging.info(
+        "Modify " + prefix_dir + "/" + prefix
+        + "_setUpAWS.properties with input values "
+        "for cd3file and workflow_type"
+    )
+
+else:
+    logging.info(
+        "Offline Terraform directory generated: "+regions[0])
+    logging.info("AWS account access has not been verified.")
+
+logging.info("Terraform directory: " + terraform_files)
 
 # Print logfile contents
 with open(outfile, 'r') as log_file:

@@ -19,8 +19,10 @@ def main():
         script_name = 'user-scripts/setUpAzure.py'
     elif cloud_provider == 'gcp':
         script_name = 'user-scripts/setUpGCP.py'
+    elif cloud_provider == 'aws':
+        script_name = 'user-scripts/setUpAWS.py'
     else:
-        print("Invalid cloud provider. Use 'azure' or 'oci'.")
+        print("Invalid cloud provider. Use 'azure' or 'oci' or 'gcp' or 'aws'.")
         return
 
     try:

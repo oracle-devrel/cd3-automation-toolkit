@@ -207,7 +207,10 @@ variable "secret_id" {
 variable "secret_version_number" {
   default = null
 }
-
+variable "security_attributes" {
+  type    = map(string)
+  default = {}
+}
 variable "standby_whitelisted_ips" {
   default = null
 }

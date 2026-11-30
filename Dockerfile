@@ -70,8 +70,6 @@ fi
 ##################################### START INSTALLING JENKINS ###################################
 ARG JENKINS_VERSION=2.516.3
 ARG JENKINS_SHA=81b3abcc0f24cea48e74effe152f69dc5f0d880edc0c2737c61446b3c5992c00
-ARG JENKINS_PLUGIN_MANAGER_VERSION=2.15.0
-ARG PLUGIN_CLI_URL=https://github.com/jenkinsci/plugin-installation-manager-tool/releases/download/${JENKINS_PLUGIN_MANAGER_VERSION}/jenkins-plugin-manager-${JENKINS_PLUGIN_MANAGER_VERSION}.jar
 
 ARG JENKINS_HOME=/cd3user/tenancies/jenkins_home
 ARG JENKINS_INSTALL=/usr/share/jenkins
@@ -84,13 +82,11 @@ ENV JENKINS_INSTALL ${JENKINS_INSTALL}
 ENV REF ${REF}
 ENV JENKINS_UC https://updates.jenkins.io
 ENV JENKINS_UC_EXPERIMENTAL=https://updates.jenkins.io/experimental
-ENV JENKINS_INCREMENTALS_REPO_MIRROR=https://repo.jenkins-ci.org/incrementals
 ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false"
 ENV COPY_REFERENCE_FILE_LOG ${JENKINS_HOME}/copy_reference_file.log
 ENV CASC_JENKINS_CONFIG ${JENKINS_HOME}/jcasc.yaml
 COPY --chown=cd3user:cd3user jenkins_install ${JENKINS_INSTALL}/
 COPY --chown=cd3user:cd3user jenkins_install/init/*.groovy ${REF}/init.groovy.d/
-COPY --chown=cd3user:cd3user jenkins_install/plugins.txt ${REF}/plugins.txt
 
 
 RUN if [ "$USE_DEVOPS" == "YES" ]; then \
@@ -98,10 +94,9 @@ RUN if [ "$USE_DEVOPS" == "YES" ]; then \
     sudo microdnf install -y java-21-openjdk-devel && \
     sudo mkdir -p ${REF}/init.groovy.d && \
     sudo chown -R cd3user:cd3user ${JENKINS_INSTALL} && \
-    sudo curl -fsSL http://updates.jenkins-ci.org/download/war/${JENKINS_VERSION}/jenkins.war -o ${JENKINS_INSTALL}/jenkins.war && \
-    echo "${JENKINS_SHA}  ${JENKINS_INSTALL}/jenkins.war" | sha256sum -c - && \
-    sudo curl -fsSL ${PLUGIN_CLI_URL} -o ${JENKINS_INSTALL}/jenkins-plugin-manager.jar && \
-    sudo java -jar ${JENKINS_INSTALL}/jenkins-plugin-manager.jar --war ${JENKINS_INSTALL}/jenkins.war --verbose -f ${REF}/plugins.txt && \
+    python3 ${JENKINS_INSTALL}/plugin_lock.py install \
+      --jenkins-version "${JENKINS_VERSION}" --jenkins-sha "${JENKINS_SHA}" \
+      --install-dir "${JENKINS_INSTALL}" --ref-dir "${REF}" && \
     sudo chown -R cd3user:cd3user ${JENKINS_INSTALL} && \
     sudo chmod +x ${JENKINS_INSTALL}/jenkins.sh ; \
     fi

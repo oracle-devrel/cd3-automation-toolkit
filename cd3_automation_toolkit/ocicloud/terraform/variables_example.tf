@@ -426,6 +426,7 @@ variable "vcns" {
     is_ipv6enabled                   = optional(bool)
     defined_tags                     = optional(map(any))
     freeform_tags                    = optional(map(any))
+    security_attributes              = optional(map(any))
     ipv6private_cidr_blocks          = optional(list(string))
     is_oracle_gua_allocation_enabled = optional(bool)
   }))
@@ -813,15 +814,28 @@ variable "dedicated_hosts" {
 variable "blockvolumes" {
   description = "To provision block volumes"
   type = map(object({
-    availability_domain                 = string
-    compartment_id                      = string
-    display_name                        = string
-    size_in_gbs                         = optional(string)
-    is_auto_tune_enabled                = optional(string)
-    vpus_per_gb                         = optional(string)
-    kms_key_id                          = optional(string)
-    attach_to_instance                  = optional(string)
-    attachment_type                     = optional(string)
+    availability_domain     = string
+    compartment_id          = string
+    display_name            = string
+    size_in_gbs             = optional(string)
+    is_auto_tune_enabled    = optional(string)
+    is_reservations_enabled = optional(bool)
+    vpus_per_gb             = optional(string)
+    kms_key_id              = optional(string)
+    attach_to_instance      = optional(string)
+    attachment_type         = optional(string)
+    attachment_details = optional(list(object({
+      attachment_type                     = string
+      attach_to_instance                  = string
+      attachment_display_name             = optional(string)
+      device                              = optional(string)
+      encryption_in_transit_type          = optional(string)
+      is_pv_encryption_in_transit_enabled = optional(bool)
+      is_read_only                        = optional(bool)
+      is_shareable                        = optional(bool)
+      use_chap                            = optional(bool)
+      is_agent_auto_iscsi_login_enabled   = optional(bool)
+    })))
     backup_policy                       = optional(string)
     policy_compartment_id               = optional(string)
     device                              = optional(string)
@@ -890,6 +904,7 @@ variable "instances" {
     is_live_migration_preferred         = optional(bool)
     recovery_action                     = optional(string)
     are_legacy_imds_endpoints_disabled  = optional(bool)
+    licensing_configs                   = optional(list(string))
     boot_volume_type                    = optional(string)
     firmware                            = optional(string)
     is_consistent_volume_naming_enabled = optional(bool)
@@ -905,6 +920,7 @@ variable "instances" {
     vnic_freeform_tags                  = optional(map(any))
     defined_tags                        = optional(map(any))
     freeform_tags                       = optional(map(any))
+    security_attributes                 = optional(map(any))
     secondary_vnics = optional(map(object({
       network_compartment_id    = optional(string)
       vcn_name                  = optional(string)
@@ -1050,6 +1066,8 @@ variable "adb" {
     whitelisted_ips                        = optional(list(string))
     defined_tags                           = optional(map(any))
     freeform_tags                          = optional(map(any))
+    security_attributes                    = optional(map(any))
+
   }))
   default = {}
 }
@@ -1251,42 +1269,6 @@ variable "fss_replication" {
 }
 
 #########################
-####### FSS Logs ########
-#########################
-
-variable "nfs_log_groups" {
-  description = "To provision Log Groups for Mount Target"
-  type = map(object({
-    compartment_id = string
-    display_name   = string
-    description    = optional(string)
-    defined_tags   = optional(map(any))
-    freeform_tags  = optional(map(any))
-  }))
-  default = {}
-}
-
-variable "nfs_logs" {
-  description = "To provision Logs for Mount Target"
-  type = map(object({
-    display_name       = string
-    log_group_id       = string
-    log_type           = string
-    compartment_id     = optional(string)
-    category           = optional(string)
-    resource           = optional(string)
-    service            = optional(string)
-    source_type        = optional(string)
-    is_enabled         = optional(bool)
-    retention_duration = optional(number)
-    defined_tags       = optional(map(any))
-    freeform_tags      = optional(map(any))
-  }))
-  default = {}
-}
-
-
-#########################
 #### Load Balancers #####
 #########################
 
@@ -1305,6 +1287,7 @@ variable "load_balancers" {
     ip_mode                = optional(string)
     defined_tags           = optional(map(any))
     freeform_tags          = optional(map(any))
+    security_attributes    = optional(map(any))
     reserved_ips_id        = optional(string)
   }))
   default = {}
@@ -1525,41 +1508,6 @@ variable "lb_routing_policies" {
   default = {}
 }
 
-###################################
-####### Load Balancer Logs ########
-###################################
-
-variable "loadbalancer_log_groups" {
-  description = "To provision Log Groups for Load Balancers"
-  type = map(object({
-    compartment_id = string
-    display_name   = string
-    description    = optional(string)
-    defined_tags   = optional(map(any))
-    freeform_tags  = optional(map(any))
-  }))
-  default = {}
-}
-
-variable "loadbalancer_logs" {
-  description = "To provision Logs for Load Balancers"
-  type = map(object({
-    display_name       = string
-    log_group_id       = string
-    log_type           = string
-    compartment_id     = optional(string)
-    category           = optional(string)
-    resource           = optional(string)
-    service            = optional(string)
-    source_type        = optional(string)
-    is_enabled         = optional(bool)
-    retention_duration = optional(number)
-    defined_tags       = optional(map(any))
-    freeform_tags      = optional(map(any))
-  }))
-  default = {}
-}
-
 #########################
 ## Network Load Balancers ##
 #########################
@@ -1580,6 +1528,7 @@ variable "network_load_balancers" {
     nsg_ids                        = optional(list(string))
     defined_tags                   = optional(map(any))
     freeform_tags                  = optional(map(any))
+    security_attributes            = optional(map(any))
   }))
   default = {}
 }
@@ -1695,79 +1644,11 @@ variable "vnic_attachments" {
 }
 
 #########################
-##### VCN Logs ##########
-#########################
-
-variable "vcn_log_groups" {
-  type = map(object({
-    compartment_id = string
-    display_name   = string
-    description    = optional(string)
-    defined_tags   = optional(map(any))
-    freeform_tags  = optional(map(any))
-  }))
-  default = {}
-}
-
-variable "vcn_logs" {
-  type = map(object({
-    display_name       = string
-    log_group_id       = string
-    log_type           = string
-    compartment_id     = optional(string)
-    category           = optional(string)
-    resource           = optional(string)
-    service            = optional(string)
-    source_type        = optional(string)
-    is_enabled         = optional(bool)
-    retention_duration = optional(number)
-    defined_tags       = optional(map(any))
-    freeform_tags      = optional(map(any))
-  }))
-  default = {}
-}
-
-#########################
 ###### OSS Buckets ######
 #########################
 
 variable "buckets" {
   type    = map(any)
-  default = {}
-}
-
-#########################
-####### OSS Logs ########
-#########################
-
-variable "oss_log_groups" {
-  description = "To provision Log Groups for OSS"
-  type = map(object({
-    compartment_id = string
-    display_name   = string
-    description    = optional(string)
-    defined_tags   = optional(map(any))
-    freeform_tags  = optional(map(any))
-  }))
-  default = {}
-}
-
-variable "oss_logs" {
-  description = "To provision Logs for OSS"
-  type = map(object({
-    display_name       = string
-    log_group_id       = string
-    log_type           = string
-    compartment_id     = optional(string)
-    category           = optional(string)
-    resource           = optional(string)
-    service            = optional(string)
-    source_type        = optional(string)
-    is_enabled         = optional(bool)
-    retention_duration = optional(number)
-    defined_tags       = optional(map(any))
-    freeform_tags      = optional(map(any))
-  }))
   default = {}
 }
 
@@ -1780,6 +1661,139 @@ variable "oss_policies" {
   default = {}
 }
 
+
+#########################
+######## Logging ########
+#########################
+
+variable "log_groups" {
+  description = "Map of log groups to be provisioned"
+  type = map(object({
+    compartment_id = string
+    display_name   = string
+    description    = optional(string)
+    defined_tags   = optional(map(any))
+    freeform_tags  = optional(map(any))
+  }))
+  default  = {}
+  nullable = false
+}
+
+variable "vcn_flow_logs" {
+  description = "Map of VCN flow logs to be provisioned"
+  type = map(object({
+    display_name             = string
+    log_group_id             = string
+    log_type                 = optional(string, "SERVICE")
+    compartment_id           = optional(string)
+    source_compartment_id    = optional(string)
+    category                 = string
+    resource                 = string
+    vcn_id                   = optional(string)
+    capture_filter           = optional(string)
+    service                  = string
+    source_type              = optional(string, "OCISERVICE")
+    source_parameters        = optional(map(string))
+    is_enabled               = optional(bool, true)
+    retention_duration       = optional(number, 30)
+    defined_tags             = optional(map(any))
+    freeform_tags            = optional(map(any))
+  }))
+  default  = {}
+  nullable = false
+}
+
+variable "lb_logs" {
+  description = "Map of load balancer logs to be provisioned"
+  type = map(object({
+    display_name             = string
+    log_group_id             = string
+    log_type                 = optional(string, "SERVICE")
+    compartment_id           = optional(string)
+    source_compartment_id    = optional(string)
+    category                 = string
+    resource                 = string
+    vcn_id                   = optional(string)
+    service                  = string
+    source_type              = optional(string, "OCISERVICE")
+    source_parameters        = optional(map(string))
+    is_enabled               = optional(bool, true)
+    retention_duration       = optional(number, 30)
+    defined_tags             = optional(map(any))
+    freeform_tags            = optional(map(any))
+  }))
+  default  = {}
+  nullable = false
+}
+
+variable "object_storage_logs" {
+  description = "Map of Object Storage logs to be provisioned"
+  type = map(object({
+    display_name             = string
+    log_group_id             = string
+    log_type                 = optional(string, "SERVICE")
+    compartment_id           = optional(string)
+    source_compartment_id    = optional(string)
+    category                 = string
+    resource                 = string
+    vcn_id                   = optional(string)
+    service                  = string
+    source_type              = optional(string, "OCISERVICE")
+    source_parameters        = optional(map(string))
+    is_enabled               = optional(bool, true)
+    retention_duration       = optional(number, 30)
+    defined_tags             = optional(map(any))
+    freeform_tags            = optional(map(any))
+  }))
+  default  = {}
+  nullable = false
+}
+
+variable "file_storage_logs" {
+  description = "Map of File Storage logs to be provisioned"
+  type = map(object({
+    display_name             = string
+    log_group_id             = string
+    log_type                 = optional(string, "SERVICE")
+    compartment_id           = optional(string)
+    source_compartment_id    = optional(string)
+    category                 = string
+    resource                 = string
+    vcn_id                   = optional(string)
+    service                  = string
+    source_type              = optional(string, "OCISERVICE")
+    source_parameters        = optional(map(string))
+    is_enabled               = optional(bool, true)
+    retention_duration       = optional(number, 30)
+    defined_tags             = optional(map(any))
+    freeform_tags            = optional(map(any))
+  }))
+  default  = {}
+  nullable = false
+}
+
+variable "firewall_logs" {
+  description = "Map of Network Firewall logs to be provisioned"
+  type = map(object({
+    display_name             = string
+    log_group_id             = string
+    log_type                 = optional(string, "SERVICE")
+    compartment_id           = optional(string)
+    source_compartment_id    = optional(string)
+    category                 = string
+    resource                 = string
+    vcn_id                   = optional(string)
+    service                  = string
+    source_type              = optional(string, "OCISERVICE")
+    source_parameters        = optional(map(string))
+    is_enabled               = optional(bool, true)
+    retention_duration       = optional(number, 30)
+    defined_tags             = optional(map(any))
+    freeform_tags            = optional(map(any))
+  }))
+  default  = {}
+  nullable = false
+}
 
 #########################
 ## Management Services ##
@@ -2130,6 +2144,44 @@ variable "budget_alert_rules" {
 }
 
 ###########################
+####### ZPR #######
+###########################
+
+variable "zpr_namespaces" {
+  type = map(object({
+    zpr_configuration = optional(string)
+    name              = string
+    description       = string
+    compartment_id    = string
+    defined_tags      = optional(map(any))
+    freeform_tags     = optional(map(any))
+  }))
+  default = {}
+}
+variable "zpr_attributes" {
+  type = map(object({
+    name                            = string
+    description                     = string
+    security_attribute_namespace_id = string
+    validator_values                = optional(list(string))
+
+  }))
+  default = {}
+}
+
+variable "zpr_policies" {
+  type = map(object({
+    name          = string
+    description   = string
+    statements    = optional(list(string))
+    defined_tags  = optional(map(any))
+    freeform_tags = optional(map(any))
+  }))
+  default = {}
+}
+
+
+###########################
 ####### Cloud Guard #######
 ###########################
 
@@ -2385,41 +2437,6 @@ variable "nat_rules" {
   }))
   default = {}
 }
-#########################
-####### Firewall Logs ########
-#########################
-
-variable "fw_log_groups" {
-  description = "To provision Log Groups for Network Firewall"
-  type = map(object({
-    compartment_id = string
-    display_name   = string
-    description    = optional(string)
-    defined_tags   = optional(map(any))
-    freeform_tags  = optional(map(any))
-  }))
-  default = {}
-}
-
-variable "fw_logs" {
-  description = "To provision Logs for Network Firewall"
-  type = map(object({
-    display_name       = string
-    log_group_id       = string
-    log_type           = string
-    compartment_id     = optional(string)
-    category           = optional(string)
-    resource           = optional(string)
-    service            = optional(string)
-    source_type        = optional(string)
-    is_enabled         = optional(bool)
-    retention_duration = optional(number)
-    defined_tags       = optional(map(any))
-    freeform_tags      = optional(map(any))
-  }))
-  default = {}
-}
-
 ##########################
 # Add new variables here #
 ##########################

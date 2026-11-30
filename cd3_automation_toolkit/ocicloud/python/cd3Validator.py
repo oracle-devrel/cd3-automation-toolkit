@@ -974,19 +974,14 @@ def validate_blockvols(filename,comp_ids):
         if (region in commonTools.endNames):
             break
 
-        if region == 'nan':
-            log(f'ROW {i+3} : Empty value at column "Region".')
-            bvs_empty_check = True
-        elif region not in ct.all_regions:
+        if region != 'nan' and region not in ct.all_regions:
             log(f'ROW {i+3} : Either "Region" {region} is not subscribed to tenancy or toolkit is not yet configured to be used for this region.')
             bvs_invalid_check = True
 
         # Check for invalid Compartment Name
         comp_name = str(dfvol.loc[i, 'Compartment Name']).strip()
-        if comp_name.lower() == 'nan':
-            log(f'ROW {i+3} : Empty value at column "Compartment Name".')
-            bvs_empty_check = True
-        else:
+        if comp_name.lower() != 'nan':
+
             try:
                 comp_name = commonTools.check_tf_variable(comp_name)
                 comp_id = comp_ids[comp_name]
@@ -999,10 +994,6 @@ def validate_blockvols(filename,comp_ids):
             columnvalue = str(dfvol.loc[i, columnname]).strip()
 
             # Check if values are entered for mandatory fields - to create volumes
-            if columnname == 'Block Name':
-                if columnvalue.lower() == 'nan':
-                    log(f'ROW {i+3} : Empty value at column "Block Name".')
-                    bvs_empty_check = True
             if columnname == 'VPUs per GB':
                 if columnvalue.lower() != 'nan':
                     if columnvalue.isnumeric():
@@ -1018,14 +1009,9 @@ def validate_blockvols(filename,comp_ids):
                         if int(columnvalue) < 50 or int(columnvalue) > 31744:
                             log(f'ROW {i+3} : Wrong value at column "Size In GBs". Must be integer between 50 to 31744')
                             bvs_invalid_check = True
-                    else:
-                        log(f'ROW {i + 3} : Wrong value at column "Size In GBs". Must be integer between 50 to 31744')
-                        bvs_invalid_check = True
+
             if (columnname == 'Availability Domain(AD1|AD2|AD3)'):
-                if columnvalue.lower() == 'nan':
-                    log(f'ROW {i+3} : Empty value at column "Availability Domain".')
-                    bvs_empty_check = True
-                elif columnvalue.upper() not in ["AD1", "AD2", "AD3"]:
+                if columnvalue.lower() != 'nan' and columnvalue.upper() not in ["AD1", "AD2", "AD3"]:
                     log(f'ROW {i+3} : Wrong value at column "Availability Domain" - {columnvalue}.')
                     bvs_invalid_check = True
             if (columnname == 'Attach Type(iscsi|paravirtualized)'):
