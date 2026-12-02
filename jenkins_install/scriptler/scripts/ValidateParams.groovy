@@ -14,7 +14,7 @@ def validate_params(Workflow,MainOptions,SubOptions,SubChildOptions,AdditionalFi
     "Load Balancers":["Add/Modify/Delete Load Balancers", "Add/Modify/Delete Network Load Balancers"],
     "Management Services":["Add/Modify/Delete Notifications", "Add/Modify/Delete Events", "Add/Modify/Delete Alarms", "Add/Modify/Delete ServiceConnectors", "Add/Modify/Delete Logging"],
     "Developer Services":["Upload current terraform files/state to Resource Manager", "Add/Modify/Delete OKE Cluster and Nodepools"],
-	"Security":["Add/Modify/Delete KMS (Keys/Vaults)", "Enable Cloud Guard"],
+	"Security":["Add/Modify/Delete KMS (Keys/Vaults)", "Enable Cloud Guard", "ZPR"],
     "CD3 Services":["Fetch Compartments OCIDs to variables file", "Fetch Protocols to OCI_Protocols"],
     "Other OCI Tools":["CIS Compliance Check Script", "ShowOCI Report", "Execute VizOCI", "OCI FSDR"]
     ]
@@ -31,7 +31,7 @@ def validate_params(Workflow,MainOptions,SubOptions,SubChildOptions,AdditionalFi
     "Export Load Balancers":["Export Load Balancers", "Export Network Load Balancers"],
     "Export Management Services":["Export Notifications", "Export Events", "Export Alarms", "Export Service Connectors", "Export Logging"],
     "Export Developer Services":["Export OKE cluster and Nodepools"],
-	"Export Security":["Export KMS (Keys/Vaults)"],
+	"Export Security":["Export KMS (Keys/Vaults)", "Export ZPR Namespaces and Attributes", "Export ZPR Policies"],
     "CD3 Services":["Fetch Compartments OCIDs to variables file", "Fetch Protocols to OCI_Protocols"]
     ]
     def mainoptions_list = MainOptions.split(",")

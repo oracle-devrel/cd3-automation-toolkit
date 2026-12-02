@@ -803,7 +803,7 @@ def export_zpr_bs_attrs(inputfile, outdir,config, signer, ct, export_regions,exp
     #compartments = ct.get_compartment_map(var_file,'FSS objects')
     zpr.export_zpr_nongreenfield  (inputfile, outdir, service_dir_zpr, config,signer,ct, export_compartments=compartments)#, export_regions=export_regions,export_tags = export_tags_list)
     options = [Option(None, create_zpr_ns_attrs, 'Processing ZPR Tab'), ]
-    execute_options(options)
+    execute_options(options, outdir, prefix, config)
     print("\n\nExecute import_commands_fss.sh script created under each region directory to synch TF with OCI FSS objects\n")
     # Update modified path list
     update_path_list(regions_path=export_regions, service_dirs=[service_dir_fss])
@@ -812,7 +812,7 @@ def export_zpr_policies(inputfile, outdir,config, signer, ct, export_regions,exp
     #compartments = ct.get_compartment_map(var_file,'FSS objects')
     zpr.export_zpr_policies_nongreenfield  (inputfile, outdir, service_dir_zpr, config,signer,ct)#, export_compartments=compartments), export_regions=export_regions,export_tags = export_tags_list)
     options = [Option(None, create_zpr_policies, 'Processing ZPR-Policies Tab'), ]
-    execute_options(options)
+    execute_options(options, outdir, prefix, config)
     print("\n\nExecute import_commands_fss.sh script created under each region directory to synch TF with OCI FSS objects\n")
     # Update modified path list
 
@@ -1622,68 +1622,27 @@ def create_kms():
         exit(1)
 
 
-
-def create_zpr(execute_all=False,prim_options=[]):
+def create_zpr(outdir, prefix, config_file,sub_options=[]):
     options = [
         Option("Add/Modify/Delete ZPR Namespaces and Attributes", create_zpr_ns_attrs, 'Processing ZPR Tab'),
         Option("Add/Modify/Delete ZPR Policies", create_zpr_policies, 'Processing ZPR-Policies Tab'),
 
     ]
-
-    if prim_options:
-        options = match_options(options, prim_options)
+    if sub_options:
+        options = match_options(options, sub_options)
     else:
-        if not execute_all:
-            options = show_options(options, quit=True, menu=True, index=1)
-    execute_options(options)
+        options = show_options(options, quit=True, menu=True, index=1)
+    execute_options(options, outdir, prefix, config_file)
 
-def create_zpr_ns_attrs():
+def create_zpr_ns_attrs(outdir, prefix, config_file,sub_options=[]):
     create_terraform_zpr_ns_attrs(inputfile, outdir, service_dir_zpr, prefix, ct)
     # Update modified path list
     update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_zpr])
 
-def create_zpr_policies():
+def create_zpr_policies(outdir, prefix, config_file,sub_options=[]):
     create_terraform_zpr_policies(inputfile, outdir, service_dir_zpr, prefix, ct)
     # Update modified path list
     update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_zpr])
-
-
-def create_security_services(prim_options=[]):
-    options = [Option("Add/Modify/Delete KMS (Keys/Vaults)", create_kms, 'Processing KMS Tab'),
-               Option("Enable Cloud Guard", enable_cis_cloudguard, 'Enabling Cloud Guard'),
-                Option("ZPR", create_zpr, 'Enabling Cloud Guard')]
-
-
-    if prim_options:
-        options = match_options(options, prim_options)
-    else:
-        options = show_options(options, quit=True, menu=True, index=1)
-    execute_options(options)
-    for option in options:
-        if option.name == 'Add/Modify/Delete KMS (Keys/Vaults)':
-            update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_kms])
-
-
-def run_utility(prim_options=[]):
-    options = [Option('CIS Compliance Check Script', initiate_cis_scan, 'CIS Compliance Check Script'),
-               Option('ShowOCI Report', run_showoci, 'ShowOCI Report'),
-               Option('OCI FSDR', run_oci_fsdr, 'OCI FSDR')
-    ]
-    if prim_options:
-        options = match_options(options, prim_options)
-        execute_options(options, outdir, prefix, config_file_path,sub_options=sub_child_options)
-
-    else:
-        options = show_options(options, quit=True, menu=True, index=1)
-        execute_options(options, outdir, prefix, config_file_path)
-
-"""def create_cis_keyvault(*args,**kwargs):
-
-    options = [Option(None, Security.create_cis_keyvault, 'Creating KeyVault')]
-    execute_options(options, outdir, service_dir_kms, service_dir_identity,prefix, ct, region_name, comp_name)
-    # Update modified path list
-    update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_kms])"""
-
 
 def enable_cis_cloudguard():
     if not devops:
@@ -1704,6 +1663,40 @@ def enable_cis_cloudguard():
     security.enable_cis_cloudguard(outdir, service_dir_cloud_guard, prefix, ct, region,compartment_id)
     # Update modified path list
     update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_cloud_guard])
+
+
+def create_security_services(prim_options=[]):
+    options = [Option("Add/Modify/Delete KMS (Keys/Vaults)", create_kms, 'Processing KMS Tab'),
+               Option("Enable Cloud Guard", enable_cis_cloudguard, 'Enabling Cloud Guard'),
+                Option("ZPR", create_zpr, 'Processing ZPR')]
+
+    if prim_options:
+        options = match_options(options, prim_options)
+        execute_options(options, outdir, prefix, config_file_path,sub_options=sub_child_options)
+    else:
+        options = show_options(options, quit=True, menu=True, index=1)
+        execute_options(options, outdir, prefix, config_file_path)
+
+
+
+def run_utility(prim_options=[]):
+    options = [Option('CIS Compliance Check Script', initiate_cis_scan, 'CIS Compliance Check Script'),
+               Option('ShowOCI Report', run_showoci, 'ShowOCI Report'),
+               Option('OCI FSDR', run_oci_fsdr, 'OCI FSDR')
+    ]
+    if prim_options:
+        options = match_options(options, prim_options)
+        execute_options(options, outdir, prefix, config_file_path,sub_options=sub_child_options)
+    else:
+        options = show_options(options, quit=True, menu=True, index=1)
+        execute_options(options, outdir, prefix, config_file_path)
+
+"""def create_cis_keyvault(*args,**kwargs):
+
+    options = [Option(None, Security.create_cis_keyvault, 'Creating KeyVault')]
+    execute_options(options, outdir, service_dir_kms, service_dir_identity,prefix, ct, region_name, comp_name)
+    # Update modified path list
+    update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_kms])"""
 
 
 def initiate_cis_scan(outdir, prefix, config_file,sub_options=[]):
