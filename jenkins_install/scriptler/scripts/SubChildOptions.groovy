@@ -7,6 +7,7 @@ List cis =  ["<b>CIS</b>:disabled","Download latest compliance checking script",
 List showoci =  ["<b>SHOW OCI</b>:disabled","Download Latest ShowOCI Script", "Execute ShowOCI Script"]
 List ocifsdr = ["<b>OCI FSDR</b>:disabled","Export DR Plan", "Update DR Plan"]
 List customer_connectivity = ["<b>Connectivity</b>:disabled","Create Remote Peering Connections"]
+List zpr = ["Add/Modify/Delete ZPR Namespaces and Attributes","Add/Modify/Delete ZPR Policies"]
 List final_list = []
 
 for (item in SubOptions.split(",")) {
@@ -36,6 +37,9 @@ for (item in SubOptions.split(",")) {
     }
     if (item.equals("Customer Connectivity")){
         final_list += customer_connectivity
+    }
+    if (item.equals("ZPR")){
+        final_list += zpr
     }
 }
 return final_list

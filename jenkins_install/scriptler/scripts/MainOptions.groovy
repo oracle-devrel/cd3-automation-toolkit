@@ -14,7 +14,6 @@ return[
 "Management Services",
 "Developer Services",
 "Security",
-"Logging Services",
 "Software-Defined Data Centers - OCVS",
 "CD3 Services",
 "Other OCI Tools"

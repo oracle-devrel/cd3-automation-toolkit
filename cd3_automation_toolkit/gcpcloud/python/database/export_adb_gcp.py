@@ -290,7 +290,7 @@ def print_adbs_gcp(adb, values_for_column: Dict[str, List], state: Dict, tf_or_t
                 values_for_column = commonTools.export_tags(adb, col_header, values_for_column)
             except Exception:
                 values_for_column[col_header].append("")
-
+  
         else:
             # Extra/custom columns via Excel_Columns mapping
             try:

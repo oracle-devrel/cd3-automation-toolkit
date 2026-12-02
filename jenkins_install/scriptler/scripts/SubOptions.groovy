@@ -9,10 +9,10 @@ List compute  = ["<b>COMPUTE</b>:disabled","Add/Modify/Delete Dedicated VM Hosts
 List storage = ["<b>STORAGE</b>:disabled","Add/Modify/Delete Block Volumes/Block Backup Policy", "Add/Modify/Delete File Systems", "Add/Modify/Delete Object Storage Buckets"]
 List database = ["<b>DATABASE</b>:disabled","Add/Modify/Delete Virtual Machine or Bare Metal DB Systems", "Add/Modify/Delete EXA Infra and EXA VM Clusters", "Add/Modify/Delete Exa DB Homes", "Add/Modify/Delete Exa Databases(CDBs)", "Add/Modify/Delete Exa PDBs", "Add/Modify/Delete ADBs", "Add/Modify/Delete MySQL DBs"]
 List load_balancers = ["<b>LOAD BALANCERS</b>:disabled","Add/Modify/Delete Load Balancers", "Add/Modify/Delete Network Load Balancers"]
-List management_services = ["<b>MANAGEMENT SERVICES</b>:disabled","Add/Modify/Delete Notifications", "Add/Modify/Delete Events", "Add/Modify/Delete Alarms", "Add/Modify/Delete ServiceConnectors"]
+List management_services = ["<b>MANAGEMENT SERVICES</b>:disabled","Add/Modify/Delete Notifications", "Add/Modify/Delete Events", "Add/Modify/Delete Alarms", "Add/Modify/Delete ServiceConnectors", "Add/Modify/Delete Logging"]
 List developer_services = ["<b>DEVELOPER SERVICES</b>:disabled","Add/Modify/Delete OKE Cluster and Nodepools"]
-List security = ["<b>SECURITY</b>:disabled","Add/Modify/Delete KMS (Keys/Vaults)", "Enable Cloud Guard"]
-List logging_services = ["<b>LOGGING SERVICES</b>:disabled","Enable VCN Flow Logs", "Enable LBaaS Logs", "Enable Object Storage Buckets Logs", "Enable File Storage Logs", "Enable Network Firewall Logs"]
+List security = ["<b>SECURITY</b>:disabled","Add/Modify/Delete KMS (Keys/Vaults)", "Enable Cloud Guard", "ZPR"]
+// List logging_services = ["<b>LOGGING SERVICES</b>:disabled","Enable VCN Flow Logs", "Enable LBaaS Logs", "Enable Object Storage Buckets Logs", "Enable File Storage Logs", "Enable Network Firewall Logs"]
 List cd3_services = ["<b>CD3 SERVICES</b>:disabled","Fetch Compartments OCIDs to variables file", "Fetch Protocols to OCI_Protocols"]
 //List utility_services = ["<b>Other OCI Tools</b>:disabled","CIS Compliance Check Script", "ShowOCI Report", "Execute VizOCI", "OCI FSDR"]
 List utility_services = ["<b>Other OCI Tools</b>:disabled","CIS Compliance Check Script", "ShowOCI Report", "OCI FSDR"]
@@ -26,9 +26,9 @@ List ex_compute = ["<b>COMPUTE</b>:disabled","Export Dedicated VM Hosts", "Expor
 List ex_storage = ["<b>STORAGE</b>:disabled","Export Block Volumes/Block Backup Policy", "Export File Systems", "Export Object Storage Buckets"]
 List ex_databases = ["<b>DATABASE</b>:disabled","Export Virtual Machine or Bare Metal DB Systems", "Export EXA Infra and EXA VMClusters", "Export ADBs", "Export EXA Infra DB Homes", "Export EXA Infra Databases(CDBs)", "Export EXA Infra PDBs", "Export MySQL DBs"]
 List ex_lb = ["<b>LOAD BALANCERS</b>:disabled","Export Load Balancers", "Export Network Load Balancers"]
-List ex_management = ["<b>MANAGEMENT SERVICES</b>:disabled","Export Notifications", "Export Events", "Export Alarms", "Export Service Connectors"]
+List ex_management = ["<b>MANAGEMENT SERVICES</b>:disabled","Export Notifications", "Export Events", "Export Alarms", "Export Service Connectors", "Export Logging"]
 List ex_developer = ["<b>DEVELOPER SERVICES</b>:disabled","Export OKE cluster and Nodepools"]
-List ex_security = ["<b>SECURITY</b>:disabled","Export KMS (Keys/Vaults)"]
+List ex_security = ["<b>SECURITY</b>:disabled","Export KMS (Keys/Vaults)","Export ZPR Namespaces and Attributes", "Export ZPR Policies"]
 
 List final_list = []
 for (item in MainOptions.split(",")) {
@@ -74,9 +74,9 @@ final_list += developer_services
 if (item.equals("Security")){
 final_list += security
 }
-if (item.equals("Logging Services")){
-final_list += logging_services
-}
+//if (item.equals("Logging Services")){
+//final_list += logging_services
+//}
 if (item.equals("CD3 Services")){
 final_list += cd3_services
 }

@@ -12,10 +12,9 @@ def validate_params(Workflow,MainOptions,SubOptions,SubChildOptions,AdditionalFi
     "Storage":["Add/Modify/Delete Block Volumes/Block Backup Policy", "Add/Modify/Delete File Systems", "Add/Modify/Delete Object Storage Buckets"],
     "Database":["Add/Modify/Delete Virtual Machine or Bare Metal DB Systems", "Add/Modify/Delete EXA Infra and EXA VM Clusters", "Add/Modify/Delete Exa DB Homes", "Add/Modify/Delete Exa Databases(CDBs)", "Add/Modify/Delete Exa PDBs", "Add/Modify/Delete ADBs", "Add/Modify/Delete MySQL DBs"],
     "Load Balancers":["Add/Modify/Delete Load Balancers", "Add/Modify/Delete Network Load Balancers"],
-    "Management Services":["Add/Modify/Delete Notifications", "Add/Modify/Delete Events", "Add/Modify/Delete Alarms", "Add/Modify/Delete ServiceConnectors"],
+    "Management Services":["Add/Modify/Delete Notifications", "Add/Modify/Delete Events", "Add/Modify/Delete Alarms", "Add/Modify/Delete ServiceConnectors", "Add/Modify/Delete Logging"],
     "Developer Services":["Upload current terraform files/state to Resource Manager", "Add/Modify/Delete OKE Cluster and Nodepools"],
 	"Security":["Add/Modify/Delete KMS (Keys/Vaults)", "Enable Cloud Guard"],
-    "Logging Services":["Enable VCN Flow Logs", "Enable LBaaS Logs", "Enable Object Storage Buckets Logs", "Enable File Storage Logs", "Enable Network Firewall Logs"],
     "CD3 Services":["Fetch Compartments OCIDs to variables file", "Fetch Protocols to OCI_Protocols"],
     "Other OCI Tools":["CIS Compliance Check Script", "ShowOCI Report", "Execute VizOCI", "OCI FSDR"]
     ]
@@ -30,7 +29,7 @@ def validate_params(Workflow,MainOptions,SubOptions,SubChildOptions,AdditionalFi
     "Export Storage":["Export Block Volumes/Block Backup Policy", "Export File Systems", "Export Object Storage Buckets"],
     "Export Databases":["Export Virtual Machine or Bare Metal DB Systems", "Export EXA Infra and EXA VMClusters", "Export ADBs", "Export MySQL DBs"],
     "Export Load Balancers":["Export Load Balancers", "Export Network Load Balancers"],
-    "Export Management Services":["Export Notifications", "Export Events", "Export Alarms", "Export Service Connectors"],
+    "Export Management Services":["Export Notifications", "Export Events", "Export Alarms", "Export Service Connectors", "Export Logging"],
     "Export Developer Services":["Export OKE cluster and Nodepools"],
 	"Export Security":["Export KMS (Keys/Vaults)"],
     "CD3 Services":["Fetch Compartments OCIDs to variables file", "Fetch Protocols to OCI_Protocols"]

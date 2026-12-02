@@ -911,31 +911,12 @@ def export_mysql(inputfile, outdir,config,signer, ct,export_regions,export_tags_
     update_path_list(regions_path=export_regions, service_dirs=[service_dir_mysql_dbsystem])
 
 
-def export_logging(inputfile, outdir, service_dir, config, signer, ct, export_regions, export_tags_list):
-    # Management Services passes its directory; logging keeps its own directory and state.
-    export_logging_logs(inputfile, outdir, service_dir_logging, config, signer, ct, export_regions, export_tags_list)
-    update_path_list(regions_path=export_regions, service_dirs=[service_dir_logging])
-
-
-def export_logging_logs(inputfile, outdir, service_dir, config, signer, ct, export_regions, export_tags_list):
-    managementservices.export_logs(inputfile, outdir, service_dir, config, signer, ct,
-        export_compartments=compartments, export_regions=export_regions, export_tags=export_tags_list)
-    from copy import copy
-    export_ct = copy(ct)
-    export_ct.all_regions = list(export_regions)
-    # Keep tfvars generation and empty-result cleanup inside the export region selection.
-    managementservices.create_terraform_logs(
-        inputfile, outdir, service_dir, prefix, export_ct, regions=export_regions
-    )
-    print("\nExecute the generated import_commands_log-groups.sh and service-specific import_commands_*.sh scripts in each exported region's logging directory to synchronize Terraform with OCI.\n")
-
-
 def export_management_services(prim_options=[]):
     options = [Option("Export Notifications",export_notifications,'Exporting Notifications'),
                Option("Export Events", export_events,'Exporting Events'),
                Option("Export Alarms", export_alarms, 'Exporting Alarms'),
                Option("Export Service Connectors", export_service_connectors, 'Exporting Service Connectors'),
-               Option("Export Logging", export_logging, "Exporting Logging tab")]
+               Option("Export Logging", export_logging, "Exporting Logs")]
     if prim_options:
         options = match_options(options, prim_options)
     else:
@@ -968,6 +949,13 @@ def export_service_connectors(inputfile, outdir, service_dir, config, signer, ct
     managementservices.export_service_connectors(inputfile, outdir, service_dir, config,signer,ct, export_compartments=compartments, export_regions=export_regions,export_tags=export_tags_list)
     create_management_services(prim_options=['Add/Modify/Delete ServiceConnectors'])
     print("\n\nExecute import_commands_serviceconnectors.sh script created under each region directory to synch TF with OCI Service Connectors\n")
+
+def export_logging(inputfile, outdir, service_dir, config, signer, ct, export_regions, export_tags_list):
+    managementservices.export_logs(inputfile, outdir, service_dir_logging, config, signer, ct,export_compartments=compartments, export_regions=export_regions,
+                                   export_tags=export_tags_list)
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_logging])
+    create_management_services(prim_options=['Add/Modify/Delete Logging'])
+    print("\nExecute the generated import_commands_log-groups.sh and service-specific import_commands_*.sh scripts in each exported region's logging directory to synchronize Terraform with OCI.\n")
 
 def export_developer_services(prim_options=[]):
     options = [Option("Export OKE cluster and Nodepools", export_oke, 'Exporting OKE'),
