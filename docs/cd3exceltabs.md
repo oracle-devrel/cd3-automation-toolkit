@@ -253,10 +253,13 @@ Click on the links below to know about the specifics of each tab in the Excel te
     <div style="padding-left: 20px;">
       <ul>
         <li><a href="../tabs#kms-tab">KMS</a></li>
+        <li><a href="../tabs#zpr-tab">ZPR</a></li>
         <li><a href="../tabs#cloud-guard">Cloud Guard</a></li>
       </ul>
-      <a href="../terraform/security/#1vaults">🔗 Sample auto.tfvars for KMS Vaults</a><br>
+       <a href="../terraform/security/#1vaults">🔗 Sample auto.tfvars for KMS Vaults</a><br>
        <a href="../terraform/security/#2keys">🔗 Sample auto.tfvars for KMS Keys</a><br>
+       <a href="../terraform/security/#3zpr">🔗 Sample auto.tfvars for ZPR Namespace and Attributes</a><br>
+       <a href="../terraform/security/#4zpr-policies">🔗 Sample auto.tfvars for ZPR Policies</a><br>
     </div>
 
 

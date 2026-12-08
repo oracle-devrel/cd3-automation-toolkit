@@ -462,7 +462,7 @@ On choosing **"Compute"** in the setUpCloud  menu and **"Add/Modify/Delete Insta
 
 This tab in CD3 excel sheet is used when you need to create block volumes and attach them to the instances in the OCI tenancy. 
 
-Automation Tool Kit also supports sharing of volumes. If the block volume is attached to multiple instances, all the secondary attachements has to be provided as separate rows keeping volume related columns empty. 
+Automation Tool Kit does not support sharing of volumes at the moment. While export of block volumes, if the block volume is attached to multiple instances, it will just fetch details about one attachment.
 
 Selecting `Storage` from the setUpCloud  menu and then choosing `Add/Modify/Delete Block Volumes/Block Backup Policy` allows you to create block volumes in your OCI tenancy.
 
@@ -1219,6 +1219,33 @@ Upon executing setUpCloud.py, choose `Security` from the main menu and `Add/Modi
 
   - Secrets 
   
+
+## ZPR Tab
+
+The ZPR tabs in CD3 Excel sheet can be used to create OCI ZPR namespaces, attributes and policies in the OCI tenancy.
+
+Upon executing setUpCloud.py, choose `Security` from the main menu then `ZPR` from its sub-options and then `Add/Modify/Delete ZPR Namespaces and Attributes` to create ZPR namespace and attributes in OCI Tenancy.
+Chose `Add/Modify/Delete ZPR Policies` to create ZPR policies in OCI Tenancy.
+
+<span style="color: teal; font-weight: bold;">Output File:</span>  ```<outdir>/<region>/<service_dir>/<prefix>_zpr.auto.tfvars``` 
+
+<span style="color: teal; font-weight: bold;">Output File:</span>  ```<outdir>/<region>/<service_dir>/<prefix>_zpr-policies.auto.tfvars``` 
+
+<span style="color: teal; font-weight: bold;">OCI Console Path:</span>  ```Identity & Security -> Zero Trust Packet Routing```
+
+
+<span style="color: teal; font-weight: bold;">
+  Backup Path for previous outputs:
+</span>
+<a href="#backup-info" title="When a menu option is re-run, existing .auto.tfvars files are automatically backed up to this path for easy recovery and comparison" style="text-decoration: none; color: teal; font-weight: normal;">(?)</a>
+<code>&lt;outdir&gt;/&lt;region&gt;/&lt;service_dir&gt;/backup_zpr/&lt;Date&gt;-&lt;Month&gt;-&lt;Time&gt;</code> 
+
+<span style="color: teal; font-weight: bold;">
+  Backup Path for previous outputs:
+</span>
+<a href="#backup-info" title="When a menu option is re-run, existing .auto.tfvars files are automatically backed up to this path for easy recovery and comparison" style="text-decoration: none; color: teal; font-weight: normal;">(?)</a>
+<code>&lt;outdir&gt;/&lt;region&gt;/&lt;service_dir&gt;/backup_zpr-policies/&lt;Date&gt;-&lt;Month&gt;-&lt;Time&gt;</code> 
+
 
 ## Cloud Guard
 
