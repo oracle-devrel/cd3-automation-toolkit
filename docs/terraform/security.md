@@ -155,9 +155,117 @@ keys = {
 
 ```
 
+
+## ZPR - Namespace, Attributes and Policies
+
+## 3.ZPR
+
+- <b>Syntax</b>
+
+```
+    zpr_namespaces = {
+            ## key - Is a unique value to reference the resources respectively
+            key = {
+                    # Required
+                    compartment_id            = string
+                    name                      = string
+                    description               = string
+
+        }
+    }
+    zpr_attributes = {
+            ## key - Is a unique value to reference the resources respectively
+	    key = {
+            	name                            = string
+            	description                     = string
+            	security_attribute_namespace_id = string
+            	validator_values                = list
+    	}
+    }
+    
+```
+
+- <b>Example</b>
+
+```
+// Copyright (c) 2021, 2022, Oracle and/or its affiliates.
+############################
+# Security
+# Create ZPR Namespaces and Attributes
+# Sample import commands:
+# terraform import "module.zpr-namespaces[\"<<namespace terraform variable name>>\"].oci_security_attribute_security_attribute_namespace.zpr_security_attribute_namespace" <<namespace ocid>>
+# terraform import "module.zpr-attributes[\"<<attribute terraform variable name>>\"].oci_security_attribute_security_attribute.zpr_security_attribute" <<attribute import id>>
+############################
+zpr_namespaces = {
+    ns1 = {
+            compartment_id = "root"
+            name           = "ns1"
+            description.   = "ZPR namespace"
+          }
+##Add New ZPR Namespaces for Phoenix here##
+}
+
+zpr_attributes = {
+    fleet-update = {
+            name                            = "fleet-update"
+            description                     = "vm-maintenance"
+            security_attribute_namespace_id = "ns1"
+            validator_values                = []
+    },
+    sensitivity = {
+            name                            = "sensitivity"
+            description                     = "Security Attribute"
+            security_attribute_namespace_id = "ns1"
+            validator_values                = ["val1","val2"]
+    },
+##Add New ZPR Attributes for phoenix here##
+
+}
+
+```
+
+## 4.ZPR-Policies
+
+- <b>Syntax</b>
+
+```
+    zpr_policies = {
+            ## key - Is a unique value to reference the resources respectively
+            key = {
+                    # Required
+                    name                      = string
+                    description               = string
+                    statements                = list
+
+        }
+    }
+    
+```
+
+- <b>Example</b>
+
+```
+// Copyright (c) 2021, 2022, Oracle and/or its affiliates.
+############################
+# Security
+# Create ZPR Policies
+# Sample import command:
+# terraform import "module.zpr-policies[\"<<policy terraform variable name>>\"].oci_zpr_zpr_policy.zpr_policy" <<policy ocid>>
+#############################
+zpr_policies = {
+    Policy1 = {
+            name           = "policy1"
+            description    = "ZPR Policy"
+            statements     = ["statement1","statement2"]
+          }
+##Add New ZPR Policies for Phoenix here##
+}
+
+```
+
 ## Cloud Guard
 
-**3. Cloud Guard Configs**
+**5. Cloud Guard Configs**
 
 - <b>Syntax</b>
 
@@ -201,7 +309,7 @@ keys = {
     }
 ```
 
-**4. Cloud Guard Targets**
+**6. Cloud Guard Targets**
 
 - <b>Syntax</b>
 ```
