@@ -21,19 +21,24 @@ Comments preceed with <b>##</b>.
                     size_in_gbs               = string
                     is_auto_tune_enabled      = string
                     vpus_per_gb               = string
+                    is_reservations_enabled   = bool
+                    attachment_details        = list [
+                        {
+                        attachment_type                     = string
+                        attach_to_instance                  = string
+                        attachment_display_name             = string
+                        device                              = string
+                        encryption_in_transit_type          = string
+                        is_pv_encryption_in_transit_enabled = bool
+                        is_read_only                        = bool
+                        is_shareable                        = bool
+                        use_chap                            = bool
+                        is_agent_auto_iscsi_login_enabled   = bool
+                        },
+                    ]
                     kms_key_id                = string
-                    attach_to_instance        = string
-                    attachment_type           = string
                     backup_policy             = string
                     policy_compartment_id     = string
-                    device                    = string
-                    encryption_in_transit_type= string
-                    attachment_display_name   = string
-                    is_read_only              = bool
-                    is_pv_encryption_in_transit_enabled = bool
-                    is_shareable              = bool
-                    is_agent_auto_iscsi_login_enabled = bool
-                    use_chap                  = bool
                     source_details            = list(map(any))
                     block_volume_replicas     = list(map(any))
                     block_volume_replicas_deletion = bool
@@ -84,10 +89,25 @@ Comments preceed with <b>##</b>.
     
             # Optional
             size_in_gbs          = 500
-            attach_to_instance   = "server01"
-            attachment_type = "iscsi"
+            is_reservations_enabled = true
+            attachment_details = [
+                {
+                attach_to_instance = "bh_test"
+                attachment_type = "iscsi"
+                is_read_only = "true"
+                is_shareable = "true"
+                device = "/dev/oracleoci/oraclevdd"
+                is_pv_encryption_in_transit_enabled = "false"
+                },
+                {
+                attach_to_instance = "bh-test1"
+                attachment_type = "iscsi"
+                is_read_only = false
+                is_shareable = true
+                is_pv_encryption_in_transit_enabled = false
+                },
+            ]
             backup_policy        = "gold"
-            is_pv_encryption_in_transit_enabled = "false"
             source_details       = "blockvolume_source"
             block_volume_replicas = [{
                 availability_domain = "IiKv:US-ASHBURN-AD-3"

@@ -462,7 +462,7 @@ On choosing **"Compute"** in the setUpCloud  menu and **"Add/Modify/Delete Insta
 
 This tab in CD3 excel sheet is used when you need to create block volumes and attach them to the instances in the OCI tenancy. 
 
-Automation Tool Kit does not support sharing of volumes at the moment. While export of block volumes, if the block volume is attached to multiple instances, it will just fetch details about one attachment.
+Automation Tool Kit also supports sharing of volumes. If the block volume is attached to multiple instances, all the secondary attachements has to be provided as separate rows keeping volume related columns empty. 
 
 Selecting `Storage` from the setUpCloud  menu and then choosing `Add/Modify/Delete Block Volumes/Block Backup Policy` allows you to create block volumes in your OCI tenancy.
 
