@@ -130,11 +130,13 @@ Click on the links below to know about the specifics of each tab in the Excel te
       <ul>
         <li><a href="../tabs#logging-tab">Logging</a></li>
       </ul>
-      <a href="../terraform/logging#vcn-flow-logs">🔗 Sample auto.tfvars for VCN Flow Logs</a><br>
-      <a href="../terraform/logging#load-balancer-logs">🔗 Sample auto.tfvars for Load balancer Logs</a><br>
-      <a href="../terraform/logging#object-storage-logs">🔗 Sample auto.tfvars for Object storage Logs</a><br>
-      <a href="../terraform/logging#nfs-logs">🔗 Sample auto.tfvars for File Storage Logs</a><br>
-      <a href="../terraform/logging#firewall-logs">🔗 Sample auto.tfvars for Firewall Logs</a><br>
+      <a href="../terraform/logging#1log-groups">🔗 Sample auto.tfvars for Log Groups</a><br>
+      <a href="../terraform/logging#2vcn-flow-logs">🔗 Sample auto.tfvars for VCN Flow Logs</a><br>
+<a href="../terraform/logging#3load-balancer-logs">🔗 Sample auto.tfvars for Load Balancer Logs</a><br>
+<a href="../terraform/logging#4object-storage-logs">🔗 Sample auto.tfvars for Object Storage Logs</a><br>
+<a href="../terraform/logging#5file-storage-logs">🔗 Sample auto.tfvars for File Storage Logs</a><br>
+<a href="../terraform/logging#6network-firewall-logs">🔗 Sample auto.tfvars for Network Firewall Logs</a><br>
+      
     </div>
 
     <h3 id="developer-services" style="display: flex; align-items: center; gap: 8px;">
