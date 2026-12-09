@@ -2288,7 +2288,7 @@ ct.get_region_ad_dict(config,signer)
 #print("Creating out dir variables...\n")
 if len(outdir_struct.items())==0:
     single_outdir_config = configparser.RawConfigParser()
-    outdir_config_file = os.path.dirname(os.path.abspath(__file__))+"/user-scripts/.outdir_structure_file.properties"
+    outdir_config_file = os.path.dirname(os.path.abspath(__file__))+"/.outdir_structure_file.properties"
     single_outdir_config.read(outdir_config_file)
     for item,val in single_outdir_config.items("Default"):
         varname = "service_dir_" + str(item.replace("-", "_")).strip()

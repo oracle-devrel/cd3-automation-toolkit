@@ -136,7 +136,7 @@ data "oci_core_vcns" "oci_vcns_virtual_nodepool" {
 
 
 module "clusters" {
-  source                          = "../../modules/oke/cluster"
+  source                          = "./modules/oke/cluster"
   for_each                        = var.clusters
   display_name                    = each.value.display_name
   compartment_id                  = length(regexall("ocid1.compartment.oc*", each.value.compartment_id)) > 0 ? each.value.compartment_id : var.compartment_ocids[each.value.compartment_id]
@@ -165,7 +165,7 @@ module "clusters" {
 }
 
 module "nodepools" {
-  source       = "../../modules/oke/nodepool"
+  source       = "./modules/oke/nodepool"
   for_each     = var.nodepools
   tenancy_ocid = var.tenancy_ocid
   display_name = each.value.display_name
@@ -202,7 +202,7 @@ module "nodepools" {
   nodepool_freeform_tags              = each.value.nodepool_freeform_tags
 }
 module "virtual-nodepools" {
-  source                      = "../../modules/oke/virtual-nodepool"
+  source                      = "./modules/oke/virtual-nodepool"
   for_each                    = var.virtual-nodepools
   tenancy_ocid                = var.tenancy_ocid
   display_name                = each.value.display_name

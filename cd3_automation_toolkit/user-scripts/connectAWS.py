@@ -65,6 +65,7 @@ cloud = "AWS"
 
 # Initialize Toolkit Variables
 user_dir = "/cd3user/"+cloud.lower()+"/"
+
 toolkit_dir = os.path.dirname(os.path.abspath(__file__)) + "/.."
 tf_modules_dir = toolkit_dir + "/awscloud/terraform"
 
