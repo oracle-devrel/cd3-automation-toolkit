@@ -122,6 +122,21 @@ Click on the links below to know about the specifics of each tab in the Excel te
       <a href="../terraform/sch">🔗 Sample auto.tfvars for Service Connectors</a>
     </div>
 
+<h3 id="logging-services" style="display: flex; align-items: center; gap: 8px;">
+      <img src="../images/logging.png" alt="Logging" style="height: 30px; width: 30px;">  
+      <b>Logging Services</b>
+    </h3>
+    <div style="padding-left: 20px;">
+      <ul>
+        <li><a href="../tabs#logging-tab">Logging</a></li>
+      </ul>
+      <a href="../terraform/logging#vcn-flow-logs">🔗 Sample auto.tfvars for VCN Flow Logs</a><br>
+      <a href="../terraform/logging#load-balancer-logs">🔗 Sample auto.tfvars for Load balancer Logs</a><br>
+      <a href="../terraform/logging#object-storage-logs">🔗 Sample auto.tfvars for Object storage Logs</a><br>
+      <a href="../terraform/logging#nfs-logs">🔗 Sample auto.tfvars for File Storage Logs</a><br>
+      <a href="../terraform/logging#firewall-logs">🔗 Sample auto.tfvars for Firewall Logs</a><br>
+    </div>
+
     <h3 id="developer-services" style="display: flex; align-items: center; gap: 8px;">
       <img src="../images/oke.png" alt="Observability Icon" style="height: 30px; width: 30px;">  
       <b>Developer Services</b>
@@ -225,25 +240,6 @@ Click on the links below to know about the specifics of each tab in the Excel te
       </ul>
     </div>
 
-
-    <h3 id="logging-services" style="display: flex; align-items: center; gap: 8px;">
-      <img src="../images/logging.png" alt="Logging" style="height: 30px; width: 30px;">  
-      <b>Logging Services</b>
-    </h3>
-    <div style="padding-left: 20px;">
-      <ul>
-        <li><a href="../tabs#vcn-flow-logs">VCN Flow Logs</a></li>
-        <li><a href="../tabs#lbaas-logs">LBaas Logs</a></li>
-        <li><a href="../tabs#oss-logs">OSS Logs</a></li>
-        <li><a href="../tabs#fss-logs">FSS Logs</a></li>
-        <li><a href="../tabs#firewall-logs">Firewall Logs</a></li>
-      </ul>
-      <a href="../terraform/logging#vcn-flow-logs">🔗 Sample auto.tfvars for VCN Flow Logs</a><br>
-      <a href="../terraform/logging#load-balancer-logs">🔗 Sample auto.tfvars for Load balancer Logs</a><br>
-      <a href="../terraform/logging#object-storage-logs">🔗 Sample auto.tfvars for Object storage Logs</a><br>
-      <a href="../terraform/logging#nfs-logs">🔗 Sample auto.tfvars for File Storage Logs</a><br>
-      <a href="../terraform/logging#firewall-logs">🔗 Sample auto.tfvars for Firewall Logs</a><br>
-    </div>
 
 
     <h3 id="security" style="display: flex; align-items: center; gap: 8px;">

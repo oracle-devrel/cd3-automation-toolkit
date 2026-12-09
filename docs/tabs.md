@@ -462,7 +462,7 @@ On choosing **"Compute"** in the setUpCloud  menu and **"Add/Modify/Delete Insta
 
 This tab in CD3 excel sheet is used when you need to create block volumes and attach them to the instances in the OCI tenancy. 
 
-Automation Tool Kit also supports sharing of volumes. If the block volume is attached to multiple instances, all the secondary attachements has to be provided as separate rows keeping volume related columns empty. 
+Automation Tool Kit also supports sharing of volumes. To create a block volume attached to multiple instances, create 2 rows in the excel sheet with first row containing data for all columns and second row containing data only for columns(specific to attachment) - Attached To Instance, Is Readonly, Is Shareable, Is Reservations Enabled, Attach Type(iscsi|paravirtualized). Other columns in this row will not be read by the toolkit. 
 
 Selecting `Storage` from the setUpCloud  menu and then choosing `Add/Modify/Delete Block Volumes/Block Backup Policy` allows you to create block volumes in your OCI tenancy.
 
@@ -916,6 +916,39 @@ The service connector resources provisioning can be initiated by updating the co
     Check point no: **9** in the [Known Behaviour](./knownbehaviour.md#terraform-behavior) section for details on Terraform's behavior when exporting service connectors.
 
 
+## Logging Tab
+
+This enables VCN Flow Logs, Load Balancer, Object Storage, File Storage, and Network Firewall logs using the Logging tab in [CD3-CIS-ManagementServices-template.xlsx](https://github.com/oracle-devrel/cd3-automation-toolkit/blob/main/cd3_automation_toolkit/example/CD3-CIS-ManagementServices-template.xlsx).
+
+Specify the log group name, log service, category, and source resource in the worksheet. Log groups and logs are created in Compartment Name. Source-resource lookup uses Source Compartment Name, falling back to Compartment Name when blank. Compartment names or OCIDs can be provided.
+Log Group Name accepts a name or existing log-group OCID. Repeated references to the same named group in the same region and compartment create one log group resource.
+
+Selecting `Management Services` in the setUpCloud  menu and `Add/Modify/Delete Logging` in submenu will enable creation of logs in OCI tenancy.
+
+
+<span style="color: teal; font-weight: bold;">Output File for Log Groups:</span>  ```<outdir>/<region>/<service_dir>/<prefix>_log-groups.auto.tfvars```
+
+<span style="color: teal; font-weight: bold;">Output File for VCN Flow Logs:</span>  ```<outdir>/<region>/<service_dir>/<prefix>_vcn-flow-logs.auto.tfvars```
+
+<span style="color: teal; font-weight: bold;">Output File for Load Balancer Logs:</span>  ```<outdir>/<region>/<service_dir>/<prefix>_lb-logs.auto.tfvars```
+
+<span style="color: teal; font-weight: bold;">Output File for Object Storage Logs:</span>  ```<outdir>/<region>/<service_dir>/<prefix>_object-storage-logs.auto.tfvars```
+
+<span style="color: teal; font-weight: bold;">Output File for File Storage Logs:</span>  ```<outdir>/<region>/<service_dir>/<prefix>_file-storage-logs.auto.tfvars```
+
+<span style="color: teal; font-weight: bold;">Output File for Network Firewall Logs:</span>  ```<outdir>/<region>/<service_dir>/<prefix>_firewall-logs.auto.tfvars```
+
+
+
+<span style="color: teal; font-weight: bold;">OCI Console Path:</span>  ```Observability and Management -> Logging```
+
+
+<span style="color: teal; font-weight: bold;">
+  Backup Path for previous outputs:
+</span>
+<a href="#backup-info" title="When a menu option is re-run, existing .auto.tfvars files are automatically backed up to this path for easy recovery and comparison" style="text-decoration: none; color: teal; font-weight: normal;">(?)</a>
+<code>&lt;outdir&gt;/&lt;region&gt;/&lt;service_dir&gt;/backup_log-groups/&lt;Date&gt;-&lt;Month&gt;-&lt;Time&gt;</code> 
+
 ## OKE Tab
 
 Use this tab to create OKE components in OCI.
@@ -984,52 +1017,6 @@ Selecting `Developer Services` in the setUpCloud  menu and `Add/Modify/Delete OK
 
 - It has been observed that the order of kubernetes labels change randomly during an export. In such situations a terraform plan detects it as a change to the kubernetes labels.
   
-## VCN FLow Logs
-This will enable Flow logs for all the subnets mentioned in 'SubnetsVLANs' tab of CD3 Excel sheet. Log group for each VCN is created under the same compartment as specified for VCN and all subnets are added as logs to this log group.
-
-<span style="color: teal; font-weight: bold;">Output File:</span> 
-
-| File name | Description|
-|---|---|
-|<prefix\>_vcnflow-logging.auto.tfvars |TF variables file containing log group for each VCN and logs for eachsubnet in that VCN.|
-  
-## LBaaS Logs
-This will enable LBaaS logs for all the LBs mentioned in 'LB-Hostname-Certs' tab of CD3 Excel sheet. Log group for each LBaaS is created under the same compartment as specified for LBaaS and access and error log types are added as logs to this log group.
-
-<span style="color: teal; font-weight: bold;">Output File:</span> 
-
-| File name | Description|
-|---|---|
-|<prefix\>_load-balancers-logging.auto.tfvars |TF variables file containing log group for each LBaaS and its error and access logs.| 
-
-## OSS Logs
-This will enable OSS Bucket logs for all the buckets mentioned in 'Buckets' tab of CD3 Excel sheet. Log group for each bucket is created under the same compartment as specified for bucket and read and write log type is added as logs to this log group.
-
-<span style="color: teal; font-weight: bold;">Output File:</span> 
-
-| File name | Description|
-|---|---|
-|<prefix\>_buckets-logging.auto.tfvars |TF variables file containing log group for each bucket and its write logs.| 
-
-## FSS Logs
-This will enable logs for all the File systems mentioned in 'FSS' tab of CD3 Excel sheet. Log group for each File system is created under the same compartment as specified for FSS and its logs are added to the log group.
-
-<span style="color: teal; font-weight: bold;">Output File:</span> 
-
-| File name | Description|
-|---|---|
-|<prefix\>_nfs-logging.auto.tfvars | TF variables file containing log group for each File system and its logs.| 
-
-## Firewall Logs
-
-This will enable logs for the Firewalls specified in "Firewall" sheet of the Firewall template.. Log group for each Firewall is created under the same compartment as specified for Firewall and its logs are added to the log group.
-
-<span style="color: teal; font-weight: bold;">Output File:</span> 
-
-| File name | Description|
-|---|---|
-|<prefix\>_fw-logging.auto.tfvars | TF variables file containing log group for each Firewall and its logs.| 
-
   
 ## SDDCs Tab
 Use this tab to create OCVS in your tenancy. 
