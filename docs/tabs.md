@@ -925,6 +925,15 @@ Log Group Name accepts a name or existing log-group OCID. Repeated references to
 
 Selecting `Management Services` in the setUpCloud  menu and `Add/Modify/Delete Logging` in submenu will enable creation of logs in OCI tenancy.
 
+| Service | Source Resource Name | Log Category |
+| --- | --- | --- |
+| VCN Flow Logs | For subnet logs, provide VCN Name::Subnet Name or subnet OCID. For VCN-level logs, provide the VCN name or OCID. VNIC-level logs require a VNIC OCID.| all, subnet, vcn, vnic |
+| Load Balancer | Load balancer name or OCID. Names are resolved in the source compartment.| access, error |
+| Object Storage | Bucket name. The current implementation does not resolve bucket OCIDs.| read, write |
+| File Storage | Mount target name or OCID. Names are resolved across availability domains in the source compartment.| nfslogs |
+| Network Firewall | Firewall name or OCID. Names are resolved in the source compartment.| trafficlog, threatlog, tunnellog |
+
+
 
 <span style="color: teal; font-weight: bold;">Output File for Log Groups:</span>  ```<outdir>/<region>/<service_dir>/<prefix>_log-groups.auto.tfvars```
 
