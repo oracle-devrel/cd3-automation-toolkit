@@ -1,0 +1,6 @@
+.git
+.idea
+.oca
+tmp
+**/__pycache__
+**/*.pyc
