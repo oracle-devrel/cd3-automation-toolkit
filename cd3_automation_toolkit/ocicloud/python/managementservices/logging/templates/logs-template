@@ -2,7 +2,16 @@
 # Copyright (c) 2026, Oracle and/or its affiliates. All rights reserved.
 # Licensed under the Universal Permissive License v 1.0 as shown at https://oss.oracle.com/licenses/upl.
 #
-# Logging - tfvars for {{ region }}. Generated from the Logging worksheet.
+############################
+# Logging
+# Allowed Values:
+# compartment_id and source_compartment_id can be compartment OCIDs or compartment hierarchy names delimited by double hyphens "--"
+# Example: compartment_id = "ocid1.compartment.oc1..<<compartment id>>" or compartment_id = "AppDev--Prod" where "AppDev" is the parent of "Prod"
+# compartment_id identifies the log compartment; the log group must be in the same compartment
+# source_compartment_id scopes source name lookup; if omitted or null, compartment_id is used
+# Sample import command for a Service Log:
+# terraform import "module.{{ variable_name|replace('_', '-') }}[\"<<log terraform variable name>>\"].oci_logging_log.log" "logGroupId/<<log group ocid>>/logId/<<log ocid>>"
+############################
 
 {{ variable_name }} = {
   ##Add New Logs for {{ region }} here##
