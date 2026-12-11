@@ -100,6 +100,7 @@ def create_terraform_block_volumes(inputfile, outdir, service_dir, prefix,ct):
 
     volumes = []
     current_volume = None
+    processed_volumes = {}
     volume_keys = set()
     identity_columns = ("Region", "Compartment Name", "Block Name", "Availability Domain(AD1|AD2|AD3)")
 
@@ -109,20 +110,24 @@ def create_terraform_block_volumes(inputfile, outdir, service_dir, prefix,ct):
         if region_value.lower() in {name.lower() for name in commonTools.endNames}:
             break
         attachment = _attachment_from_row(row, i + 1)
-        if not any(_cell_value(row.get(header, "")) for header in identity_columns):
+        block_name = _cell_value(row.get("Block Name", ""))
+        volume_key = (region_value.lower(), block_name)
+        if volume_key in processed_volumes:
+            # Only attachment fields matter after the first row for a volume.
+            current_volume = processed_volumes[volume_key]
+            if attachment is not None:
+                current_volume["attachment_details"].append(attachment)
+            continue
+
+        if not region_value and not block_name:
             if current_volume is None:
                 raise ValueError(f"BlockVolumes row {i + 1}: attachment row has no preceding volume.")
             if attachment is None:
                 raise ValueError(f"BlockVolumes row {i + 1}: continuation row must contain an attachment.")
-            for header, value in row.items():
-                if (commonTools.check_column_headers(header) not in _ATTACHMENT_KEYS
-                        and _cell_value(value)):
-                    raise ValueError(f"BlockVolumes row {i + 1}: volume field {header!r} must be set on the volume row.")
             current_volume["attachment_details"].append(attachment)
             continue
 
-        region = str(df.loc[i,"Region"])
-        region = region.strip().lower()
+        region = region_value.lower()
         if region in commonTools.endNames:
             break
         if region not in ct.all_regions:
@@ -137,14 +142,14 @@ def create_terraform_block_volumes(inputfile, outdir, service_dir, prefix,ct):
         autotune_policies = []
 
         # Check if values are entered for mandatory fields - to create volumes
-        if str(df.loc[i,'Region']).lower() == 'nan' or str(df.loc[i, 'Block Name']).lower() == 'nan' or str(df.loc[i,'Compartment Name']).lower()  == 'nan' or str(df.loc[i,'Availability Domain(AD1|AD2|AD3)']).lower()  == 'nan':
+        if any(not _cell_value(row.get(header, "")) for header in identity_columns):
             print( "The values for Region, Block Name, Compartment Name and Availability Domain cannot be left empty. Please enter a value and try again !!")
             exit(1)
 
-        blockname_tf = commonTools.check_tf_variable(df.loc[i, 'Block Name'])
+        blockname_tf = commonTools.check_tf_variable(block_name)
         volume_key = (region, blockname_tf)
-        if volume_key in volume_keys:
-            raise ValueError(f"BlockVolumes row {i + 1}: duplicate volume name {blockname_tf!r} in {region}.")
+        #if volume_key in volume_keys:
+        #    raise ValueError(f"BlockVolumes row {i + 1}: duplicate volume name {blockname_tf!r} in {region}.")
         volume_keys.add(volume_key)
         tempStr['block_tf_name'] = blockname_tf
         tempStr['attachment_details'] = [attachment] if attachment else []
@@ -321,6 +326,7 @@ def create_terraform_block_volumes(inputfile, outdir, service_dir, prefix,ct):
 
         # Keep the context mutable until subsequent attachment rows are collected.
         current_volume = tempStr
+        processed_volumes[volume_key] = tempStr
         volumes.append((region, tempStr))
 
     for region, volume in volumes:

@@ -82,7 +82,7 @@ def checklabel(lable, count):
     if (lable == "Nan") or (lable == "") or (lable == "NaN") or (lable == "nan"):
         pass
     else:
-        regex = re.compile('[@_!#$%^&* ()<>?/\|}{~:]')
+        regex = re.compile(r'[@_!#$%^&* ()<>?/|}{~:]')
         if (regex.search(lable) == None):
             pass
         else:
