@@ -806,7 +806,7 @@ def export_zpr_bs_attrs(inputfile, outdir,config, signer, ct, export_regions,exp
     execute_options(options, outdir, prefix, config)
     print("\n\nExecute import_commands_fss.sh script created under each region directory to synch TF with OCI FSS objects\n")
     # Update modified path list
-    update_path_list(regions_path=export_regions, service_dirs=[service_dir_fss])
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_zpr])
 
 def export_zpr_policies(inputfile, outdir,config, signer, ct, export_regions,export_tags_list):
     #compartments = ct.get_compartment_map(var_file,'FSS objects')
@@ -815,6 +815,7 @@ def export_zpr_policies(inputfile, outdir,config, signer, ct, export_regions,exp
     execute_options(options, outdir, prefix, config)
     print("\n\nExecute import_commands_fss.sh script created under each region directory to synch TF with OCI FSS objects\n")
     # Update modified path list
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_zpr])
 
 
 
@@ -923,7 +924,6 @@ def export_management_services(prim_options=[]):
         options = show_options(options, quit=True, menu=True, index=1)
     execute_options(options, inputfile, outdir, service_dir_managementservices, config, signer, ct, export_regions, export_tags_list)
     # Update modified path list
-    update_path_list(regions_path=export_regions, service_dirs=[service_dir_managementservices])
 
 
 def export_notifications(inputfile, outdir, service_dir, config, signer, ct, export_regions, export_tags_list):
@@ -931,31 +931,38 @@ def export_notifications(inputfile, outdir, service_dir, config, signer, ct, exp
     managementservices.export_notifications(inputfile, outdir, service_dir, config,signer,ct, export_compartments=compartments, export_regions=export_regions,export_tags=export_tags_list)
     create_management_services(prim_options=['Add/Modify/Delete Notifications'])
     print("\n\nExecute import_commands_notifications.sh script created under each region directory to synch TF with OCI Notifications\n")
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_managementservices])
+
 
 def export_events(inputfile, outdir, service_dir, config, signer, ct, export_regions,export_tags_list):
     #compartments = ct.get_compartment_map(var_file,'Events')
     managementservices.export_events(inputfile, outdir, service_dir, config,signer,ct, export_compartments=compartments, export_regions=export_regions, export_tags=export_tags_list)
     create_management_services(prim_options=['Add/Modify/Delete Events'])
     print("\n\nExecute import_commands_events.sh script created under each region directory to synch TF with OCI Events\n")
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_managementservices])
 
 def export_alarms(inputfile, outdir, service_dir, config, signer, ct, export_regions, export_tags_list):
     #compartments = ct.get_compartment_map(var_file,'Alarms')
     managementservices.export_alarms(inputfile, outdir, service_dir, config,signer,ct,  export_compartments=compartments, export_regions=export_regions, export_tags=export_tags_list)
     create_management_services(prim_options=['Add/Modify/Delete Alarms'])
     print("\n\nExecute import_commands_alarms.sh script created under each region directory to synch TF with OCI Alarms\n")
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_managementservices])
 
 def export_service_connectors(inputfile, outdir, service_dir, config, signer, ct, export_regions,export_tags_list):
     #compartments = ct.get_compartment_map(var_file,'Service Connectors')
     managementservices.export_service_connectors(inputfile, outdir, service_dir, config,signer,ct, export_compartments=compartments, export_regions=export_regions,export_tags=export_tags_list)
     create_management_services(prim_options=['Add/Modify/Delete ServiceConnectors'])
     print("\n\nExecute import_commands_serviceconnectors.sh script created under each region directory to synch TF with OCI Service Connectors\n")
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_managementservices])
+
 
 def export_logging(inputfile, outdir, service_dir, config, signer, ct, export_regions, export_tags_list):
     managementservices.export_logs(inputfile, outdir, service_dir_logging, config, signer, ct,export_compartments=compartments, export_regions=export_regions,
                                    export_tags=export_tags_list)
-    update_path_list(regions_path=export_regions, service_dirs=[service_dir_logging])
     create_management_services(prim_options=['Add/Modify/Delete Logging'])
     print("\nExecute the generated import_commands_log-groups.sh and service-specific import_commands_*.sh scripts in each exported region's logging directory to synchronize Terraform with OCI.\n")
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_logging])
+
 
 def export_developer_services(prim_options=[]):
     options = [Option("Export OKE cluster and Nodepools", export_oke, 'Exporting OKE'),
@@ -2193,11 +2200,25 @@ try:
 
     inputfile = setUpOCI_props.get('Default','cd3file').strip()
     outdir = setUpOCI_props.get('Default', 'outdir').strip()
+
+    updated_paths_file = f'{outdir}/.safe/updated_paths.safe'
+    with open(updated_paths_file, 'w+') as f:
+        for item in updated_paths:
+            f.write(str(item).replace('//', '/') + "\n")
+    f.close()
+    import_scripts_file = f'{outdir}/.safe/import_scripts.safe'
+    with open(import_scripts_file, 'w+') as f:
+        for item in import_scripts:
+            f.write(str(item).replace('//', '/') + "\n")
+    f.close()
+
     #tf_or_tofu = setUpOCI_props.get('Default', 'tf_or_tofu').strip().lower()
     tf_or_tofu = "terraform"
     prefix = setUpOCI_props.get('Default', 'prefix').strip()
     auth_mechanism = setUpOCI_props.get('Default', 'auth_mechanism').strip().lower()
     config_file_path = setUpOCI_props.get('Default', 'config_file').strip() or DEFAULT_LOCATION
+
+
 
     if not outdir:
         exit_menu('input outdir location cannot be left blank. Exiting... ')
