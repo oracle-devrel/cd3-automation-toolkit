@@ -462,7 +462,7 @@ On choosing **"Compute"** in the setUpCloud  menu and **"Add/Modify/Delete Insta
 
 This tab in CD3 excel sheet is used when you need to create block volumes and attach them to the instances in the OCI tenancy. 
 
-Automation Tool Kit also supports sharing of volumes. To create a block volume attached to multiple instances, create 2 rows in the excel sheet with first row containing data for all columns and second row containing data only for columns(specific to attachment) - Attached To Instance, Is Readonly, Is Shareable, Is Reservations Enabled, Attach Type(iscsi|paravirtualized). Other columns in this row will not be read by the toolkit. 
+Automation Tool Kit also supports sharing of volumes. To create a block volume attached to multiple instances, create 2 rows in the excel sheet with first row containing data for all columns and second row containing data only for columns(specific to attachment) - Attached To Instance, Is Readonly, Is Shareable, Is Reservations Enabled, Attach Type(iscsi|paravirtualized), Is PV Encryption In Transit Enabled. Other columns in this row will not be read by the toolkit. 
 
 Selecting `Storage` from the setUpCloud  menu and then choosing `Add/Modify/Delete Block Volumes/Block Backup Policy` allows you to create block volumes in your OCI tenancy.
 
