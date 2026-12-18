@@ -215,11 +215,11 @@ As a temporary work-around, open the *<prefix\>_kms_auto.tfvars* file and remove
 
 **12.**
   - When exporting events, post executing the *import_commands_events.sh* script, the plan shows changes as below. Ignore this and proceed with *apply* as it will not change anything in the OCI console for events.
-    ![image](../images/zpr_policies_tfplan.png)
+    ![image](../images/events_tfplan.png)
 
 **13.**
-  - When exporting ZPR Policies, post executing the *import_commands_zpr_policies.sh* script, the plan shows changes as below. Ignore this and proceed with *apply* as it will not change anything in the OCI console for ZPR Policies.
-    ![image](../images/events_tfplan.png)
+  - When exporting ZPR Policies, post executing the *import_commands_zpr_policies.sh* script, the plan shows changes as below. Ignore this and proceed with *apply* as it will not change anything in the OCI console for ZPR Policies. 
+    ![image](../images/zpr_policies_tfplan.png)
 
 **14.Terraform Forces Resource Replacement for OCI CDB with Database Management Enabled** <br>
 <br>

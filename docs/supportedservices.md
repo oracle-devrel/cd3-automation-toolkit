@@ -182,10 +182,15 @@
             <div class="description">
                 <p><i>Vaults and Keys</i></p>
             </div>
+            <p><a href="../cd3exceltabs#security"><b>ZPR</b></a></p>
+            <div class="description">
+                <p><i>ZPR</i></p>
+            </div>
             <p><a href="../cd3exceltabs#security"><b>Cloud Guard</b></a></p>
             <div class="description">
                 <p><i>Cloud Guard</i></p>
             </div>
+            
         </div>
         <div class="service-card">
             <div class="card-title">

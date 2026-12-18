@@ -50,7 +50,7 @@ log_groups = {
         ## key - Is a unique value to reference the resources respectively
         key = {
             compartment_id           = string
-	    source_compartment_id.   = string
+	        source_compartment_id.   = string
             display_name             = string
             log_group_id             = string
             log_type                 = string
@@ -104,7 +104,7 @@ vcn_flow_logs = {
         ## key - Is a unique value to reference the resources respectively
         key = {
             compartment_id           = string
-	    source_compartment_id.   = string
+	        source_compartment_id.   = string
             display_name             = string
             log_group_id             = string
             log_type                 = string
@@ -158,7 +158,7 @@ lb_logs = {
         ## key - Is a unique value to reference the resources respectively
         key = {
             compartment_id           = string
-	    source_compartment_id.   = string
+	        source_compartment_id.   = string
             display_name             = string
             log_group_id             = string
             log_type                 = string
@@ -212,7 +212,7 @@ object_storage_logs = {
         ## key - Is a unique value to reference the resources respectively
         key = {
             compartment_id           = string
-	    source_compartment_id.   = string
+	        source_compartment_id.   = string
             display_name             = string
             log_group_id             = string
             log_type                 = string
@@ -267,7 +267,7 @@ file_storage_logs = {
         ## key - Is a unique value to reference the resources respectively
         key = {
             compartment_id           = string
-	    source_compartment_id.   = string
+	        source_compartment_id.   = string
             display_name             = string
             log_group_id             = string
             log_type                 = string

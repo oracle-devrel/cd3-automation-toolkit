@@ -19,9 +19,20 @@ To allow creation and export of specific OCI services using the toolkit, apply t
 
 <br> 
 
-<b>🔐 Additional IAM Policies for Jenkins Integrations </b>
+<b>🔐 Additional IAM Policies for Remote state with CLI </b>
 
-These permissions enable Jenkins to interact with OCI DevOps and Object Storage for CD3 automation
+If you are using Instance Principal authentication with CD3 CLI and want to use remote Terraform state only, you still need an OCI user/service account and the required Object Storage policies as below:
+
+!!! Example "Additional policies needed when using toolkit with CLI(Remote State)"
+    Allow group <i><group_name\></i> to read buckets in tenancy <br>
+    Allow group <i><group_name\></i>to manage objects in tenancy <br>
+
+> Replace <i><group_name\></i> with the actual IAM group in your tenancy.
+
+
+<b>🔐 Additional IAM Policies for Jenkins Integration </b>
+
+OCI DevOps Git Repository uses API-key authentication, and the remote state bucket uses S3 credentials. Both belong to an OCI user/service account, so if you are using Instance Principal authentication and want to use CD3 with Jenkins, you would need an OCI user/service account and required policies as below:
 
 !!! Example "Additional policies needed when using toolkit with Jenkins"
     Allow group <i><group_name\></i> to read devops-project in tenancy <br>
@@ -29,5 +40,5 @@ These permissions enable Jenkins to interact with OCI DevOps and Object Storage 
     Allow group <i><group_name\></i> to read buckets in tenancy <br>
     Allow group <i><group_name\></i>to manage objects in tenancy <br>
 
-
 > Replace <i><group_name\></i> with the actual IAM group in your tenancy.
+
