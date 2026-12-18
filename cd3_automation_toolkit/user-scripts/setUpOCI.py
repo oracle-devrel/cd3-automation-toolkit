@@ -1615,7 +1615,7 @@ def create_logging(inputfile, outdir, service_dir, prefix, ct):
     return regions
 
 
-def create_kms():
+def create_kms(outdir, prefix, config_file_path):
     errors = False
     if (workflow_type == 'create_resources'):
         choices = [Option("Validate KMS", None, None)]
@@ -1651,7 +1651,7 @@ def create_zpr_policies(outdir, prefix, config_file,sub_options=[]):
     # Update modified path list
     update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_zpr])
 
-def enable_cis_cloudguard():
+def enable_cis_cloudguard(outdir, prefix, config_file_path):
     if not devops:
         region = input("Enter Reporting Region for Cloud Guard eg london(Defaults to Home Region if left empty): ")
         compartment_id = input(
