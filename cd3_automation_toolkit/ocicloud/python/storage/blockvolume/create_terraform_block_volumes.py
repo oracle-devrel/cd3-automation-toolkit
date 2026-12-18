@@ -102,7 +102,6 @@ def create_terraform_block_volumes(inputfile, outdir, service_dir, prefix,ct):
     current_volume = None
     processed_volumes = {}
     volume_keys = set()
-    identity_columns = ("Region", "Compartment Name", "Block Name", "Availability Domain(AD1|AD2|AD3)")
 
     for i in df.index:
         row = df.loc[i]
@@ -140,11 +139,6 @@ def create_terraform_block_volumes(inputfile, outdir, service_dir, prefix,ct):
         source_details = []
         block_volume_replicas = []
         autotune_policies = []
-
-        # Check if values are entered for mandatory fields - to create volumes
-        if any(not _cell_value(row.get(header, "")) for header in identity_columns):
-            print( "The values for Region, Block Name, Compartment Name and Availability Domain cannot be left empty. Please enter a value and try again !!")
-            exit(1)
 
         blockname_tf = commonTools.check_tf_variable(block_name)
         volume_key = (region, blockname_tf)

@@ -956,6 +956,10 @@ def validate_instances(filename,comp_ids,subnetobj,vcn_subnet_list,vcn_nsg_list)
     else:
         return False
 
+def _cell_value(value):
+    value = str(value).strip()
+    return "" if value.lower() in ("nan", "none", "<na>") else value
+
 def validate_blockvols(filename,comp_ids):
     bvs_empty_check = False
     bvs_invalid_check = False
@@ -967,6 +971,7 @@ def validate_blockvols(filename,comp_ids):
     dfinst = commonTools.data_frame(filename, 'Instances')
     values_list = dfinst['Display Name'].tolist()
     inst_ad_list = dfinst['Display Name']+'_'+dfinst['Availability Domain(AD1|AD2|AD3)']
+    identity_columns = ("Region", "Compartment Name", "Block Name", "Availability Domain(AD1|AD2|AD3)")
     dfcolumns = dfvol.columns.values.tolist()
     for i in dfvol.index:
         region = str(dfvol.loc[i, 'Region']).strip().lower()
@@ -1072,6 +1077,9 @@ def validate_blockvols(filename,comp_ids):
                 dfvol.loc[i, 'Attach Type(iscsi|paravirtualized)']).strip().lower() == 'nan') and str(
                 dfvol.loc[i, 'Device']).strip().lower() != 'nan':
             log(f'ROW {i + 3} : Wrong value at column "Device".Attached To Instance and Attach Type can not be left blank')
+            bvs_invalid_check = True
+        if any(not _cell_value(dfvol.loc[i].get(header, "")) for header in identity_columns) and str(dfvol.loc[i, 'Attached To Instance']).strip().lower() == 'nan':
+            log(f'ROW {i+3} :The values for Region, Block Name, Compartment Name and Availability Domain cannot be left empty. Please enter a value and try again !!')
             bvs_invalid_check = True
         # Check if values are entered for mandatory fields - to attach volumes to instances
         if str(dfvol.loc[i, 'Attached To Instance']).strip().lower() != 'nan' and str(dfvol.loc[i, 'Attach Type(iscsi|paravirtualized)']).strip().lower() == 'nan':
