@@ -970,8 +970,11 @@ def validate_blockvols(filename,comp_ids):
     dfvol = commonTools.data_frame(filename, 'BlockVolumes')
     dfinst = commonTools.data_frame(filename, 'Instances')
     values_list = dfinst['Display Name'].tolist()
-    inst_ad_list = dfinst['Display Name']+'_'+dfinst['Availability Domain(AD1|AD2|AD3)']
-    identity_columns = ("Region", "Compartment Name", "Block Name", "Availability Domain(AD1|AD2|AD3)")
+    ad_col = "Availability Domain(AD1|AD2|AD3)"
+    identity_columns = ("Region", "Compartment Name", "Block Name", ad_col)
+    instance_ads = {str(x).lower() for x in dfinst['Display Name'] + '_' + dfinst[ad_col]}
+    volume_ads = {}
+    volume_ad = ""
     dfcolumns = dfvol.columns.values.tolist()
     for i in dfvol.index:
         region = str(dfvol.loc[i, 'Region']).strip().lower()
@@ -1078,8 +1081,23 @@ def validate_blockvols(filename,comp_ids):
                 dfvol.loc[i, 'Device']).strip().lower() != 'nan':
             log(f'ROW {i + 3} : Wrong value at column "Device".Attached To Instance and Attach Type can not be left blank')
             bvs_invalid_check = True
-        if any(not _cell_value(dfvol.loc[i].get(header, "")) for header in identity_columns) and str(dfvol.loc[i, 'Attached To Instance']).strip().lower() == 'nan':
-            log(f'ROW {i+3} :The values for Region, Block Name, Compartment Name and Availability Domain cannot be left empty. Please enter a value and try again !!')
+        row = dfvol.loc[i]
+        instance = _cell_value(row['Attached To Instance'])
+        row_ad = _cell_value(row[ad_col]).lower()
+        key = (_cell_value(row['Region']).lower(), _cell_value(row['Block Name']))
+        if any(key):
+            if key not in volume_ads and any(not _cell_value(row[c]) for c in identity_columns):
+                log(f'ROW {i+3} : A new volume needs Region, Compartment Name, Block Name and Availability Domain.')
+                bvs_invalid_check = True
+                volume_ad = ""
+                continue
+            volume_ad = volume_ads.setdefault(key, row_ad)
+        elif not volume_ad or not instance:
+            log(f'ROW {i+3} : An additional attachment requires a preceding volume and an instance.')
+            bvs_invalid_check = True
+            continue
+        if row_ad and row_ad != volume_ad:
+            log(f'ROW {i+3} : Attachment AD must match the volume AD {volume_ad.upper()}.')
             bvs_invalid_check = True
         # Check if values are entered for mandatory fields - to attach volumes to instances
         if str(dfvol.loc[i, 'Attached To Instance']).strip().lower() != 'nan' and str(dfvol.loc[i, 'Attach Type(iscsi|paravirtualized)']).strip().lower() == 'nan':
@@ -1090,12 +1108,11 @@ def validate_blockvols(filename,comp_ids):
             log(f'ROW {i+3} : Field "Attached To Instance" is empty for Attachment Type {dfvol.loc[i,"Attach Type(iscsi|paravirtualized)"]}.')
             bvs_invalid_check = True
 
-        if(str(dfvol.loc[i, 'Attached To Instance']).strip().lower() != 'nan' and str(dfvol.loc[i, 'Attach Type(iscsi|paravirtualized)']).strip().lower() != 'nan'):
-            # Cross check the instance names in Instances and Block Volumes sheet
-            instance_name_check = compare_values([x for x in values_list],str(dfvol.loc[i, 'Attached To Instance']),[i, 'Attached To Instance', 'Instances'])
-
-            # Cross check the ADs in Instances and Block Volumes sheet
-            bv_ad_check = compare_values([str(x).lower() for x in inst_ad_list.tolist()],str(dfvol.loc[i, 'Attached To Instance']).lower()+'_'+str(dfvol.loc[i, 'Availability Domain(AD1|AD2|AD3)']).lower(),[i, 'Availability Domain(AD1|AD2|AD3)', 'Instances'])
+        if instance and _cell_value(row['Attach Type(iscsi|paravirtualized)']):
+            instance_name_check |= compare_values(
+                values_list, instance, [i, 'Attached To Instance', 'Instances'])
+            bv_ad_check |= compare_values(
+                instance_ads, f"{instance.lower()}_{volume_ad}", [i, ad_col, 'Instances'])
 
     if any([bvs_empty_check, bvs_comp_check, bvs_invalid_check, instance_name_check, bv_ad_check]):
         print("Null or Wrong value Check failed!!")
