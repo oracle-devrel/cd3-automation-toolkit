@@ -31,6 +31,10 @@ variable "freeform_tags" {
   description = "Free-form tags for the volume"
   type        = map(string)
 }
+variable "is_reservations_enabled" {
+  type    = bool
+  default = false
+}
 
 variable "defined_tags" {
   description = "Defined tags for the volume"
@@ -98,47 +102,26 @@ variable "policy_tf_compartment_id" {
   default     = ""
 }
 
-variable "attachment_type" {
-  description = "The attachment type iscsi or para-virtualized"
-  type        = string
-  default     = ""
-}
-
-
-#Volume Attachment Optional Params
-variable "device" {
-  type    = string
-  default = null
-}
-variable "attachment_display_name" {
-  type    = string
-  default = null
-}
-variable "encryption_in_transit_type" {
-  type    = string
-  default = null
-}
-variable "is_pv_encryption_in_transit_enabled" {
-  type    = bool
-  default = null
-}
-variable "is_read_only" {
-  type    = bool
-  default = null
-}
-variable "is_shareable" {
-  type    = bool
-  default = null
-}
-variable "use_chap" {
-  type    = bool
-  default = null
-}
-variable "is_agent_auto_iscsi_login_enabled" {
-  type    = bool
-  default = null
-}
 variable "blockvolume_source_ocids" {
   type    = map(any)
   default = {}
+}
+
+variable "attachment_details" {
+  description = "Volume attachments with stable keys; null uses the legacy single-attachment inputs."
+  type = list(object({
+    attachment_key                      = optional(string)
+    attachment_type                     = string
+    attach_to_instance                  = string
+    attach_to_instance_ocid             = string
+    attachment_display_name             = optional(string)
+    device                              = optional(string)
+    encryption_in_transit_type          = optional(string)
+    is_pv_encryption_in_transit_enabled = optional(bool)
+    is_read_only                        = optional(bool)
+    is_shareable                        = optional(bool)
+    use_chap                            = optional(bool)
+    is_agent_auto_iscsi_login_enabled   = optional(bool)
+  }))
+  default = null
 }

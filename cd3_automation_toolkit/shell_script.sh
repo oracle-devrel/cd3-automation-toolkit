@@ -13,7 +13,8 @@ sudo dnf install python-pip -y
 #sudo ln -s /usr/bin/pip3 /usr/bin/pip
 
 # Install required Python packages
-pip install --user oci-cli==3.92.0
+pip install --user boto3
+pip install --user oci-cli==3.94.0
 pip install --user azure.identity
 pip install --user azure.mgmt.compute
 pip install --user azure.mgmt.oracledatabase

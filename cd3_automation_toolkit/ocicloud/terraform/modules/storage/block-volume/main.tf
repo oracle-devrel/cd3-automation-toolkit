@@ -13,6 +13,7 @@ resource "oci_core_volume" "block_volume" {
   defined_tags         = var.defined_tags
   display_name         = var.display_name
   is_auto_tune_enabled = var.is_auto_tune_enabled
+  is_reservations_enabled = var.is_reservations_enabled
   vpus_per_gb          = var.vpus_per_gb
   kms_key_id           = var.kms_key_id
   size_in_gbs          = var.size_in_gbs
@@ -49,20 +50,19 @@ resource "oci_core_volume" "block_volume" {
 }
 
 resource "oci_core_volume_attachment" "block_vol_instance_attachment" {
-  count           = var.attachment_type != null ? 1 : 0
-  attachment_type = var.attachment_type
-  instance_id     = var.attach_to_instance
-  volume_id       = oci_core_volume.block_volume.id
+  for_each                            = var.attachment_details != null ? {for item in var.attachment_details:"${var.display_name}_${item.attach_to_instance}_attachment" => item }:{}
+  attachment_type                     = each.value.attachment_type
+  instance_id                         = each.value.attach_to_instance_ocid
+  display_name                        = each.value.attachment_display_name
+  device                              = each.value.device
+  encryption_in_transit_type          = each.value.encryption_in_transit_type
+  is_pv_encryption_in_transit_enabled = each.value.is_pv_encryption_in_transit_enabled
+  is_read_only                        = each.value.is_read_only
+  is_shareable                        = each.value.is_shareable
+  use_chap                            = each.value.use_chap
+  is_agent_auto_iscsi_login_enabled   = each.value.is_agent_auto_iscsi_login_enabled
+  volume_id                           = oci_core_volume.block_volume.id
 
-  #optional
-  device                              = var.device
-  display_name                        = var.attachment_display_name
-  encryption_in_transit_type          = var.encryption_in_transit_type          # Applicable when attachment_type=iscsi
-  is_pv_encryption_in_transit_enabled = var.is_pv_encryption_in_transit_enabled # Applicable when attachment_type=paravirtualized
-  is_read_only                        = var.is_read_only
-  is_shareable                        = var.is_shareable
-  use_chap                            = var.use_chap                          # Applicable when attachment_type=iscsi
-  is_agent_auto_iscsi_login_enabled   = var.is_agent_auto_iscsi_login_enabled # Applicable when attachment_type=iscsi
   lifecycle {
     ignore_changes = [timeouts]
   }

@@ -83,3 +83,8 @@ variable "freeform_tags" {
   type    = map(any)
   default = {}
 }
+
+variable "source_parameters" {
+  type    = map(string)
+  default = null
+}

@@ -272,9 +272,10 @@ def create_terraform_lbr_hostname_certs(inputfile, outdir, service_dir, prefix, 
                         tempStr['ip_address'] = (
                         reserved_ip_parts[1] if len(reserved_ip_parts) > 1 else ''
                         )
-                        tempStr['hostname_label'] = (
-                        reserved_ip_parts[2] if len(reserved_ip_parts) > 2 else str(tempStr.get('lbr_tf_name', ''))
-                        )
+                        tempStr['hostname_label'] = (reserved_ip_parts[2] if len(reserved_ip_parts) > 2 else str(tempStr.get('lbr_tf_name', '')))
+                        regex = re.compile('[^a-zA-Z0-9]')
+                        tempStr['hostname_label'] = regex.sub('', tempStr['hostname_label'])
+
                         reserved_private_ips_str[region] += reserved_private_ips_template.render(tempStr)
                     else:
                          reserved_ips_str[region] += reserved_ips_template.render(tempStr)

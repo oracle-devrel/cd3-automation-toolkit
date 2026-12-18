@@ -31,7 +31,7 @@ data "oci_database_cloud_exadata_infrastructures" "oci_cloud_exadata_infrastruct
 
 module "db-homes" {
   #depends_on = [module.exa-vmclusters]
-  source                         = "../../modules/database/db-home"
+  source                         = "./modules/database/db-home"
   for_each                       = var.db_homes != null ? var.db_homes : {}
   compartment_id                 = each.value.compartment_id != null ? (length(regexall("ocid1.compartment.oc*", each.value.compartment_id)) > 0 ? each.value.compartment_id : var.compartment_ocids[each.value.compartment_id]) : null
   db_version                     = each.value.db_version
@@ -71,7 +71,7 @@ data "oci_database_cloud_vm_clusters" "oci_cloud_vm_clusters_dbh" {
 }
 
 module "databases" {
-  source = "../../modules/database/cdb"
+  source = "./modules/database/cdb"
   #depends_on = [module.db-homes]
 
   for_each       = var.cdb_databases != null ? var.cdb_databases : {}
@@ -155,7 +155,7 @@ data "oci_secrets_secretbundle" "tde_wallet_password" {
 
 module "pdb-databases" {
   for_each = var.pdb_databases != null ? var.pdb_databases : {}
-  source   = "../../modules/database/pdb"
+  source   = "./modules/database/pdb"
   #container_database_id = each.value.cdb_name != null ? try(merge(module.databases.*...)[each.value.cdb_name]["cdb_name_tf_id"], data.oci_database_databases.existing_cdb_dbs[each.key].databases[0].id) : null
   container_database_id          = each.value.database_id != null ? (length(regexall("ocid1.database.oc*", each.value.database_id)) > 0 ? each.value.database_id : try(merge(module.databases.*...)[each.value.database_id]["cdb_name_tf_id"], data.oci_database_databases.existing_cdb_dbs[each.key].databases[0].id)) : null
   exadata_infrastructure_comp_id = each.value.exadata_infrastructure_comp_id

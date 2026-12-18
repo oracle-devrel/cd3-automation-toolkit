@@ -29,6 +29,7 @@ resource "oci_core_vcn" "vcn" {
   display_name   = var.display_name
   dns_label      = var.dns_label
   freeform_tags  = var.freeform_tags
+  security_attributes = var.security_attributes
   is_ipv6enabled = local.is_ipv6enabled
   #is_ipv6enabled = false
   #is_ipv6enabled                   = var.is_ipv6enabled

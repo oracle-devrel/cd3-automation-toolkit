@@ -1,0 +1,22 @@
+{% if count == 0 %}
+# Copyright (c) 2026, Oracle and/or its affiliates. All rights reserved.
+# Licensed under the Universal Permissive License v 1.0 as shown at https://oss.oracle.com/licenses/upl.
+#
+############################
+# Security
+# Create ZPR Policies
+# Sample import command:
+# terraform import "module.zpr-policies[\"<<policy terraform variable name>>\"].oci_zpr_zpr_policy.zpr_policy" <<policy ocid>>
+############################
+
+zpr_policies = {
+    ##Add New ZPR Policies for {{ region|lower }} here##
+}
+{% else %}
+
+    {{ zpr_policy_tf_name }} = {
+            name        = "{{ zpr_policy_name }}"
+            description = "{{ policy_description }}"
+            statements  = [{% for statement in policy_statements %}"{{ statement }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+    },
+{% endif %}

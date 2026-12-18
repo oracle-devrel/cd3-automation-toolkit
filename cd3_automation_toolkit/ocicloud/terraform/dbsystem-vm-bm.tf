@@ -56,5 +56,7 @@ module "dbsystems-vm-bm" {
   recovery_window_in_days = each.value.recovery_window_in_days
   defined_tags            = each.value.defined_tags
   freeform_tags           = each.value.freeform_tags
+  security_attributes     = each.value.security_attributes
+
 
 }

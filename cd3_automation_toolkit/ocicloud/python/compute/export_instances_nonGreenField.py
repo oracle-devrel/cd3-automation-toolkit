@@ -91,6 +91,13 @@ def adding_columns_values(region, ad, fd, vs, publicip, privateip, os_dname, sha
                 values_for_column_instances[col_header].append(d_host.data.display_name)
         elif (col_header == "Custom Policy Compartment Name"):
             values_for_column_instances[col_header].append(cpcn)
+        elif col_header in ["Licensing Configs","licensing_configs","licensing configs"]:
+            if instance_data.licensing_configs:
+                licensing_data = f'{instance_data.licensing_configs[0].type}:{instance_data.licensing_configs[0].license_type}'
+            else:
+
+                licensing_data = ""
+            values_for_column_instances[col_header].append(licensing_data)
         elif str(col_header).lower() in ociCommonTools.tagColumns:
             values_for_column_instances = ociCommonTools.export_tags(instance_data, col_header,
                                                                   values_for_column_instances)

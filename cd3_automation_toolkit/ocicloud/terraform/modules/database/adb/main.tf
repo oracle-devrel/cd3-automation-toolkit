@@ -68,6 +68,7 @@ resource "oci_database_autonomous_database" "autonomous_database" {
   remote_disaster_recovery_type          = var.remote_disaster_recovery_type != null ? var.remote_disaster_recovery_type : null
   secret_id                              = var.secret_id != null ? var.secret_id : null
   secret_version_number                  = var.secret_version_number != null ? var.secret_version_number : null
+  security_attributes                    = var.security_attributes
   vault_id                               = var.vault_id != null ? var.vault_id : null
   source                                 = var.adb_source != null ? var.adb_source : null
   source_id                              = var.source_id != null ? var.source_id : null

@@ -24,3 +24,4 @@ module "iam-policies" {
   freeform_tags       = each.value.freeform_tags
   policy_version_date = each.value.policy_version_date
 }
+

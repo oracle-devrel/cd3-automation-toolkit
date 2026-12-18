@@ -18,6 +18,52 @@ sys.path.append(os.getcwd() + "../")
 from common.python.commonTools import *
 import ocicloud.python.ociCommonTools as ociCommonTools
 
+# Spreadsheet headers that belong to each individual attachment.
+_ATTACHMENT_COLUMNS = {
+    "Attached To Instance": "attach_to_instance",
+    "Attach Type(iscsi|paravirtualized)": "attach_type",
+    "Attachment Display Name": "attachment_display_name",
+    "Is Readonly": "is_read_only",
+    "Is Read Only": "is_read_only",
+    "Is Shareable": "is_shareable",
+    "Use Chap": "use_chap",
+    "Device": "device",
+    "Encryption In Transit Type": "encryption_in_transit_type",
+    "Is Pv Encryption In Transit Enabled": "is_pv_encryption_in_transit_enabled",
+    "Is Agent Auto Iscsi Login Enabled": "is_agent_auto_iscsi_login_enabled",
+}
+_ATTACHMENT_KEYS = {
+    commonTools.check_column_headers(header): key
+    for header, key in _ATTACHMENT_COLUMNS.items()
+}
+
+
+def _cell_value(value):
+    value = str(value).strip()
+    return "" if value.lower() in ("nan", "none", "<na>") else value
+
+
+def _attachment_from_row(row, row_number):
+    attachment = {}
+    for header, value in row.items():
+        key = _ATTACHMENT_KEYS.get(commonTools.check_column_headers(header))
+        if key is not None:
+            attachment[key] = commonTools.check_columnvalue(_cell_value(value))
+    instance = attachment.get("attach_to_instance", "")
+    attach_type = attachment.get("attach_type", "")
+    if not instance and not attach_type:
+        if any(attachment.values()):
+            raise ValueError(f"BlockVolumes row {row_number}: attachment options require Attached To Instance and Attach Type.")
+        return None
+    if not instance or not attach_type:
+        raise ValueError(f"BlockVolumes row {row_number}: Attached To Instance and Attach Type must both be supplied.")
+    if attach_type.lower() not in ("iscsi", "paravirtualized"):
+        raise ValueError(f"BlockVolumes row {row_number}: invalid Attach Type {attach_type!r}.")
+    attachment["attach_type"] = attach_type.lower()
+    attachment["attach_to_instance"] = commonTools.check_tf_variable(instance)
+    return attachment
+
+
 ######
 # Required Inputs-CD3 excel file, Config file, prefix AND outdir
 ######
@@ -52,10 +98,35 @@ def create_terraform_block_volumes(inputfile, outdir, service_dir, prefix,ct):
         resource = sheetName.lower()
         commonTools.backup_file(reg_out_dir + "/", resource, auto_tfvars_filename)
 
-    for i in df.index:
+    volumes = []
+    current_volume = None
+    processed_volumes = {}
+    volume_keys = set()
 
-        region = str(df.loc[i,"Region"])
-        region = region.strip().lower()
+    for i in df.index:
+        row = df.loc[i]
+        region_value = _cell_value(row.get("Region", ""))
+        if region_value.lower() in {name.lower() for name in commonTools.endNames}:
+            break
+        attachment = _attachment_from_row(row, i + 1)
+        block_name = _cell_value(row.get("Block Name", ""))
+        volume_key = (region_value.lower(), block_name)
+        if volume_key in processed_volumes:
+            # Only attachment fields matter after the first row for a volume.
+            current_volume = processed_volumes[volume_key]
+            if attachment is not None:
+                current_volume["attachment_details"].append(attachment)
+            continue
+
+        if not region_value and not block_name:
+            if current_volume is None:
+                raise ValueError(f"BlockVolumes row {i + 1}: attachment row has no preceding volume.")
+            if attachment is None:
+                raise ValueError(f"BlockVolumes row {i + 1}: continuation row must contain an attachment.")
+            current_volume["attachment_details"].append(attachment)
+            continue
+
+        region = region_value.lower()
         if region in commonTools.endNames:
             break
         if region not in ct.all_regions:
@@ -69,24 +140,18 @@ def create_terraform_block_volumes(inputfile, outdir, service_dir, prefix,ct):
         block_volume_replicas = []
         autotune_policies = []
 
-        # Check if values are entered for mandatory fields - to create volumes
-        if str(df.loc[i,'Region']).lower() == 'nan' or str(df.loc[i, 'Block Name']).lower() == 'nan' or str(df.loc[i,'Compartment Name']).lower()  == 'nan' or str(df.loc[i,'Availability Domain(AD1|AD2|AD3)']).lower()  == 'nan':
-            print( "The values for Region, Block Name, Compartment Name and Availability Domain cannot be left empty. Please enter a value and try again !!")
-            exit(1)
-
-        # Check if values are entered for mandatory fields - to attach volumes to instances
-        if str(df.loc[i,'Attached To Instance']).lower()  != 'nan' and str(df.loc[i,'Attach Type(iscsi|paravirtualized)']).lower()  == 'nan' :
-            print("Attach Type cannot be left empty if you want to attach  the volume to instance "+df.loc[i,'Attached To Instance']+". Please enter a value and try again !!")
-            exit(1)
-        elif str(df.loc[i,'Attach Type(iscsi|paravirtualized)']).lower()  != 'nan' and str(df.loc[i,'Attached To Instance']).lower()  == 'nan' :
-            print("Attached To Instance cannot be left empty if Attachment Type is "+df.loc[i,'Attach Type(iscsi|paravirtualized)']+". Please enter a value and try again !!")
-            exit(1)
-
-        blockname_tf = commonTools.check_tf_variable(df.loc[i, 'Block Name'])
+        blockname_tf = commonTools.check_tf_variable(block_name)
+        volume_key = (region, blockname_tf)
+        #if volume_key in volume_keys:
+        #    raise ValueError(f"BlockVolumes row {i + 1}: duplicate volume name {blockname_tf!r} in {region}.")
+        volume_keys.add(volume_key)
         tempStr['block_tf_name'] = blockname_tf
+        tempStr['attachment_details'] = [attachment] if attachment else []
 
         # Fetch data; loop through columns
         for columnname in dfcolumns:
+            if commonTools.check_column_headers(columnname) in _ATTACHMENT_KEYS:
+                continue
             # Column value
             columnvalue = str(df.loc[i, columnname]).strip()
 
@@ -253,8 +318,13 @@ def create_terraform_block_volumes(inputfile, outdir, service_dir, prefix,ct):
             tempStr[columnname] = str(columnvalue).strip()
             tempStr.update(tempdict)
 
-        # Write all info to TF string
-        tfStr[region] = tfStr[region] + template.render(tempStr)
+        # Keep the context mutable until subsequent attachment rows are collected.
+        current_volume = tempStr
+        processed_volumes[volume_key] = tempStr
+        volumes.append((region, tempStr))
+
+    for region, volume in volumes:
+        tfStr[region] += template.render(volume)
 
     # Write TF string to the file in respective region directory
     for reg in ct.all_regions:

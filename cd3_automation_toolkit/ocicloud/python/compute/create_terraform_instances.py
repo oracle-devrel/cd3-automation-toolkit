@@ -260,7 +260,7 @@ def create_terraform_instances(inputfile, outdir, service_dir, prefix, ct):
             # Check for multivalued columns
             tempdict = commonTools.check_multivalues_columnvalue(columnvalue, columnname, tempdict)
 
-            # Process Defined and Freeform Tags
+            # Process Defined, Freeform Tags and Security Attributes
             if columnname.lower() in ociCommonTools.tagColumns:
                 tempdict = ociCommonTools.split_tag_values(columnname, columnvalue, tempdict)
 

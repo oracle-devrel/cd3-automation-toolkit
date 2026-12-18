@@ -42,26 +42,54 @@ def policy_info(bvol,volume_id,ct):
     return asset_assignment_id, asset_policy_name, policy_comp_name
 
 
-def volume_attachment_info(compute,ct,volume_id,export_compartments):
-    instance_id = ''
-    attachment_type=''
-    instance_name = ''
-    attachment_id = ''
-    attachments=None
-    for ntk_compartment_name in export_compartments:
-        attach_info = compute.list_volume_attachments(compartment_id = ct.ntk_compartment_ids[ntk_compartment_name], volume_id = volume_id)
-        for attachments in attach_info.data:
-            lifecycle_state = attachments.lifecycle_state
-            if lifecycle_state == 'ATTACHED':
-                instance_id = attachments.instance_id
-                attachment_type = attachments.attachment_type
-                attachment_id = attachments.id
-                compute_info = compute.get_instance(instance_id=instance_id)#,compartment_id=ct.ntk_compartment_ids[ntk_compartment_name])
-                instance_name = compute_info.data.display_name
-                return attachments,attachment_id, instance_name, attachment_type
+# Attachment-only columns are populated on continuation rows as well.
+_ATTACHMENT_FIELDS = {
+    "attached_to_instance": "instance_name",
+    "attach_type_iscsi_paravirtualized_": "attachment_type",
+    "attachment_display_name": "display_name",
+    "is_readonly": "is_read_only",
+    "is_read_only": "is_read_only",
+    "is_shareable": "is_shareable",
+    "use_chap": "use_chap",
+    "device": "device",
+    "encryption_in_transit_type": "encryption_in_transit_type",
+    "is_pv_encryption_in_transit_enabled": "is_pv_encryption_in_transit_enabled",
+    "is_agent_auto_iscsi_login_enabled": "is_agent_auto_iscsi_login_enabled",
+}
 
-    #retun empty values if not attached to any instance
-    return attachments,attachment_id, instance_name, attachment_type
+
+def volume_attachment_info(compute, ct, volume_id, export_compartments):
+    """Return all active attachments in a stable order, including every page."""
+    attachments_by_id = {}
+    compartment_ids = dict.fromkeys(
+        ct.ntk_compartment_ids[name] for name in export_compartments
+    )
+    for compartment_id in compartment_ids:
+        response = oci.pagination.list_call_get_all_results(
+            compute.list_volume_attachments,
+            compartment_id=compartment_id,
+            volume_id=volume_id,
+        )
+        for attachment in response.data:
+            if attachment.lifecycle_state == 'ATTACHED':
+                attachments_by_id[attachment.id] = attachment
+
+    result = []
+    for attachment_id in sorted(attachments_by_id):
+        attachment = attachments_by_id[attachment_id]
+        instance = compute.get_instance(instance_id=attachment.instance_id).data
+        result.append((attachment, attachment_id, instance.display_name, attachment.attachment_type))
+    return result
+
+
+def _attachment_column_value(col_header, attachment, instance_name):
+    field = _ATTACHMENT_FIELDS.get(commonTools.check_column_headers(col_header))
+    if field is None:
+        return False, ''
+    if attachment is None:
+        return True, ''
+    value = instance_name if field == 'instance_name' else getattr(attachment, field, None)
+    return True, commonTools.check_exported_value(value) if value is not None else ''
 
 
 def print_blockvolumes(region, BVOLS, bvol, compute, ct, values_for_column, ntk_compartment_name, display_names, ad_names,export_compartments,export_tags, state):
@@ -163,7 +191,7 @@ def print_blockvolumes(region, BVOLS, bvol, compute, ct, values_for_column, ntk_
             for autotune_policy in blockvols.autotune_policies:
                 if autotune_policy.autotune_type == 'PERFORMANCE_BASED':
                     max_vpus_per_gb = autotune_policy.max_vpus_per_gb
-        attachments, attachment_id, instance_name, attachment_type = volume_attachment_info(compute, ct,volume_id,export_compartments)
+        volume_attachments = volume_attachment_info(compute, ct, volume_id, export_compartments)
         asset_assignment_id, asset_policy_name, policy_comp_name = policy_info(bvol, volume_id,ct)
         block_tf_name = commonTools.check_tf_variable(blockvols.display_name)
 
@@ -176,52 +204,72 @@ def print_blockvolumes(region, BVOLS, bvol, compute, ct, values_for_column, ntk_
         if tf_resource not in state["resources"]:
             importCommands[region.lower()] += f'\n{tf_or_tofu} import "{tf_resource}" {str(blockvols.id)}'
 
-        tf_resource = f'module.block-volumes[\\"{block_tf_name}\\"].oci_core_volume_attachment.block_vol_instance_attachment[0]'
-        if attachment_id != '' and tf_resource not in state["resources"]:
-            importCommands[region.lower()] += f'\n{tf_or_tofu} import "{tf_resource}" {str(attachment_id)}'
+        attachment_keys = set()
+        for _, attachment_id, instance_name, _ in volume_attachments:
+            instance_tf_name = commonTools.check_tf_variable(instance_name)
+            attachment_key = f"{block_tf_name}_{instance_tf_name}_attachment"
+            if attachment_key in attachment_keys:
+                raise ValueError(f"Duplicate attachment key {attachment_key!r} for volume {volume_id}.")
+            attachment_keys.add(attachment_key)
+            tf_resource = f'module.block-volumes[\\"{block_tf_name}\\"].oci_core_volume_attachment.block_vol_instance_attachment[\\"{attachment_key}\\"]'
+            if attachment_id != '' and tf_resource not in state["resources"]:
+                importCommands[region.lower()] += f'\n{tf_or_tofu} import "{tf_resource}" {str(attachment_id)}'
 
         tf_resource = f'module.block-volumes[\\"{block_tf_name}\\"].oci_core_volume_backup_policy_assignment.volume_backup_policy_assignment[0]'
         if asset_assignment_id != '' and tf_resource not in state["resources"]:
             importCommands[region.lower()]+= f'\n{tf_or_tofu} import "{tf_resource}" {str(asset_assignment_id)}'
             pass
-        for col_header in values_for_column:
-            if col_header == 'Region':
-                values_for_column[col_header].append(region)
-            elif col_header == 'Compartment Name':
-                values_for_column[col_header].append(volume_comp)
-            elif ("Availability Domain" in col_header):
-                value = blockvols.__getattribute__(sheet_dict[col_header])
-                ad = ""
-                if ("AD-1" in value or "ad-1" in value):
-                    ad = "AD1"
-                elif ("AD-2" in value or "ad-2" in value):
-                    ad = "AD2"
-                elif ("AD-3" in value or "ad-3" in value):
-                    ad = "AD3"
-                values_for_column[col_header].append(ad)
-            elif col_header == 'Attach Type(iscsi|paravirtualized)':
-                values_for_column[col_header].append(attachment_type)
-            elif col_header == 'Attached To Instance':
-                values_for_column[col_header].append(instance_name)
-            elif col_header == 'Backup Policy':
-                values_for_column[col_header].append(asset_policy_name)
-            elif col_header == 'Custom Policy Compartment Name':
-                values_for_column[col_header].append(policy_comp_name)
-            elif col_header == 'Block Volume Replica (Region::AD::Name)':
-                values_for_column[col_header].append(block_volume_replicas)
-            elif col_header == 'Cross Region Replication':
-                values_for_column[col_header].append(cross_region_replication)
-            elif col_header == 'Source Details':
-                values_for_column[col_header].append(source_details)
-            elif col_header == 'Autotune Type':
-                values_for_column[col_header].append(autotune_type)
-            elif col_header == 'Max VPUS Per GB':
-                values_for_column[col_header].append(max_vpus_per_gb)
-            elif col_header.lower() in ociCommonTools.tagColumns:
-                values_for_column = ociCommonTools.export_tags(blockvols, col_header, values_for_column)
-            else:
-                oci_objs = [blockvols,attachments]
-                values_for_column = ociCommonTools.export_extra_columns(oci_objs, col_header, sheet_dict, values_for_column)
+        # An unattached volume still needs one full volume row.
+        rows = volume_attachments or [(None, '', '', '')]
+        for attachment_index, (attachments, attachment_id, instance_name, attachment_type) in enumerate(rows):
+            for col_header in values_for_column:
+                is_attachment, attachment_value = _attachment_column_value(col_header, attachments, instance_name)
+                if is_attachment:
+                    values_for_column[col_header].append(attachment_value)
+                elif attachment_index > 0:
+                    values_for_column[col_header].append('')
+                elif col_header == 'Region':
+                    values_for_column[col_header].append(region)
+                elif col_header == 'Compartment Name':
+                    values_for_column[col_header].append(volume_comp)
+                elif ("Availability Domain" in col_header):
+                    value = blockvols.__getattribute__(sheet_dict[col_header])
+                    ad = ""
+                    if ("AD-1" in value or "ad-1" in value):
+                        ad = "AD1"
+                    elif ("AD-2" in value or "ad-2" in value):
+                        ad = "AD2"
+                    elif ("AD-3" in value or "ad-3" in value):
+                        ad = "AD3"
+                    values_for_column[col_header].append(ad)
+                elif col_header == 'Attach Type(iscsi|paravirtualized)':
+                    values_for_column[col_header].append(attachment_type)
+                elif col_header == 'Use Chap':
+                    chap_value = "FALSE"
+                    if attachment_type == "iscsi":
+                        chap_value = "TRUE" if bool(attachments.chap_username and attachments.chap_secret) else chap_value
+                    values_for_column[col_header].append("FALSE")
+                elif col_header == 'Attached To Instance':
+                    values_for_column[col_header].append(instance_name)
+                elif col_header == 'Backup Policy':
+                    values_for_column[col_header].append(asset_policy_name)
+                elif col_header == 'Custom Policy Compartment Name':
+                    values_for_column[col_header].append(policy_comp_name)
+                elif col_header == 'Block Volume Replica (Region::AD::Name)':
+                    values_for_column[col_header].append(block_volume_replicas)
+                elif col_header == 'Cross Region Replication':
+                    values_for_column[col_header].append(cross_region_replication)
+                elif col_header == 'Source Details':
+                    values_for_column[col_header].append(source_details)
+                elif col_header == 'Autotune Type':
+                    values_for_column[col_header].append(autotune_type)
+                elif col_header == 'Max VPUS Per GB':
+                    values_for_column[col_header].append(max_vpus_per_gb)
+                elif col_header.lower() in ociCommonTools.tagColumns:
+                    values_for_column = ociCommonTools.export_tags(blockvols, col_header, values_for_column)
+                else:
+                    oci_objs = [blockvols,attachments]
+                    values_for_column = ociCommonTools.export_extra_columns(oci_objs, col_header, sheet_dict, values_for_column)
 
 # Execution of the code begins here
 def export_blockvolumes(inputfile, outdir, service_dir, config, signer, ct, export_compartments=[], export_regions=[], export_tags=[],display_names = [], ad_names = []):
@@ -304,7 +352,7 @@ def export_blockvolumes(inputfile, outdir, service_dir, config, signer, ct, expo
             f.close()
 
     commonTools.write_to_cd3(values_for_column, cd3file, sheetName)
-    print("{0} Block Volumes exported into CD3.\n".format(len(values_for_column["Region"])))
+    print("{0} Block Volumes exported into CD3.\n".format(sum(bool(region) for region in values_for_column["Region"])))
 
     # writing data
     init_commands = f'\n#!/bin/bash\n{tf_or_tofu} init\n######### Writing import for Block Volumes #########\n'

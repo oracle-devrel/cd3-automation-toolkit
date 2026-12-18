@@ -1,4 +1,16 @@
 -------------------------------------
+CD3 Automation Toolkit Tag v2026.3.0
+Dec 18th, 2026
+-------------------------------------
+1. Support for ZPR - Create and Export ZPR namespace, attributes and policies.
+   Apply ZPR security attributes to VCNs, Instances, ADBs, LBaaS, NLBs and Oracle DB Systems.
+2. Support for Logging service - create and export.
+   Added a new tab for Logging in CD3-CIS-ManagementServices-template.xlsx and a sub-option under 'Management Services' in setUpCloud for oci menu.
+3. Support to attach same block volume to multiple instances.
+4. Support for License Configs for compute
+5. Jenkins plugins and dependencies versions fix during CD3 container build.
+
+-------------------------------------
 CD3 Automation Toolkit Tag v2026.2.2
 Oct 31st, 2026
 -------------------------------------

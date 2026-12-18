@@ -702,6 +702,8 @@ def export_major_objects(inputfile, outdir, service_dir, config, signer, ct, exp
             rpc_execution = True
             write_drg_ocids = False
             for drg_attachment_info in DRG_Attachments.data:
+                if (drg_attachment_info.is_cross_tenancy == True):
+                    continue
                 if (drg_attachment_info.lifecycle_state != "ATTACHED"):
                     continue
 
@@ -1002,6 +1004,8 @@ def export_major_objects(inputfile, outdir, service_dir, config, signer, ct, exp
                 drg_attachment_info = None
 
                 for drg_attachment_info in DRG_Attachments.data:
+                    if drg_attachment_info.is_cross_tenancy==True:
+                        continue
 
                     # Tags filter
                     defined_tags = drg_attachment_info.defined_tags
@@ -1023,7 +1027,7 @@ def export_major_objects(inputfile, outdir, service_dir, config, signer, ct, exp
                         continue
 
                 write_drg_ocids = False
-                if drg_attachment_info != None:
+                if drg_attachment_info != None and drg_attachment_info.is_cross_tenancy!=True:
                     drg_id = drg_attachment_info.drg_id
                     drg_info = vnc.get_drg(drg_id).data
                     drg_comp_id = drg_info.compartment_id

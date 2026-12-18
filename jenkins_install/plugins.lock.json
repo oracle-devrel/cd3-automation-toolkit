@@ -1,0 +1,626 @@
+{
+  "schema_version": 2,
+  "jenkins": {
+    "version": "2.516.3",
+    "url": "https://updates.jenkins.io/download/war/2.516.3/jenkins.war",
+    "sha256": "81b3abcc0f24cea48e74effe152f69dc5f0d880edc0c2737c61446b3c5992c00"
+  },
+  "generator": {
+    "name": "cd3-python",
+    "version": 1,
+    "metadata_timestamp": "2026-11-21T03:38:54Z",
+    "metadata_sha256": "75d866e19e0628d4dda08127b3c4485a0693b5d5bb3ff5cefd90c3e8ff9f76f0",
+    "update_center_sha256": "53bf02dbf5d8dd80b7b2eb19390b6f94e85881451fed8bc10c0c3acaf8f9403d"
+  },
+  "plugin_requests_sha256": "ab1f9ffd8de8459721933971adb5bc81e902aac489f28e50aff03f20936158c1",
+  "plugins": [
+    {
+      "id": "ansicolor",
+      "version": "542.v03d235fee02d",
+      "url": "https://updates.jenkins.io/download/plugins/ansicolor/542.v03d235fee02d/ansicolor.hpi",
+      "sha256": "f9fb00322722a492b01458db0e18ffd2fc5bcb41ff9860abd78e3ff5a5be7de8"
+    },
+    {
+      "id": "antisamy-markup-formatter",
+      "version": "173.v680e3a_b_69ff3",
+      "url": "https://updates.jenkins.io/download/plugins/antisamy-markup-formatter/173.v680e3a_b_69ff3/antisamy-markup-formatter.hpi",
+      "sha256": "29b4765797f26c44574a2732ddf9d7d98ea0283295352497dd9eef84aed0102f"
+    },
+    {
+      "id": "apache-httpcomponents-client-4-api",
+      "version": "4.5.14-269.vfa_2321039a_83",
+      "url": "https://updates.jenkins.io/download/plugins/apache-httpcomponents-client-4-api/4.5.14-269.vfa_2321039a_83/apache-httpcomponents-client-4-api.hpi",
+      "sha256": "cea2f61cc72890b962fd4b767c31778c6cb30015b4a8758b4c26b62e51ca9533"
+    },
+    {
+      "id": "asm-api",
+      "version": "9.11.1-226.vff833a_e4c58e",
+      "url": "https://updates.jenkins.io/download/plugins/asm-api/9.11.1-226.vff833a_e4c58e/asm-api.hpi",
+      "sha256": "ba315fe727be0311cd5115205a09a2abb550b73287cc4ee07af5f7ef6502f1f8"
+    },
+    {
+      "id": "authentication-tokens",
+      "version": "1.144.v5ff4a_5ec5c33",
+      "url": "https://updates.jenkins.io/download/plugins/authentication-tokens/1.144.v5ff4a_5ec5c33/authentication-tokens.hpi",
+      "sha256": "8069074af688b102703410045a11394fb8d2f52c2cc2d7abd3067e3adff5fc24"
+    },
+    {
+      "id": "bootstrap5-api",
+      "version": "5.3.8-895.v4d0d8e47fea_d",
+      "url": "https://updates.jenkins.io/download/plugins/bootstrap5-api/5.3.8-895.v4d0d8e47fea_d/bootstrap5-api.hpi",
+      "sha256": "6b1ebd8dc1c4107a71e7f552faea6ff3501304df90a53076fb4c44b7b76179c7"
+    },
+    {
+      "id": "bouncycastle-api",
+      "version": "2.30.1.86.2-310.v4655f6742752",
+      "url": "https://updates.jenkins.io/download/plugins/bouncycastle-api/2.30.1.86.2-310.v4655f6742752/bouncycastle-api.hpi",
+      "sha256": "57cc5cf1585f9a8f29c5a1e3985f07dace5d5359545d788e72ecaa3636515a58"
+    },
+    {
+      "id": "branch-api",
+      "version": "2.1303.v9f3b_95dc329d",
+      "url": "https://updates.jenkins.io/download/plugins/branch-api/2.1303.v9f3b_95dc329d/branch-api.hpi",
+      "sha256": "6ecfc3d335cec791008a2d06ca933c6ccc97db1c14a4aee5030affebb97482e0"
+    },
+    {
+      "id": "build-timeout",
+      "version": "1.40",
+      "url": "https://updates.jenkins.io/download/plugins/build-timeout/1.40/build-timeout.hpi",
+      "sha256": "cc67cd99216a726a3218a0b60969221e3021976f1ef8567c661f7ce5d2e2c98f"
+    },
+    {
+      "id": "caffeine-api",
+      "version": "3.3.1-214.v18eb_56b_34920",
+      "url": "https://updates.jenkins.io/download/plugins/caffeine-api/3.3.1-214.v18eb_56b_34920/caffeine-api.hpi",
+      "sha256": "768ed05774f12d85bf8ecff5d509f037810d1359de8b4fb1385624f6f547c90b"
+    },
+    {
+      "id": "checks-api",
+      "version": "422.vc7e8b_51488c6",
+      "url": "https://updates.jenkins.io/download/plugins/checks-api/422.vc7e8b_51488c6/checks-api.hpi",
+      "sha256": "0225cfed99479f7b3ce20fbc534764ee31ce3b1accbd364cea62486868733bcc"
+    },
+    {
+      "id": "cloudbees-folder",
+      "version": "6.1053.vd62fb_b_f7367b_",
+      "url": "https://updates.jenkins.io/download/plugins/cloudbees-folder/6.1053.vd62fb_b_f7367b_/cloudbees-folder.hpi",
+      "sha256": "9648dade7d53d04900427c4cdc9a44ef0e6b51839ae79ae59609c8782dd602aa"
+    },
+    {
+      "id": "command-launcher",
+      "version": "144.vb_6cb_566c6c04",
+      "url": "https://updates.jenkins.io/download/plugins/command-launcher/144.vb_6cb_566c6c04/command-launcher.hpi",
+      "sha256": "1dfc3874b606d251961e3b0715a7de3015845a48c6628db9f47ff1837d34c347"
+    },
+    {
+      "id": "commons-lang3-api",
+      "version": "3.21.0-122.v6a_ea_4fd34049",
+      "url": "https://updates.jenkins.io/download/plugins/commons-lang3-api/3.21.0-122.v6a_ea_4fd34049/commons-lang3-api.hpi",
+      "sha256": "4d6194f8d3b3f2b69264f0403fe5a51846236a41f4e363f6aae45f82f7761657"
+    },
+    {
+      "id": "commons-text-api",
+      "version": "1.15.0-218.va_61573470393",
+      "url": "https://updates.jenkins.io/download/plugins/commons-text-api/1.15.0-218.va_61573470393/commons-text-api.hpi",
+      "sha256": "ae2abdf957694f4aa39b9ba0b539edabc384f3da277551879e34ffb22fb13764"
+    },
+    {
+      "id": "config-file-provider",
+      "version": "1006.vc7366c201f57",
+      "url": "https://updates.jenkins.io/download/plugins/config-file-provider/1006.vc7366c201f57/config-file-provider.hpi",
+      "sha256": "372e27216101e43e3085a2644d4739b9597e3be9d6275b4b892645827eb92e00"
+    },
+    {
+      "id": "configuration-as-code",
+      "version": "2036.v0b_c2de701dcb_",
+      "url": "https://updates.jenkins.io/download/plugins/configuration-as-code/2036.v0b_c2de701dcb_/configuration-as-code.hpi",
+      "sha256": "ffe390d3cae9e6e6dd0fc45547fc5b70013f62145c4a06643354da8191f3aa08"
+    },
+    {
+      "id": "credentials",
+      "version": "1487.va_d001ede2c31",
+      "url": "https://updates.jenkins.io/download/plugins/credentials/1487.va_d001ede2c31/credentials.hpi",
+      "sha256": "dab90fdfe8a94eb35d2a15f3d8a685744dfd8a9df00b59487a22e785851dcb4b"
+    },
+    {
+      "id": "credentials-binding",
+      "version": "728.v902a_273b_8947",
+      "url": "https://updates.jenkins.io/download/plugins/credentials-binding/728.v902a_273b_8947/credentials-binding.hpi",
+      "sha256": "bd7d1a187e35c8e2b6619cd50f2f8c5d28aafc4ef8fd9de572fb2cfa464f466d"
+    },
+    {
+      "id": "display-url-api",
+      "version": "2.217.va_6b_de84cc74b_",
+      "url": "https://updates.jenkins.io/download/plugins/display-url-api/2.217.va_6b_de84cc74b_/display-url-api.hpi",
+      "sha256": "07eeaae738b451bade4756900b48561c6c493a42c7ba07a45b22a2dce71ac0ca"
+    },
+    {
+      "id": "docker-commons",
+      "version": "457.v0f62a_94f11a_3",
+      "url": "https://updates.jenkins.io/download/plugins/docker-commons/457.v0f62a_94f11a_3/docker-commons.hpi",
+      "sha256": "56c0ab231ed44ee50897421935d961385d90627479e86cc770f3abb0b4c3c09a"
+    },
+    {
+      "id": "docker-workflow",
+      "version": "647.vf474049b_b_303",
+      "url": "https://updates.jenkins.io/download/plugins/docker-workflow/647.vf474049b_b_303/docker-workflow.hpi",
+      "sha256": "741a28ed3b538399ec9ce535450435ba1e84bbd1f71fe581d475b5271a0f2504"
+    },
+    {
+      "id": "durable-task",
+      "version": "686.v80ff80875b_82",
+      "url": "https://updates.jenkins.io/download/plugins/durable-task/686.v80ff80875b_82/durable-task.hpi",
+      "sha256": "1f5bb92ee5784ee01a4e4e0307e806fa1e260db8aceba56fe8d277e939278dfa"
+    },
+    {
+      "id": "echarts-api",
+      "version": "6.0.0-1247.vf3e35a_c1813f",
+      "url": "https://updates.jenkins.io/download/plugins/echarts-api/6.0.0-1247.vf3e35a_c1813f/echarts-api.hpi",
+      "sha256": "c4d290588e76f29f231b2b1df3714abf0d27eb0053013d359ff75d5e0661be2f"
+    },
+    {
+      "id": "eddsa-api",
+      "version": "0.3.0.1-29.v67e9a_1c969b_b_",
+      "url": "https://updates.jenkins.io/download/plugins/eddsa-api/0.3.0.1-29.v67e9a_1c969b_b_/eddsa-api.hpi",
+      "sha256": "edaefd759bda946e5c123141bc928b6c0a5d9c8f44b4d0389335376ee1d196a3"
+    },
+    {
+      "id": "file-parameters",
+      "version": "433.va_0b_80359d54d",
+      "url": "https://updates.jenkins.io/download/plugins/file-parameters/433.va_0b_80359d54d/file-parameters.hpi",
+      "sha256": "4d1583d4c9b5d6792cd3c9d7d0808023bc6718428c1daa068b2650c0c68d3696"
+    },
+    {
+      "id": "font-awesome-api",
+      "version": "7.2.0-965.ve3840b_696418",
+      "url": "https://updates.jenkins.io/download/plugins/font-awesome-api/7.2.0-965.ve3840b_696418/font-awesome-api.hpi",
+      "sha256": "64f769361df546d878363e705a855171cb1e79bd85320f009c94138faf28b6bc"
+    },
+    {
+      "id": "git",
+      "version": "5.11.0",
+      "url": "https://updates.jenkins.io/download/plugins/git/5.11.0/git.hpi",
+      "sha256": "bf4639abb65e6ca210bd0d7cb9b6570e93717894bdcd008b2e7e5a916dd818f6"
+    },
+    {
+      "id": "git-client",
+      "version": "6.7.1",
+      "url": "https://updates.jenkins.io/download/plugins/git-client/6.7.1/git-client.hpi",
+      "sha256": "3d19008808683667969b8575e63b37a0c6283bfa50b384096dc9a539ad60b441"
+    },
+    {
+      "id": "git-server",
+      "version": "137.ve0060b_432302",
+      "url": "https://updates.jenkins.io/download/plugins/git-server/137.ve0060b_432302/git-server.hpi",
+      "sha256": "ce0a4e06a8773c52004d065c638a8e867f02f4ce4d5c41579aea397fd2288497"
+    },
+    {
+      "id": "gson-api",
+      "version": "2.15.0-212.v085f60a_8093b_",
+      "url": "https://updates.jenkins.io/download/plugins/gson-api/2.15.0-212.v085f60a_8093b_/gson-api.hpi",
+      "sha256": "db390356191cd010beccf9f775c78b206b5a5d132d5c2ceda6a49dfab82dd631"
+    },
+    {
+      "id": "instance-identity",
+      "version": "203.v15e81a_1b_7a_38",
+      "url": "https://updates.jenkins.io/download/plugins/instance-identity/203.v15e81a_1b_7a_38/instance-identity.hpi",
+      "sha256": "df2b3205a6177248f12b294650a60405f65ba2cd503ca9599b2dcb72c1de5018"
+    },
+    {
+      "id": "ionicons-api",
+      "version": "94.vcc3065403257",
+      "url": "https://updates.jenkins.io/download/plugins/ionicons-api/94.vcc3065403257/ionicons-api.hpi",
+      "sha256": "95f3504375d628d887425ccdf32d5606a230261ee42dc683f13958d8e973ac3f"
+    },
+    {
+      "id": "jackson-annotations2-api",
+      "version": "2.23-28.v3db_d0f5f2387",
+      "url": "https://updates.jenkins.io/download/plugins/jackson-annotations2-api/2.23-28.v3db_d0f5f2387/jackson-annotations2-api.hpi",
+      "sha256": "791cf6f53addb5a11b4fc50e977de7d38657956b3d076a82b3000eae67c2b32c"
+    },
+    {
+      "id": "jackson2-api",
+      "version": "2.21.2-436.v29efdb_7418ff",
+      "url": "https://updates.jenkins.io/download/plugins/jackson2-api/2.21.2-436.v29efdb_7418ff/jackson2-api.hpi",
+      "sha256": "3dc088848b4dba65eabdccd6dc33f2f606a49035f2e3e75b7b9031323f461fac"
+    },
+    {
+      "id": "jakarta-activation-api",
+      "version": "2.1.4-1",
+      "url": "https://updates.jenkins.io/download/plugins/jakarta-activation-api/2.1.4-1/jakarta-activation-api.hpi",
+      "sha256": "e62298341742f14b374045387ba641ad8a19376793c76bdafebb4a05b5099712"
+    },
+    {
+      "id": "jakarta-mail-api",
+      "version": "2.1.5-1",
+      "url": "https://updates.jenkins.io/download/plugins/jakarta-mail-api/2.1.5-1/jakarta-mail-api.hpi",
+      "sha256": "244735ea85a51332c079d235a5713e70d3810bea62332894002acc39914ce11b"
+    },
+    {
+      "id": "jakarta-xml-bind-api",
+      "version": "4.0.9-19.v2b_a_5b_44d9a_1c",
+      "url": "https://updates.jenkins.io/download/plugins/jakarta-xml-bind-api/4.0.9-19.v2b_a_5b_44d9a_1c/jakarta-xml-bind-api.hpi",
+      "sha256": "2f59227936687ec00f7ea62b550e7a6e9c86cda3423f3567ffe66bbdf235ffb5"
+    },
+    {
+      "id": "javax-activation-api",
+      "version": "1.2.0-8",
+      "url": "https://updates.jenkins.io/download/plugins/javax-activation-api/1.2.0-8/javax-activation-api.hpi",
+      "sha256": "e96e88c52edf07ba00fb45b26cc411a7a95fa3d4491aaa1a5d36637665880560"
+    },
+    {
+      "id": "javax-mail-api",
+      "version": "1.6.2-11",
+      "url": "https://updates.jenkins.io/download/plugins/javax-mail-api/1.6.2-11/javax-mail-api.hpi",
+      "sha256": "59db5e1d1bc70dee92f06fe1de4982b90a678c5ad775fa84c501120717015424"
+    },
+    {
+      "id": "jaxb",
+      "version": "2.3.9-143.v5979df3304e6",
+      "url": "https://updates.jenkins.io/download/plugins/jaxb/2.3.9-143.v5979df3304e6/jaxb.hpi",
+      "sha256": "38ddf4cf5db61a591044130c2f7ccb2b7aa9abebc8fcd8a6953f8da550d002ed"
+    },
+    {
+      "id": "jdk-tool",
+      "version": "83.v417146707a_3d",
+      "url": "https://updates.jenkins.io/download/plugins/jdk-tool/83.v417146707a_3d/jdk-tool.hpi",
+      "sha256": "3f056620342e1a9f97dff41e635970d98a1a33987ed9c9f6c39be7deea341b50"
+    },
+    {
+      "id": "job-dsl",
+      "version": "3752.vb_199526b_20c3",
+      "url": "https://updates.jenkins.io/download/plugins/job-dsl/3752.vb_199526b_20c3/job-dsl.hpi",
+      "sha256": "f202ac87a03563860d724c5e21753a948f2750af5db7b2077f6c6883a0e979dd"
+    },
+    {
+      "id": "joda-time-api",
+      "version": "2.15.1-211.ve499f52b_da_33",
+      "url": "https://updates.jenkins.io/download/plugins/joda-time-api/2.15.1-211.ve499f52b_da_33/joda-time-api.hpi",
+      "sha256": "29555985df3306fc9a7d1c6a6da855b19063694a5ea15a463a302634dedb6197"
+    },
+    {
+      "id": "jquery3-api",
+      "version": "3.7.1-619.vdb_10e002501a_",
+      "url": "https://updates.jenkins.io/download/plugins/jquery3-api/3.7.1-619.vdb_10e002501a_/jquery3-api.hpi",
+      "sha256": "92f36b5b605c37d1518e2bb2166eac729cb0a18e5a89a320e82d0691cdd76cab"
+    },
+    {
+      "id": "json-api",
+      "version": "20260814-226.v20f9685d642c",
+      "url": "https://updates.jenkins.io/download/plugins/json-api/20260814-226.v20f9685d642c/json-api.hpi",
+      "sha256": "c5ac5ecfddd35c07087b3333ae05ec4167a70abae8bf0ebcb7338b6b54540889"
+    },
+    {
+      "id": "json-path-api",
+      "version": "3.0.0-236.v4298487c9d01",
+      "url": "https://updates.jenkins.io/download/plugins/json-path-api/3.0.0-236.v4298487c9d01/json-path-api.hpi",
+      "sha256": "3b07acbd464d84497a44089531d81f731aa7d8bbb9a91367db0857ab7305c05e"
+    },
+    {
+      "id": "junit",
+      "version": "1369.v15da_00283f06",
+      "url": "https://updates.jenkins.io/download/plugins/junit/1369.v15da_00283f06/junit.hpi",
+      "sha256": "39742d23231b156ffd5b536187ebb7114c4ee9664fab32558e8284debd810afe"
+    },
+    {
+      "id": "labelled-steps",
+      "version": "1.0",
+      "url": "https://updates.jenkins.io/download/plugins/labelled-steps/1.0/labelled-steps.hpi",
+      "sha256": "47c49ad3e8e0ffd40d4f2b8757f5754f0bec50fb1ceda6d231e9fcc62ef5283f"
+    },
+    {
+      "id": "mailer",
+      "version": "534.v1b_36f5864073",
+      "url": "https://updates.jenkins.io/download/plugins/mailer/534.v1b_36f5864073/mailer.hpi",
+      "sha256": "5426a66a3f879d25fcb4baff678a28422afbabff22cd6e4f0f998fc67a3dc3fa"
+    },
+    {
+      "id": "matrix-project",
+      "version": "870.v9db_fcfc2f45b_",
+      "url": "https://updates.jenkins.io/download/plugins/matrix-project/870.v9db_fcfc2f45b_/matrix-project.hpi",
+      "sha256": "01f0fc13195e7d9a0fd3ee2d22c1eae29774050c0178d05e91e87c7954e9e263"
+    },
+    {
+      "id": "metrics",
+      "version": "4.2.37-494.v06f9a_939d33a_",
+      "url": "https://updates.jenkins.io/download/plugins/metrics/4.2.37-494.v06f9a_939d33a_/metrics.hpi",
+      "sha256": "68d20b650266fb1cd1bc2123813572312efae6c505d214abd8838fb32d726afb"
+    },
+    {
+      "id": "mina-sshd-api-common",
+      "version": "2.20.1-199.v8ce76b_c93542",
+      "url": "https://updates.jenkins.io/download/plugins/mina-sshd-api-common/2.20.1-199.v8ce76b_c93542/mina-sshd-api-common.hpi",
+      "sha256": "d9db07feb1f05b46f2595cef06d3167f9c63b5e43f2a672c61e98b2817291606"
+    },
+    {
+      "id": "mina-sshd-api-core",
+      "version": "2.20.1-199.v8ce76b_c93542",
+      "url": "https://updates.jenkins.io/download/plugins/mina-sshd-api-core/2.20.1-199.v8ce76b_c93542/mina-sshd-api-core.hpi",
+      "sha256": "b47c79efc0d435716a6df6c5e1bdefe73e3d8ee8ea884842e203ee36ac41f532"
+    },
+    {
+      "id": "pipeline-build-step",
+      "version": "605.v00486e8f4b_3e",
+      "url": "https://updates.jenkins.io/download/plugins/pipeline-build-step/605.v00486e8f4b_3e/pipeline-build-step.hpi",
+      "sha256": "c1d9bba2b2b0c072eba8770b58d464928fccb9db07acc6f1c5165e9b8a9f38fe"
+    },
+    {
+      "id": "pipeline-graph-analysis",
+      "version": "254.v0f63a_a_447dca_",
+      "url": "https://updates.jenkins.io/download/plugins/pipeline-graph-analysis/254.v0f63a_a_447dca_/pipeline-graph-analysis.hpi",
+      "sha256": "8c89351cb13f694b9cc620501a75aed8bd4acdc0b9a6e6918b5dcb0543f08e7f"
+    },
+    {
+      "id": "pipeline-graph-view",
+      "version": "661.v6003f4542123",
+      "url": "https://updates.jenkins.io/download/plugins/pipeline-graph-view/661.v6003f4542123/pipeline-graph-view.hpi",
+      "sha256": "93ce72e3a1c1e8c160fdbda2b12ab673bd9f6c4dfb7706d06bc0af78be13e337"
+    },
+    {
+      "id": "pipeline-groovy-lib",
+      "version": "798.v5cc688825312",
+      "url": "https://updates.jenkins.io/download/plugins/pipeline-groovy-lib/798.v5cc688825312/pipeline-groovy-lib.hpi",
+      "sha256": "4024fc14cb537bb0fef7dfde6e90d9bf8d91d18aef5467e44f3b41cfb179360e"
+    },
+    {
+      "id": "pipeline-input-step",
+      "version": "568.v0c9db_2652741",
+      "url": "https://updates.jenkins.io/download/plugins/pipeline-input-step/568.v0c9db_2652741/pipeline-input-step.hpi",
+      "sha256": "1cbbb3bcccb254f85f7e33d1416b47d687fdeceb85ff9e78d89b3bba41c7694b"
+    },
+    {
+      "id": "pipeline-model-api",
+      "version": "2.2293.v6e7193cec599",
+      "url": "https://updates.jenkins.io/download/plugins/pipeline-model-api/2.2293.v6e7193cec599/pipeline-model-api.hpi",
+      "sha256": "cdd72a69bf2863a1683b282febd0256d5d266111134c3803a8c4a051b6b4c133"
+    },
+    {
+      "id": "pipeline-model-definition",
+      "version": "2.2293.v6e7193cec599",
+      "url": "https://updates.jenkins.io/download/plugins/pipeline-model-definition/2.2293.v6e7193cec599/pipeline-model-definition.hpi",
+      "sha256": "9f4f62e0a13fefc9c5736a20ad5124af2a324357294fd8ea8d8f848b7c497f92"
+    },
+    {
+      "id": "pipeline-model-extensions",
+      "version": "2.2293.v6e7193cec599",
+      "url": "https://updates.jenkins.io/download/plugins/pipeline-model-extensions/2.2293.v6e7193cec599/pipeline-model-extensions.hpi",
+      "sha256": "00fbf0938ef13f6aedaa0900ec4cd03fcc986e34b1820bf13f761c2f29831861"
+    },
+    {
+      "id": "pipeline-rest-api",
+      "version": "2.41",
+      "url": "https://updates.jenkins.io/download/plugins/pipeline-rest-api/2.41/pipeline-rest-api.hpi",
+      "sha256": "6e463affa43f4013c4b0865d4c0442abd738440c54c8bb0cd70f0c1164743159"
+    },
+    {
+      "id": "pipeline-stage-step",
+      "version": "345.va_96187909426",
+      "url": "https://updates.jenkins.io/download/plugins/pipeline-stage-step/345.va_96187909426/pipeline-stage-step.hpi",
+      "sha256": "2eba433b28f2dfc90519e233b14264890f97b93b78e25c664d56607141fcd94b"
+    },
+    {
+      "id": "pipeline-stage-tags-metadata",
+      "version": "2.2293.v6e7193cec599",
+      "url": "https://updates.jenkins.io/download/plugins/pipeline-stage-tags-metadata/2.2293.v6e7193cec599/pipeline-stage-tags-metadata.hpi",
+      "sha256": "032f011fc50cb273b300d44fb6c2800e3dbdf0d78548b15e0f192ba7cc95d178"
+    },
+    {
+      "id": "pipeline-stage-view",
+      "version": "2.41",
+      "url": "https://updates.jenkins.io/download/plugins/pipeline-stage-view/2.41/pipeline-stage-view.hpi",
+      "sha256": "fbc9dd724278f69b8c7638907363a609a8484cfaaa59321169468ee6c908952f"
+    },
+    {
+      "id": "plain-credentials",
+      "version": "199.v9f8e1f741799",
+      "url": "https://updates.jenkins.io/download/plugins/plain-credentials/199.v9f8e1f741799/plain-credentials.hpi",
+      "sha256": "b5e5e35cf93ad3b818a983916cbcdf3f7866699410a4df923e6a2968ecc3a448"
+    },
+    {
+      "id": "plugin-util-api",
+      "version": "6.1192.v30fe6e2837ff",
+      "url": "https://updates.jenkins.io/download/plugins/plugin-util-api/6.1192.v30fe6e2837ff/plugin-util-api.hpi",
+      "sha256": "d0e687857a78a77d6e023844d5d4f06c3df37512a176cf4f646f0aea3a498e7e"
+    },
+    {
+      "id": "prism-api",
+      "version": "1.30.0-717.vb_f8360844b_53",
+      "url": "https://updates.jenkins.io/download/plugins/prism-api/1.30.0-717.vb_f8360844b_53/prism-api.hpi",
+      "sha256": "d4952357d9f5c27a655df218ae923ce4a6597310aaf136ae1ab2bcffeee25409"
+    },
+    {
+      "id": "rebuild",
+      "version": "344.v805899551b_13",
+      "url": "https://updates.jenkins.io/download/plugins/rebuild/344.v805899551b_13/rebuild.hpi",
+      "sha256": "a3cccdaba225f072af3521cbf28322f562584dd330201335802f2b65a43a757b"
+    },
+    {
+      "id": "scm-api",
+      "version": "728.vc30dcf7a_0df5",
+      "url": "https://updates.jenkins.io/download/plugins/scm-api/728.vc30dcf7a_0df5/scm-api.hpi",
+      "sha256": "1336472987daa2fa912210aba00e1e37b739ce03f75c973a6794d1a0f55c0326"
+    },
+    {
+      "id": "script-security",
+      "version": "1436.v1082791135e4",
+      "url": "https://updates.jenkins.io/download/plugins/script-security/1436.v1082791135e4/script-security.hpi",
+      "sha256": "c2292e200c5796675c16d19325469aac4a5460c7ad23974952b9823f62066f6a"
+    },
+    {
+      "id": "scriptler",
+      "version": "463.v0a_1f378da_06f",
+      "url": "https://updates.jenkins.io/download/plugins/scriptler/463.v0a_1f378da_06f/scriptler.hpi",
+      "sha256": "eff90ed0a10be544df2a20af2b904e76cc063d96148b07f670787f0b6e909b7c"
+    },
+    {
+      "id": "snakeyaml-api",
+      "version": "2.7-152.vc672728cf536",
+      "url": "https://updates.jenkins.io/download/plugins/snakeyaml-api/2.7-152.vc672728cf536/snakeyaml-api.hpi",
+      "sha256": "bfa595a283634c8dd63aa8d1b039cf3d3f52e0952048058fc0b9a4826ca06508"
+    },
+    {
+      "id": "ssh-credentials",
+      "version": "372.va_250881b_08cd",
+      "url": "https://updates.jenkins.io/download/plugins/ssh-credentials/372.va_250881b_08cd/ssh-credentials.hpi",
+      "sha256": "7b4d035b05b331038f3dfa99ddfef0cabbacede8f0ad2a6ca9611fb0844108a9"
+    },
+    {
+      "id": "sshd",
+      "version": "3.384.vc89b_5e138cf9",
+      "url": "https://updates.jenkins.io/download/plugins/sshd/3.384.vc89b_5e138cf9/sshd.hpi",
+      "sha256": "aae61f39df9bfd46b24ad6b9f8cef10b3c23d85e7ab9cc7b3a5b7a02dea35c3c"
+    },
+    {
+      "id": "structs",
+      "version": "362.va_b_695ef4fdf9",
+      "url": "https://updates.jenkins.io/download/plugins/structs/362.va_b_695ef4fdf9/structs.hpi",
+      "sha256": "a0a5db44f2cb082a9ec6572c088340521f033fff8c351fc7eba9ef7f07dbbf8d"
+    },
+    {
+      "id": "token-macro",
+      "version": "477.vd4f0dc3cb_cf1",
+      "url": "https://updates.jenkins.io/download/plugins/token-macro/477.vd4f0dc3cb_cf1/token-macro.hpi",
+      "sha256": "ef98e47b467571e7968925ace1c40d1103baefe230f5d4cf44250769b7b6b42b"
+    },
+    {
+      "id": "trilead-api",
+      "version": "2.284.v1974ea_324382",
+      "url": "https://updates.jenkins.io/download/plugins/trilead-api/2.284.v1974ea_324382/trilead-api.hpi",
+      "sha256": "804d2ba841f2c6d5cfca354451e47d409c4d3a71be1bba74df550abd2810dfed"
+    },
+    {
+      "id": "uno-choice",
+      "version": "2.8.11",
+      "url": "https://updates.jenkins.io/download/plugins/uno-choice/2.8.11/uno-choice.hpi",
+      "sha256": "3d2a387bc3566fa1c349b3216d697a439c78448b0a390edac8764314cd8841f2"
+    },
+    {
+      "id": "variant",
+      "version": "70.va_d9f17f859e0",
+      "url": "https://updates.jenkins.io/download/plugins/variant/70.va_d9f17f859e0/variant.hpi",
+      "sha256": "12e214ea694469a4461b55881ecb4074ae5dfb04797dbc0dad390f6f4bc75aaf"
+    },
+    {
+      "id": "woodstox-core-api",
+      "version": "7.3.0-16.v017f30ed004c",
+      "url": "https://updates.jenkins.io/download/plugins/woodstox-core-api/7.3.0-16.v017f30ed004c/woodstox-core-api.hpi",
+      "sha256": "fca0ce7cd19274833df226cd6746d71ce4025b784a81bd5b8512730f5d34a9df"
+    },
+    {
+      "id": "workflow-api",
+      "version": "1384.vdc05a_48f535f",
+      "url": "https://updates.jenkins.io/download/plugins/workflow-api/1384.vdc05a_48f535f/workflow-api.hpi",
+      "sha256": "d287875b797c0a05a99cc14732c0cb80b395306923789c24ac5640e8fe870e82"
+    },
+    {
+      "id": "workflow-basic-steps",
+      "version": "1098.v808b_fd7f8cf4",
+      "url": "https://updates.jenkins.io/download/plugins/workflow-basic-steps/1098.v808b_fd7f8cf4/workflow-basic-steps.hpi",
+      "sha256": "93449eb494658d065d097e8c54f707c98c9ce3e54da2fb98281b0a0487154eaf"
+    },
+    {
+      "id": "workflow-cps",
+      "version": "4350.vcc65d4958821",
+      "url": "https://updates.jenkins.io/download/plugins/workflow-cps/4350.vcc65d4958821/workflow-cps.hpi",
+      "sha256": "855387ac2fc8b5511876b1bd7346be6d88cf5af92937539f51ebe107b23a20c1"
+    },
+    {
+      "id": "workflow-durable-task-step",
+      "version": "1479.v56e587f413a_7",
+      "url": "https://updates.jenkins.io/download/plugins/workflow-durable-task-step/1479.v56e587f413a_7/workflow-durable-task-step.hpi",
+      "sha256": "a0f0f1464ce3592f76d0f0079ce9fc2d4272594f995bf3d1a7ede4cd5031452e"
+    },
+    {
+      "id": "workflow-job",
+      "version": "1571.1585.v21fce07cd04d",
+      "url": "https://updates.jenkins.io/download/plugins/workflow-job/1571.1585.v21fce07cd04d/workflow-job.hpi",
+      "sha256": "1c8736f4c58fb97989bf5da89aca5044392086cae0671c05bc6e774cb3c302af"
+    },
+    {
+      "id": "workflow-multibranch",
+      "version": "841.vec5b_9e1806ec",
+      "url": "https://updates.jenkins.io/download/plugins/workflow-multibranch/841.vec5b_9e1806ec/workflow-multibranch.hpi",
+      "sha256": "38cfac453368d0cd2e48f5828de5521df3cd66797552482cfccd6fab963fa1b7"
+    },
+    {
+      "id": "workflow-scm-step",
+      "version": "487.v41313a_96b_65d",
+      "url": "https://updates.jenkins.io/download/plugins/workflow-scm-step/487.v41313a_96b_65d/workflow-scm-step.hpi",
+      "sha256": "532fc247cba83845df3c7fccaabfc3cb1f637729b145211728bcb974a3a67552"
+    },
+    {
+      "id": "workflow-step-api",
+      "version": "724.v538c2362b_dfb_",
+      "url": "https://updates.jenkins.io/download/plugins/workflow-step-api/724.v538c2362b_dfb_/workflow-step-api.hpi",
+      "sha256": "887491de444174228471993b0b2db958db2e7fb577857c8516c58e9618049896"
+    },
+    {
+      "id": "workflow-support",
+      "version": "1015.v785e5a_b_b_8b_22",
+      "url": "https://updates.jenkins.io/download/plugins/workflow-support/1015.v785e5a_b_b_8b_22/workflow-support.hpi",
+      "sha256": "914ee717ab8c1d60d0d3ea49a1af11e4ea65c1e74c0b44dc3522f9a2fe5b2a8e"
+    }
+  ],
+  "security_warnings": [
+    {
+      "id": "core-2_541",
+      "name": "core",
+      "message": "Multiple security vulnerabilities in Jenkins 2.540 and earlier, LTS 2.528.2 and earlier",
+      "url": "https://www.jenkins.io/security/advisory/2025-12-10/"
+    },
+    {
+      "id": "core-2_551",
+      "name": "core",
+      "message": "Multiple security vulnerabilities in Jenkins 2.550 and earlier, LTS 2.541.1 and earlier",
+      "url": "https://www.jenkins.io/security/advisory/2026-02-18/"
+    },
+    {
+      "id": "core-2_555",
+      "name": "core",
+      "message": "Multiple security vulnerabilities in Jenkins 2.554 and earlier, LTS 2.541.2 and earlier",
+      "url": "https://www.jenkins.io/security/advisory/2026-03-18/"
+    },
+    {
+      "id": "core-2_568",
+      "name": "core",
+      "message": "Multiple security vulnerabilities in Jenkins 2.567 and earlier, LTS 2.555.2 and earlier",
+      "url": "https://www.jenkins.io/security/advisory/2026-06-10/"
+    },
+    {
+      "id": "core-2_576",
+      "name": "core",
+      "message": "Multiple security vulnerabilities in Jenkins 2.575 and earlier, LTS 2.568.1 and earlier",
+      "url": "https://www.jenkins.io/security/advisory/2026-08-05/"
+    },
+    {
+      "id": "core-2_580",
+      "name": "core",
+      "message": "Multiple security vulnerabilities in Jenkins 2.579 and earlier, LTS 2.568.2 and earlier",
+      "url": "https://www.jenkins.io/security/advisory/2026-09-02/"
+    },
+    {
+      "id": "core-2_588",
+      "name": "core",
+      "message": "Multiple security vulnerabilities in Jenkins 2.587 and earlier, LTS 2.580.1 and earlier",
+      "url": "https://www.jenkins.io/security/advisory/2026-10-28/"
+    },
+    {
+      "id": "SECURITY-3796",
+      "name": "pipeline-groovy-lib",
+      "message": "Path traversal vulnerability",
+      "url": "https://www.jenkins.io/security/advisory/2026-09-16/#SECURITY-3796"
+    },
+    {
+      "id": "SECURITY-3815",
+      "name": "pipeline-groovy-lib",
+      "message": "CSRF vulnerability",
+      "url": "https://www.jenkins.io/security/advisory/2026-09-02/#SECURITY-3815"
+    },
+    {
+      "id": "SECURITY-3729",
+      "name": "workflow-multibranch",
+      "message": "Exposure of System-scoped credentials",
+      "url": "https://www.jenkins.io/security/advisory/2026-09-16/#SECURITY-3729"
+    }
+  ]
+}

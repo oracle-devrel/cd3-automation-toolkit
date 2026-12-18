@@ -89,6 +89,8 @@ resource "oci_database_db_system" "database_db_system" {
   #}
   defined_tags  = var.defined_tags
   freeform_tags = var.freeform_tags
+  security_attributes = var.security_attributes
+
 
   lifecycle {
     ignore_changes = [db_home[0].database[0].defined_tags["Oracle-Tags.CreatedOn"], db_home[0].database[0].defined_tags["Oracle-Tags.CreatedBy"], db_home[0].database[0].db_backup_config[0].auto_full_backup_day]

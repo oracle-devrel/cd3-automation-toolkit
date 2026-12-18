@@ -198,7 +198,7 @@ def print_exa_infra_gcp(exa_infra, values_for_column: Dict[str, List], state: Di
                 values_for_column = commonTools.export_tags(adb, col_header, values_for_column)
             except Exception:
                 values_for_column[col_header].append("")
-
+  
         else:
             # Extra/custom columns via Excel_Columns mapping
             try:

@@ -1,0 +1,65 @@
+{% if count == 0 %}
+# Copyright (c) 2026, Oracle and/or its affiliates. All rights reserved.
+# Licensed under the Universal Permissive License v 1.0 as shown at https://oss.oracle.com/licenses/upl.
+#
+############################
+# Logging
+# Allowed Values:
+# compartment_id and source_compartment_id can be compartment OCIDs or compartment hierarchy names delimited by double hyphens "--"
+# Example: compartment_id = "ocid1.compartment.oc1..<<compartment id>>" or compartment_id = "AppDev--Prod" where "AppDev" is the parent of "Prod"
+# compartment_id identifies the log compartment; the log group must be in the same compartment
+# source_compartment_id scopes source name lookup; if omitted or null, compartment_id is used
+# Sample import command for a Service Log:
+# terraform import "module.{{ variable_name|replace('_', '-') }}[\"<<log terraform variable name>>\"].oci_logging_log.log" "logGroupId/<<log group ocid>>/logId/<<log ocid>>"
+############################
+
+{{ variable_name }} = {
+  ##Add New Logs for {{ region }} here##
+}
+{% elif count == 1 %}
+  "{{ key }}" = {
+    compartment_id           = "{{ compartment_id }}"
+    source_compartment_id    = "{{ source_compartment_id }}"
+    display_name             = "{{ display_name }}"
+    log_group_id             = "{{ log_group_id }}"
+    log_type                 = "{{ log_type }}"
+    category                 = "{{ category }}"
+    resource                 = "{{ resource }}"
+    {% if capture_filter is defined %}
+    capture_filter           = "{{ capture_filter }}"
+    {% endif %}
+    {% if vcn_id %}
+    vcn_id                   = "{{ vcn_id }}"
+    {% endif %}
+    service                  = "{{ service }}"
+    source_type              = "{{ source_type }}"
+    is_enabled               = {{ is_enabled }}
+    retention_duration       = {{ retention_duration }}
+    {% if defined_tags and defined_tags != 'nan' and defined_tags != '' and defined_tags != [['nan']] %}
+        {% if defined_tags[0] %}
+    defined_tags = {
+            {% for tags in defined_tags %}
+                {% if not loop.last %}
+      "{{ tags[0] }}" = "{{ tags[1] }}",
+                {% else %}
+      "{{ tags[0] }}" = "{{ tags[1] }}"
+                {% endif %}
+            {% endfor %}
+    }
+        {% endif %}
+    {% endif %}
+    {% if freeform_tags and freeform_tags != 'nan' and freeform_tags != '' and freeform_tags != [['nan']] %}
+        {% if freeform_tags[0] %}
+    freeform_tags = {
+            {% for tags in freeform_tags %}
+                {% if not loop.last %}
+      "{{ tags[0] }}" = "{{ tags[1] }}",
+                {% else %}
+      "{{ tags[0] }}" = "{{ tags[1] }}"
+                {% endif %}
+            {% endfor %}
+    }
+        {% endif %}
+    {% endif %}
+  }
+{% endif %}

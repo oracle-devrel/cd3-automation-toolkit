@@ -11,6 +11,7 @@ import oci
 import json
 import sys
 import os
+from itertools import product
 
 # Add parent directory to path to find ocicloud module
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
@@ -31,9 +32,8 @@ class Colors:
     END = '\033[0m'
 
 
-# Default model that works with on-demand
-# TODO need to research on this further to include/update additional LLM models.
-DEFAULT_MODEL = "cohere.command-r-plus-08-2024"
+DEFAULT_MODEL = "cohere.command-a-03-2025"
+DEFAULT_FALLBACK_MODEL = "openai.gpt-oss-120b"
 
 
 def get_subscribed_regions(ct, config, signer):
@@ -276,9 +276,10 @@ def main():
     user_region = config.get("region", "")
     print(f"\nUser's OCI region: {user_region}")
 
-    # Get model from environment variable
-    model_id = os.environ.get("OCI_GENERATIVE_AI_MODEL", DEFAULT_MODEL)
-    print(f"Using model: {model_id}")
+    primary_model = os.environ.get("OCI_GENERATIVE_AI_MODEL", "").strip() or DEFAULT_MODEL
+    fallback_model = os.environ.get("OCI_GENERATIVE_AI_FALLBACK_MODEL", "").strip() or DEFAULT_FALLBACK_MODEL
+    model_ids = dict.fromkeys((primary_model, fallback_model))
+    print(f"Using model: {primary_model}")
 
     # Get all subscribed regions dynamically
     subscribed_regions = get_subscribed_regions(ct, config, signer)
@@ -326,11 +327,12 @@ def main():
     analysis_result = None
     last_error = None
 
-    # Try each subscribed region until one works
-    for region in regions_to_try:
+    # Try each model in the existing region order until one works.
+    models = oci.generative_ai_inference.models
+    for model_id, region in product(model_ids, regions_to_try):
         service_endpoint = f"https://inference.generativeai.{region}.oci.oraclecloud.com"
 
-        print(f"Trying region: {region}...")
+        print(f"Trying model {model_id} in region {region}...")
 
         try:
             generative_ai_client = oci.generative_ai_inference.GenerativeAiInferenceClient(
@@ -339,17 +341,24 @@ def main():
                 service_endpoint=service_endpoint
             )
 
-            chat_request = oci.generative_ai_inference.models.CohereChatRequest(
-                message=prompt,
-                max_tokens=1024,
-                temperature=0.2,
+            # Primary model OCIDs retain the original Cohere request format.
+            uses_cohere_format = model_id.startswith("cohere.") or (
+                model_id == primary_model and model_id.startswith("ocid1.")
             )
+            if uses_cohere_format:
+                chat_request = models.CohereChatRequest(message=prompt, max_tokens=1024, temperature=0.2)
+            else:
+                chat_request = models.GenericChatRequest(
+                    messages=[models.UserMessage(content=[models.TextContent(text=prompt)])],
+                    max_tokens=1024,
+                    temperature=0.2,
+                )
 
-            serving_mode = oci.generative_ai_inference.models.OnDemandServingMode(
+            serving_mode = models.OnDemandServingMode(
                 model_id=model_id
             )
 
-            chat_details = oci.generative_ai_inference.models.ChatDetails(
+            chat_details = models.ChatDetails(
                 compartment_id=config["tenancy"],
                 serving_mode=serving_mode,
                 chat_request=chat_request
@@ -357,10 +366,18 @@ def main():
 
             response = generative_ai_client.chat(chat_details)
 
-            if hasattr(response.data, 'chat_response'):
-                analysis_result = response.data.chat_response.text
+            chat_response = getattr(response.data, "chat_response", None)
+            if uses_cohere_format:
+                analysis_result = (getattr(chat_response, "text", None) or "").strip()
             else:
-                analysis_result = str(response.data)
+                choices = getattr(chat_response, "choices", None) or []
+                content = (choices[0].message.content or []) if choices else []
+                analysis_result = "\n".join(item.text for item in content if getattr(item, "text", None)).strip()
+
+            if not analysis_result:
+                last_error = f"Model {model_id} in region {region} returned no analysis text."
+                print(last_error)
+                continue
 
             print(f"Successfully connected using region: {region}")
             print(f"Service endpoint: {service_endpoint}")
@@ -376,7 +393,7 @@ def main():
             continue
 
     if not analysis_result:
-        print(f"\nError: All regions failed. Last error: {last_error}", file=sys.stderr)
+        print(f"\nError: All model and region attempts failed. Last error: {last_error}", file=sys.stderr)
         sys.exit(1)
 
     print(f"\n{Colors.BOLD}{Colors.PURPLE}>> AI ANALYSIS{Colors.END}")

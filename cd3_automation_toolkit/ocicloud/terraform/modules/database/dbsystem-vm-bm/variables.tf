@@ -135,7 +135,10 @@ variable "freeform_tags" {
   type    = map(any)
   default = {}
 }
-
+variable "security_attributes" {
+  type    = map(string)
+  default = {}
+}
 variable "cluster_name" {
   type    = string
   default = ""

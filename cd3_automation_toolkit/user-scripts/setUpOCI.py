@@ -10,7 +10,7 @@ sys.path.append(os.getcwd())
 sys.path.append(os.getcwd()+"/..")
 from ocicloud.python import *
 from common.python import *
-
+    
 def show_firewall_options(options, quit=False, menu=False, extra=None, index=0):
     # Just add whitespace between number and option. It just makes it look better
     number_offset = len(str(len(options))) + 1
@@ -241,7 +241,7 @@ def fetch_compartments(outdir, outdir_struct, ct):
     ct.get_network_compartment_ids(config['tenancy'], "root", config, signer)
     ct.all_regions.append('global')
     print("\nWriting to variables files...")
-    home_region_services = ['identity', 'compartment', 'policy', 'user', 'group', 'networksource', 'tagging', 'budget','quota']
+    home_region_services = ['identity', 'compartment', 'policy', 'user', 'group', 'networksource', 'tagging', 'budget','quota', 'zpr']
     for region in ct.all_regions:
         # for global directory
         if region == 'global':
@@ -360,7 +360,8 @@ def export_all(prim_options=[]):
     export_databases(prim_options=["Export Virtual Machine or Bare Metal DB Systems","Export EXA Infra and EXA VMClusters",'Export ADBs','Export MySQL DBs'])
     export_loadbalancer(prim_options=["Export Load Balancers","Export Network Load Balancers"])
     export_developer_services(prim_options=["Export OKE cluster and Nodepools"])
-    export_security(prim_options=["Export KMS (Keys/Vaults)"])
+    export_security(prim_options=["Export KMS (Keys/Vaults)", "Export ZPR Namespaces and Attributes", "Export ZPR Policies"])
+
     print("-------------------------------------------------Exporting SDDCs  ---------------------------------------------------")
     export_sddc(prim_options=[])
 
@@ -787,12 +788,36 @@ def export_nlb(inputfile, outdir,config,signer, ct, export_regions,export_tags_l
     update_path_list(regions_path=export_regions, service_dirs=[service_dir_networkloadbalancer])
 
 def export_security(prim_options=[]):
-    options = [Option("Export KMS (Keys/Vaults)", export_kms,'Exporting KMS Objects (Keys/Vaults)')]
+    options = [Option("Export KMS (Keys/Vaults)", export_kms,'Exporting KMS Objects (Keys/Vaults)'),
+               Option("Export ZPR Namespaces and Attributes", export_zpr_bs_attrs, 'Exporting ZPR Namespaces and Attributes'),
+               Option("Export ZPR Policies", export_zpr_policies, 'Exporting ZPR Policies')
+               ]
     if prim_options:
         options = match_options(options, prim_options)
     else:
         options = show_options(options, quit=True, menu=True, index=1)
     execute_options(options, inputfile, outdir, config, signer, ct, export_regions,export_tags_list)
+
+
+def export_zpr_bs_attrs(inputfile, outdir,config, signer, ct, export_regions,export_tags_list):
+    #compartments = ct.get_compartment_map(var_file,'FSS objects')
+    zpr.export_zpr_nongreenfield  (inputfile, outdir, service_dir_zpr, config,signer,ct, export_compartments=compartments)#, export_regions=export_regions,export_tags = export_tags_list)
+    options = [Option(None, create_zpr_ns_attrs, 'Processing ZPR Tab'), ]
+    execute_options(options, outdir, prefix, config)
+    print("\n\nExecute import_commands_fss.sh script created under each region directory to synch TF with OCI FSS objects\n")
+    # Update modified path list
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_zpr])
+
+def export_zpr_policies(inputfile, outdir,config, signer, ct, export_regions,export_tags_list):
+    #compartments = ct.get_compartment_map(var_file,'FSS objects')
+    zpr.export_zpr_policies_nongreenfield  (inputfile, outdir, service_dir_zpr, config,signer,ct)#, export_compartments=compartments), export_regions=export_regions,export_tags = export_tags_list)
+    options = [Option(None, create_zpr_policies, 'Processing ZPR-Policies Tab'), ]
+    execute_options(options, outdir, prefix, config)
+    print("\n\nExecute import_commands_fss.sh script created under each region directory to synch TF with OCI FSS objects\n")
+    # Update modified path list
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_zpr])
+
+
 
 def export_kms(inputfile, outdir, config, signer, ct, export_regions,export_tags_list):
     #compartments = ct.get_compartment_map(var_file, 'KMS')
@@ -891,14 +916,14 @@ def export_management_services(prim_options=[]):
     options = [Option("Export Notifications",export_notifications,'Exporting Notifications'),
                Option("Export Events", export_events,'Exporting Events'),
                Option("Export Alarms", export_alarms, 'Exporting Alarms'),
-               Option("Export Service Connectors", export_service_connectors, 'Exporting Service Connectors')]
+               Option("Export Service Connectors", export_service_connectors, 'Exporting Service Connectors'),
+               Option("Export Logging", export_logging, "Exporting Logs")]
     if prim_options:
         options = match_options(options, prim_options)
     else:
         options = show_options(options, quit=True, menu=True, index=1)
     execute_options(options, inputfile, outdir, service_dir_managementservices, config, signer, ct, export_regions, export_tags_list)
     # Update modified path list
-    update_path_list(regions_path=export_regions, service_dirs=[service_dir_managementservices])
 
 
 def export_notifications(inputfile, outdir, service_dir, config, signer, ct, export_regions, export_tags_list):
@@ -906,24 +931,38 @@ def export_notifications(inputfile, outdir, service_dir, config, signer, ct, exp
     managementservices.export_notifications(inputfile, outdir, service_dir, config,signer,ct, export_compartments=compartments, export_regions=export_regions,export_tags=export_tags_list)
     create_management_services(prim_options=['Add/Modify/Delete Notifications'])
     print("\n\nExecute import_commands_notifications.sh script created under each region directory to synch TF with OCI Notifications\n")
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_managementservices])
+
 
 def export_events(inputfile, outdir, service_dir, config, signer, ct, export_regions,export_tags_list):
     #compartments = ct.get_compartment_map(var_file,'Events')
     managementservices.export_events(inputfile, outdir, service_dir, config,signer,ct, export_compartments=compartments, export_regions=export_regions, export_tags=export_tags_list)
     create_management_services(prim_options=['Add/Modify/Delete Events'])
     print("\n\nExecute import_commands_events.sh script created under each region directory to synch TF with OCI Events\n")
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_managementservices])
 
 def export_alarms(inputfile, outdir, service_dir, config, signer, ct, export_regions, export_tags_list):
     #compartments = ct.get_compartment_map(var_file,'Alarms')
     managementservices.export_alarms(inputfile, outdir, service_dir, config,signer,ct,  export_compartments=compartments, export_regions=export_regions, export_tags=export_tags_list)
     create_management_services(prim_options=['Add/Modify/Delete Alarms'])
     print("\n\nExecute import_commands_alarms.sh script created under each region directory to synch TF with OCI Alarms\n")
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_managementservices])
 
 def export_service_connectors(inputfile, outdir, service_dir, config, signer, ct, export_regions,export_tags_list):
     #compartments = ct.get_compartment_map(var_file,'Service Connectors')
     managementservices.export_service_connectors(inputfile, outdir, service_dir, config,signer,ct, export_compartments=compartments, export_regions=export_regions,export_tags=export_tags_list)
     create_management_services(prim_options=['Add/Modify/Delete ServiceConnectors'])
     print("\n\nExecute import_commands_serviceconnectors.sh script created under each region directory to synch TF with OCI Service Connectors\n")
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_managementservices])
+
+
+def export_logging(inputfile, outdir, service_dir, config, signer, ct, export_regions, export_tags_list):
+    managementservices.export_logs(inputfile, outdir, service_dir_logging, config, signer, ct,export_compartments=compartments, export_regions=export_regions,
+                                   export_tags=export_tags_list)
+    create_management_services(prim_options=['Add/Modify/Delete Logging'])
+    print("\nExecute the generated import_commands_log-groups.sh and service-specific import_commands_*.sh scripts in each exported region's logging directory to synchronize Terraform with OCI.\n")
+    update_path_list(regions_path=export_regions, service_dirs=[service_dir_logging])
+
 
 def export_developer_services(prim_options=[]):
     options = [Option("Export OKE cluster and Nodepools", export_oke, 'Exporting OKE'),
@@ -1489,6 +1528,7 @@ def create_management_services(execute_all=False,prim_options=[]):
         Option("Add/Modify/Delete Alarms", create_terraform_alarms, 'Setting up Alarms'),
         Option("Add/Modify/Delete ServiceConnectors", create_service_connectors,
                'Setting up SCHs'),
+        Option("Add/Modify/Delete Logging", create_logging, "Setting up Logging"),
     ]
     if prim_options:
         options = match_options(options, prim_options)
@@ -1567,39 +1607,15 @@ def create_dns():
 def create_dns_resolvers():
     create_terraform_dns_resolvers(inputfile, outdir, service_dir_dns, prefix, ct)
 
-def create_logging(prim_options=[]):
-    options = [
-        Option('Enable VCN Flow Logs', enable_service_logging, 'VCN Flow Logs'),
-        Option('Enable LBaaS Logs', enable_service_logging, 'LBaaS Logs'),
-        Option('Enable Object Storage Buckets Logs', enable_service_logging, 'OSS Logs'),
-        Option('Enable File Storage Logs', enable_service_logging, 'File Storage Logs'),
-        Option('Enable Network Firewall Logs', enable_service_logging, 'Network Firewall Logs')
-    ]
-    if prim_options:
-        options = match_options(options, prim_options)
-    else:
-        options = show_options(options, quit=True, menu=True, index=1)
 
-    for option in options:
-        options1=[]
-        if option == "m" or option == 'q':
-            service_dir=''
-        elif option.name == 'Enable VCN Flow Logs':
-            service_dir=service_dir_network
-        elif option.name == 'Enable LBaaS Logs':
-            service_dir = service_dir_loadbalancer
-        elif option.name == 'Enable Object Storage Buckets Logs':
-            service_dir = service_dir_object_storage
-        elif option.name == 'Enable File Storage Logs':
-            service_dir = service_dir_fss
-        elif option.name == 'Enable Network Firewall Logs':
-            service_dir = service_dir_firewall
+def create_logging(inputfile, outdir, service_dir, prefix, ct):
+    # The Logging submenu reads the unified Logging tab but writes to the logging directory.
+    regions = managementservices.create_terraform_logs(inputfile, outdir, service_dir_logging, prefix, ct)
+    update_path_list(regions_path=regions, service_dirs=[service_dir_logging])
+    return regions
 
-        options1.append(option)
-        execute_options(options1, inputfile, outdir, prefix, ct, service_dir)
-        update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir])
 
-def create_kms():
+def create_kms(*args, **kwargs):
     errors = False
     if (workflow_type == 'create_resources'):
         choices = [Option("Validate KMS", None, None)]
@@ -1611,42 +1627,31 @@ def create_kms():
     else:
         print("Please correct the errors in CD3 Sheet and try again. Exiting!!!")
         exit(1)
-def create_security_services(prim_options=[]):
-    options = [Option("Add/Modify/Delete KMS (Keys/Vaults)", create_kms, 'Processing KMS Tab'),
-               Option("Enable Cloud Guard", enable_cis_cloudguard, 'Enabling Cloud Guard')]
-
-    if prim_options:
-        options = match_options(options, prim_options)
-    else:
-        options = show_options(options, quit=True, menu=True, index=1)
-    execute_options(options)
-    for option in options:
-        if option.name == 'Add/Modify/Delete KMS (Keys/Vaults)':
-            update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_kms])
 
 
-def run_utility(prim_options=[]):
-    options = [Option('CIS Compliance Check Script', initiate_cis_scan, 'CIS Compliance Check Script'),
-               Option('ShowOCI Report', run_showoci, 'ShowOCI Report'),
-               Option('OCI FSDR', run_oci_fsdr, 'OCI FSDR')
+def create_zpr(outdir, prefix, config_file,sub_options=[]):
+    options = [
+        Option("Add/Modify/Delete ZPR Namespaces and Attributes", create_zpr_ns_attrs, 'Processing ZPR Tab'),
+        Option("Add/Modify/Delete ZPR Policies", create_zpr_policies, 'Processing ZPR-Policies Tab'),
+
     ]
-    if prim_options:
-        options = match_options(options, prim_options)
-        execute_options(options, outdir, prefix, config_file_path,sub_options=sub_child_options)
-
+    if sub_options:
+        options = match_options(options, sub_options)
     else:
         options = show_options(options, quit=True, menu=True, index=1)
-        execute_options(options, outdir, prefix, config_file_path)
+    execute_options(options, outdir, prefix, config_file)
 
-"""def create_cis_keyvault(*args,**kwargs):
-
-    options = [Option(None, Security.create_cis_keyvault, 'Creating KeyVault')]
-    execute_options(options, outdir, service_dir_kms, service_dir_identity,prefix, ct, region_name, comp_name)
+def create_zpr_ns_attrs(outdir, prefix, config_file,sub_options=[]):
+    create_terraform_zpr_ns_attrs(inputfile, outdir, service_dir_zpr, prefix, ct)
     # Update modified path list
-    update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_kms])"""
+    update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_zpr])
 
+def create_zpr_policies(outdir, prefix, config_file,sub_options=[]):
+    create_terraform_zpr_policies(inputfile, outdir, service_dir_zpr, prefix, ct)
+    # Update modified path list
+    update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_zpr])
 
-def enable_cis_cloudguard():
+def enable_cis_cloudguard(*args, **kwargs):
     if not devops:
         region = input("Enter Reporting Region for Cloud Guard eg london(Defaults to Home Region if left empty): ")
         compartment_id = input(
@@ -1665,6 +1670,40 @@ def enable_cis_cloudguard():
     security.enable_cis_cloudguard(outdir, service_dir_cloud_guard, prefix, ct, region,compartment_id)
     # Update modified path list
     update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_cloud_guard])
+
+
+def create_security_services(prim_options=[]):
+    options = [Option("Add/Modify/Delete KMS (Keys/Vaults)", create_kms, 'Processing KMS Tab'),
+               Option("Enable Cloud Guard", enable_cis_cloudguard, 'Enabling Cloud Guard'),
+                Option("ZPR", create_zpr, 'Processing ZPR')]
+
+    if prim_options:
+        options = match_options(options, prim_options)
+        execute_options(options, outdir, prefix, config_file_path,sub_options=sub_child_options)
+    else:
+        options = show_options(options, quit=True, menu=True, index=1)
+        execute_options(options, outdir, prefix, config_file_path)
+
+
+
+def run_utility(prim_options=[]):
+    options = [Option('CIS Compliance Check Script', initiate_cis_scan, 'CIS Compliance Check Script'),
+               Option('ShowOCI Report', run_showoci, 'ShowOCI Report'),
+               Option('OCI FSDR', run_oci_fsdr, 'OCI FSDR')
+    ]
+    if prim_options:
+        options = match_options(options, prim_options)
+        execute_options(options, outdir, prefix, config_file_path,sub_options=sub_child_options)
+    else:
+        options = show_options(options, quit=True, menu=True, index=1)
+        execute_options(options, outdir, prefix, config_file_path)
+
+"""def create_cis_keyvault(*args,**kwargs):
+
+    options = [Option(None, Security.create_cis_keyvault, 'Creating KeyVault')]
+    execute_options(options, outdir, service_dir_kms, service_dir_identity,prefix, ct, region_name, comp_name)
+    # Update modified path list
+    update_path_list(regions_path=subscribed_regions, service_dirs=[service_dir_kms])"""
 
 
 def initiate_cis_scan(outdir, prefix, config_file,sub_options=[]):
@@ -2161,11 +2200,25 @@ try:
 
     inputfile = setUpOCI_props.get('Default','cd3file').strip()
     outdir = setUpOCI_props.get('Default', 'outdir').strip()
+
+    updated_paths_file = f'{outdir}/.safe/updated_paths.safe'
+    with open(updated_paths_file, 'w+') as f:
+        for item in updated_paths:
+            f.write(str(item).replace('//', '/') + "\n")
+    f.close()
+    import_scripts_file = f'{outdir}/.safe/import_scripts.safe'
+    with open(import_scripts_file, 'w+') as f:
+        for item in import_scripts:
+            f.write(str(item).replace('//', '/') + "\n")
+    f.close()
+
     #tf_or_tofu = setUpOCI_props.get('Default', 'tf_or_tofu').strip().lower()
     tf_or_tofu = "terraform"
     prefix = setUpOCI_props.get('Default', 'prefix').strip()
     auth_mechanism = setUpOCI_props.get('Default', 'auth_mechanism').strip().lower()
     config_file_path = setUpOCI_props.get('Default', 'config_file').strip() or DEFAULT_LOCATION
+
+
 
     if not outdir:
         exit_menu('input outdir location cannot be left blank. Exiting... ')
@@ -2256,7 +2309,7 @@ ct.get_region_ad_dict(config,signer)
 #print("Creating out dir variables...\n")
 if len(outdir_struct.items())==0:
     single_outdir_config = configparser.RawConfigParser()
-    outdir_config_file = os.path.dirname(os.path.abspath(__file__))+"/user-scripts/.outdir_structure_file.properties"
+    outdir_config_file = os.path.dirname(os.path.abspath(__file__))+"/.outdir_structure_file.properties"
     single_outdir_config.read(outdir_config_file)
     for item,val in single_outdir_config.items("Default"):
         varname = "service_dir_" + str(item.replace("-", "_")).strip()
@@ -2350,7 +2403,6 @@ else:
         Option('Management Services', create_management_services, 'Management Services'),
         Option('Developer Services', create_developer_services, 'Developer Services'),
         Option('Security', create_security_services, 'Security Services'),
-        Option('Logging Services', create_logging, 'Logging Services'),
         Option('Software-Defined Data Centers - OCVS', create_sddc, 'Processing SDDC Tabs'),
         Option('CD3 Services', cd3_services, 'CD3 Services'),
         Option('Other OCI Tools', run_utility,'Other OCI Tools')

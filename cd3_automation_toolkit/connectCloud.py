@@ -29,7 +29,7 @@ def main():
     try:
         subprocess.run([sys.executable, script_name, argument], check=True)
     except subprocess.CalledProcessError as e:
-        pass
+        sys.exit(e.returncode)
 
 
 if __name__ == "__main__":

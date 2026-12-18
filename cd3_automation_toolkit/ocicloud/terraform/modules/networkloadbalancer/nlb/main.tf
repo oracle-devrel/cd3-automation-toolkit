@@ -19,6 +19,7 @@ resource "oci_network_load_balancer_network_load_balancer" "network_load_balance
   assigned_private_ipv4          = var.assigned_private_ipv4
   defined_tags                   = var.defined_tags
   freeform_tags                  = var.freeform_tags
+  security_attributes            = var.security_attributes
 
   dynamic "reserved_ips" {
     for_each = var.reserved_ips_id != [] ? var.reserved_ips_id : []

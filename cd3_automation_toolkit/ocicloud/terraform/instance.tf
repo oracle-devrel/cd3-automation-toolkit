@@ -37,6 +37,7 @@ module "instances" {
   display_name           = each.value.display_name
   fault_domain           = each.value.fault_domain
   freeform_tags          = each.value.freeform_tags
+  security_attributes    = each.value.security_attributes
   source_type            = each.value.source_type
   source_image_id        = length(regexall("ocid1.image.oc*", each.value.source_id)) > 0 || length(regexall("ocid1.bootvolume.oc*", each.value.source_id)) > 0 ? each.value.source_id : lookup(var.instance_source_ocids, each.value.source_id, null)
   subnet_id              = each.value.subnet_id != "" ? (length(regexall("ocid1.subnet.oc*", each.value.subnet_id)) > 0 ? each.value.subnet_id : data.oci_core_subnets.oci_subnets[each.key].subnets.*.id[0]) : null
@@ -69,6 +70,7 @@ module "instances" {
   is_monitoring_disabled             = each.value.is_monitoring_disabled
   recovery_action                    = each.value.recovery_action
   are_legacy_imds_endpoints_disabled = each.value.are_legacy_imds_endpoints_disabled
+  licensing_configs                  = each.value.licensing_configs != null ? each.value.licensing_configs : []
   ipxe_script                        = each.value.ipxe_script
   preserve_boot_volume               = each.value.preserve_boot_volume
   assign_private_dns_record          = each.value.assign_private_dns_record

@@ -10,7 +10,7 @@
 from oci.config import DEFAULT_LOCATION
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
-import os, sys
+import os, sys, re
 sys.path.append(os.getcwd() + "../")
 from common.python.commonTools import *
 import ocicloud.python.ociCommonTools as ociCommonTools
@@ -142,6 +142,9 @@ def create_terraform_nlb_listener(inputfile, outdir, service_dir, prefix, ct):
                         tempStr['hostname_label'] = (
                         reserved_ip_parts[1] if len(reserved_ip_parts) > 1 else str(tempStr.get('nlb_tf_name', ''))
                         )
+                        regex = re.compile('[^a-zA-Z0-9]')
+                        tempStr['hostname_label'] = regex.sub('', tempStr['hostname_label'])
+
                         tempStr['reserved_private_ip'] = str(tempStr.get('ip_address', ''))
                         tempStr['ip_address'] = ''
                         reserved_private_ips_str[region] += reserved_private_ips_template.render(tempStr)

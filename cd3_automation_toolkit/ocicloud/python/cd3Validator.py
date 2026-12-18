@@ -82,7 +82,7 @@ def checklabel(lable, count):
     if (lable == "Nan") or (lable == "") or (lable == "NaN") or (lable == "nan"):
         pass
     else:
-        regex = re.compile('[@_!#$%^&* ()<>?/\|}{~:]')
+        regex = re.compile(r'[@_!#$%^&* ()<>?/|}{~:]')
         if (regex.search(lable) == None):
             pass
         else:
@@ -956,6 +956,10 @@ def validate_instances(filename,comp_ids,subnetobj,vcn_subnet_list,vcn_nsg_list)
     else:
         return False
 
+def _cell_value(value):
+    value = str(value).strip()
+    return "" if value.lower() in ("nan", "none", "<na>") else value
+
 def validate_blockvols(filename,comp_ids):
     bvs_empty_check = False
     bvs_invalid_check = False
@@ -966,7 +970,11 @@ def validate_blockvols(filename,comp_ids):
     dfvol = commonTools.data_frame(filename, 'BlockVolumes')
     dfinst = commonTools.data_frame(filename, 'Instances')
     values_list = dfinst['Display Name'].tolist()
-    inst_ad_list = dfinst['Display Name']+'_'+dfinst['Availability Domain(AD1|AD2|AD3)']
+    ad_col = "Availability Domain(AD1|AD2|AD3)"
+    identity_columns = ("Region", "Compartment Name", "Block Name", ad_col)
+    instance_ads = {str(x).lower() for x in dfinst['Display Name'] + '_' + dfinst[ad_col]}
+    volume_ads = {}
+    volume_ad = ""
     dfcolumns = dfvol.columns.values.tolist()
     for i in dfvol.index:
         region = str(dfvol.loc[i, 'Region']).strip().lower()
@@ -974,19 +982,14 @@ def validate_blockvols(filename,comp_ids):
         if (region in commonTools.endNames):
             break
 
-        if region == 'nan':
-            log(f'ROW {i+3} : Empty value at column "Region".')
-            bvs_empty_check = True
-        elif region not in ct.all_regions:
+        if region != 'nan' and region not in ct.all_regions:
             log(f'ROW {i+3} : Either "Region" {region} is not subscribed to tenancy or toolkit is not yet configured to be used for this region.')
             bvs_invalid_check = True
 
         # Check for invalid Compartment Name
         comp_name = str(dfvol.loc[i, 'Compartment Name']).strip()
-        if comp_name.lower() == 'nan':
-            log(f'ROW {i+3} : Empty value at column "Compartment Name".')
-            bvs_empty_check = True
-        else:
+        if comp_name.lower() != 'nan':
+
             try:
                 comp_name = commonTools.check_tf_variable(comp_name)
                 comp_id = comp_ids[comp_name]
@@ -999,10 +1002,6 @@ def validate_blockvols(filename,comp_ids):
             columnvalue = str(dfvol.loc[i, columnname]).strip()
 
             # Check if values are entered for mandatory fields - to create volumes
-            if columnname == 'Block Name':
-                if columnvalue.lower() == 'nan':
-                    log(f'ROW {i+3} : Empty value at column "Block Name".')
-                    bvs_empty_check = True
             if columnname == 'VPUs per GB':
                 if columnvalue.lower() != 'nan':
                     if columnvalue.isnumeric():
@@ -1018,14 +1017,9 @@ def validate_blockvols(filename,comp_ids):
                         if int(columnvalue) < 50 or int(columnvalue) > 31744:
                             log(f'ROW {i+3} : Wrong value at column "Size In GBs". Must be integer between 50 to 31744')
                             bvs_invalid_check = True
-                    else:
-                        log(f'ROW {i + 3} : Wrong value at column "Size In GBs". Must be integer between 50 to 31744')
-                        bvs_invalid_check = True
+
             if (columnname == 'Availability Domain(AD1|AD2|AD3)'):
-                if columnvalue.lower() == 'nan':
-                    log(f'ROW {i+3} : Empty value at column "Availability Domain".')
-                    bvs_empty_check = True
-                elif columnvalue.upper() not in ["AD1", "AD2", "AD3"]:
+                if columnvalue.lower() != 'nan' and columnvalue.upper() not in ["AD1", "AD2", "AD3"]:
                     log(f'ROW {i+3} : Wrong value at column "Availability Domain" - {columnvalue}.')
                     bvs_invalid_check = True
             if (columnname == 'Attach Type(iscsi|paravirtualized)'):
@@ -1087,6 +1081,24 @@ def validate_blockvols(filename,comp_ids):
                 dfvol.loc[i, 'Device']).strip().lower() != 'nan':
             log(f'ROW {i + 3} : Wrong value at column "Device".Attached To Instance and Attach Type can not be left blank')
             bvs_invalid_check = True
+        row = dfvol.loc[i]
+        instance = _cell_value(row['Attached To Instance'])
+        row_ad = _cell_value(row[ad_col]).lower()
+        key = (_cell_value(row['Region']).lower(), _cell_value(row['Block Name']))
+        if any(key):
+            if key not in volume_ads and any(not _cell_value(row[c]) for c in identity_columns):
+                log(f'ROW {i+3} : A new volume needs Region, Compartment Name, Block Name and Availability Domain.')
+                bvs_invalid_check = True
+                volume_ad = ""
+                continue
+            volume_ad = volume_ads.setdefault(key, row_ad)
+        elif not volume_ad or not instance:
+            log(f'ROW {i+3} : An additional attachment requires a preceding volume and an instance.')
+            bvs_invalid_check = True
+            continue
+        if row_ad and row_ad != volume_ad:
+            log(f'ROW {i+3} : Attachment AD must match the volume AD {volume_ad.upper()}.')
+            bvs_invalid_check = True
         # Check if values are entered for mandatory fields - to attach volumes to instances
         if str(dfvol.loc[i, 'Attached To Instance']).strip().lower() != 'nan' and str(dfvol.loc[i, 'Attach Type(iscsi|paravirtualized)']).strip().lower() == 'nan':
             log(f'ROW {i+3} : Field "Attach Type" is empty if you want to attach  the volume to instance {dfvol.loc[i,"Attached To Instance"]}.')
@@ -1096,12 +1108,11 @@ def validate_blockvols(filename,comp_ids):
             log(f'ROW {i+3} : Field "Attached To Instance" is empty for Attachment Type {dfvol.loc[i,"Attach Type(iscsi|paravirtualized)"]}.')
             bvs_invalid_check = True
 
-        if(str(dfvol.loc[i, 'Attached To Instance']).strip().lower() != 'nan' and str(dfvol.loc[i, 'Attach Type(iscsi|paravirtualized)']).strip().lower() != 'nan'):
-            # Cross check the instance names in Instances and Block Volumes sheet
-            instance_name_check = compare_values([x for x in values_list],str(dfvol.loc[i, 'Attached To Instance']),[i, 'Attached To Instance', 'Instances'])
-
-            # Cross check the ADs in Instances and Block Volumes sheet
-            bv_ad_check = compare_values([str(x).lower() for x in inst_ad_list.tolist()],str(dfvol.loc[i, 'Attached To Instance']).lower()+'_'+str(dfvol.loc[i, 'Availability Domain(AD1|AD2|AD3)']).lower(),[i, 'Availability Domain(AD1|AD2|AD3)', 'Instances'])
+        if instance and _cell_value(row['Attach Type(iscsi|paravirtualized)']):
+            instance_name_check |= compare_values(
+                values_list, instance, [i, 'Attached To Instance', 'Instances'])
+            bv_ad_check |= compare_values(
+                instance_ads, f"{instance.lower()}_{volume_ad}", [i, ad_col, 'Instances'])
 
     if any([bvs_empty_check, bvs_comp_check, bvs_invalid_check, instance_name_check, bv_ad_check]):
         print("Null or Wrong value Check failed!!")

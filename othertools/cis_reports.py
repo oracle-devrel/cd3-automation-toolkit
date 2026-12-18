@@ -182,12 +182,12 @@ class CIS_Report:
         datetime.timedelta(days=__KMS_DAYS_OLD)
     str_kms_key_time_max_datetime = kms_key_time_max_datetime.strftime(__iso_time_format)
     kms_key_time_max_datetime = datetime.datetime.strptime(str_kms_key_time_max_datetime, __iso_time_format)
-    # For Certificates Check
+    # For Certificates Check 
     cert_key_time_max_datetime = start_datetime + \
         datetime.timedelta(days=__days_to_expiry)
     str_cert_key_time_max_datetime = cert_key_time_max_datetime.strftime(__iso_time_format)
     cert_key_time_max_datetime = datetime.datetime.strptime(str_cert_key_time_max_datetime, __iso_time_format)
-    # For Unused Credentials Check
+    # For Unused Credentials Check 
     local_user_time_max_datetime = start_datetime - \
         datetime.timedelta(days=__days_used)
     str_local_user_time_max_datetime = local_user_time_max_datetime.strftime(__iso_time_format)
@@ -199,7 +199,7 @@ class CIS_Report:
                  disable_api_keys=False):
 
         # CIS Foundation benchmark 3.0.0
-        self.cis_foundations_benchmark_3_0 = {
+        self.cis_foundations_benchmark_3_0 = { 
             '1.1' : {'id': 'IAM-1', 'section': 'Identity and Access Management', 'recommendation_#': '1.1', 'Title': 'Ensure service level admins are created to manage resources of particular service', 'Status': True, 'Level': 1, 'Total': [], 'Findings': [], 'Remediation': []},
             '1.2' : {'id': 'IAM-2', 'section': 'Identity and Access Management', 'recommendation_#': '1.2', 'Title': 'Ensure permissions on all resources are given only to the tenancy administrator group', 'Status': True, 'Level': 1, 'Total': [], 'Findings': [], 'Remediation': []},
             '1.3' : {'id': 'IAM-3', 'section': 'Identity and Access Management', 'recommendation_#': '1.3', 'Title': 'Ensure IAM administrators cannot update tenancy Administrators group', 'Status': True, 'Level': 1, 'Total': [], 'Findings': [], 'Remediation': []},
@@ -716,7 +716,7 @@ class CIS_Report:
             'ADB_Private_IP': {'id': 'OBP-ADB-5', 'section': "Autonoumous Database", 'Title': 'ADB Database are have private endpoints into a customer managed VCN', 'Status': None, 'Findings': [], 'OBP': [], "Documentation": "https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/support-tls-mtls-authentication.html#GUID-3F3F1FA4-DD7D-4211-A1D3-A74ED35C0AF5"},
             'IAM_Stmt_Root_Count': {'id': 'IAM-18', 'section': "Identity and Access Management", 'Title': 'IAM Policies are created at appropriate ', 'Status': None, 'Findings': [], 'OBP': [], "Documentation": "https://docs.oracle.com/en-us/iaas/Content/Identity/policymgmt/policy-limits-compartment-hierarchy.htm"},
             'IAM_Stmt_Comp_Hierarchy_Count': {'id': 'IAM-19', 'section': "Identity and Access Management", 'Title': 'IAM Policy Statements Limit per Compartment Hierarchy', 'Status': None, 'Findings': [], 'OBP': [], "Documentation": "https://docs.oracle.com/en-us/iaas/Content/Identity/policymgmt/policy-limits-compartment-hierarchy.htm"},
-            'IAM_Account_Lockout': {'id': 'IAM-20', 'section': "Identity and Access Management", 'Title': 'Account Lockout 5 or more', 'Status': None, 'Findings': [], 'OBP': [], "Documentation": "https://docs.oracle.com/en-us/iaas/Content/Identity/passwordpolicies/Managing-Password-Policies_set-password-policies-your-identity-domain.htm"},
+            'IAM_Account_Lockout': {'id': 'IAM-20', 'section': "Identity and Access Management", 'Title': 'Account Lockout 5 or more', 'Status': None, 'Findings': [], 'OBP': [], "Documentation": "https://docs.oracle.com/en-us/iaas/Content/Identity/passwordpolicies/Managing-Password-Policies_set-password-policies-your-identity-domain.htm"},     
         }
         #  CIS and OBP Regional Data
         # 4.6 is not regional because OCI IAM Policies only exist in the home region
@@ -856,11 +856,11 @@ class CIS_Report:
                 "boot-volume-backups": ["request.permission=BOOT_VOLUME_BACKUP_DELETE"]}}
 
         # CIS Network Filter Check
-        self.all_traffic_rules = [{'ruleAction': 'INCLUDE', 'protocol': 'all', 'udpOptions': None, 'isEnabled': True, 'sourceCidr': None,
+        self.all_traffic_rules = [{'ruleAction': 'INCLUDE', 'protocol': 'all', 'udpOptions': None, 'isEnabled': True, 'sourceCidr': None, 
                             'samplingRate': 1, 'flowLogType': 'ALL', 'destinationCidr': None, 'icmpOptions': None, 'priority': 0, 'tcpOptions': None},
                             {'ruleAction': 'INCLUDE','protocol': 'all','udpOptions': None,'sourceCidr': '0.0.0.0/0','isEnabled': True,'samplingRate': 1,
                              'flowLogType': 'ALL','icmpOptions': None,'destinationCidr': '0.0.0.0/0','priority': 0,'tcpOptions': None}]
-
+        
         # Tenancy Data
         self.__tenancy = None
         self.__cloud_guard_config = None
@@ -868,7 +868,7 @@ class CIS_Report:
         self.__os_namespace = None
         self.regional_limits_dict = {}
         self.__service_limits = []
-
+        
         # For IAM Checks
         self.__tenancy_password_policy = None
         self.__compartments = []
@@ -946,7 +946,7 @@ class CIS_Report:
         # For Budgets
         self.__budgets = []
 
-        # Quotas
+        # Quotas 
         self.__quotas = []
 
         # For Service Connector
@@ -1017,7 +1017,7 @@ class CIS_Report:
                 (obj.region_name for obj in regions if obj.is_home_region),None)
             budget_config = self.__config.copy()
             budget_config["region"] = budget_home_region
-
+            
             self.__budget_client = oci.budget.BudgetClient(
                 budget_config, signer=self.__signer)
             if proxy:
@@ -1030,7 +1030,7 @@ class CIS_Report:
             if region.is_home_region:
                 self.__home_region = region.region_name
                 print("Home region for tenancy is " + self.__home_region)
-                if self.__home_region != self.__config['region']:
+                if self.__home_region != self.__config['region']:               
                     print_header("It is recommended to run the CIS Complaince script in your home region")
                     print_header("The current region is: " + self.__config['region'])
 
@@ -1073,15 +1073,15 @@ class CIS_Report:
                     name="Default"
                 ).data
             self.__identity_domains_enabled=True
-            print_header("Identity Domains Enabled in Tenancy")
+            print_header("Identity Domains Enabled in Tenancy")            
         except Exception as e:
             if e.status == 404:
-                print_header("Identity Domains Disabled in Tenancy")
+                print_header("Identity Domains Disabled in Tenancy")            
                 self.__identity_domains_enabled = False
             else:
                 raise RuntimeError(
                     "Failed to list identity domains." + str(e.args))
-
+        
         # Creating signers and config for all regions
         self.__create_regional_signers(proxy)
 
@@ -1115,7 +1115,7 @@ class CIS_Report:
             self.__output_raw_data = True
 
         # Determining if OCI API unused for 45 days check is disable or not
-        self.__disable_api_keys = disable_api_keys
+        self.__disable_api_keys = disable_api_keys 
 
         # Determine if __oci_cloud_url will be override with a different realm ex. OC2 or sovreign region
         self.__oci_cloud_url = "https://cloud.oracle.com"
@@ -1164,11 +1164,11 @@ class CIS_Report:
         # Compliance Mappings
         self.__compliance_mappings = ComplianceMappings()
         current_mappings = self.__compliance_mappings.mappings
-
+        
         # Name of the other compliance framework
         self.__primary_framework_name  = list(current_mappings['IAM-1'].keys())[0]
         self.__other_framework_name =  list(current_mappings['IAM-1'].keys())[1]
-
+    
         for mapping in current_mappings:
             for cis_recommendation in self.cis_foundations_benchmark_3_0:
                 if self.cis_foundations_benchmark_3_0[cis_recommendation]['id'] == mapping:
@@ -1203,7 +1203,7 @@ class CIS_Report:
         return created_client
 
 ##########################################################################
-# Create regional config, signers and append them to self.__regions object
+# Create regional config, signers and append them to self.__regions object 
 ##########################################################################
     def __create_regional_signers(self, proxy):
         print("Creating regional signers and configs...")
@@ -1234,7 +1234,7 @@ class CIS_Report:
                 region_values['fss_client'] = self.__create_client(oci.file_storage.FileStorageClient, key="fss", proxy=proxy)
                 region_values['sch_client'] = self.__create_client(oci.sch.ServiceConnectorClient, key="sch", proxy=proxy)
                 region_values['instance'] = self.__create_client(oci.core.ComputeClient, key="compute", proxy=proxy)
-                region_values['limits_client'] = self.__create_client(oci.limits.LimitsClient, key="limits_client", proxy=proxy)
+                region_values['limits_client'] = self.__create_client(oci.limits.LimitsClient, key="limits_client", proxy=proxy)                
                 region_values['certificate_client'] = self.__create_client(oci.certificates_management.CertificatesManagementClient, key="cert_mgmt", proxy=proxy)
                 region_values['logging_search_client'] = self.__create_client(oci.loggingsearch.LogSearchClient, key="logging_search", proxy=proxy)
 
@@ -1242,7 +1242,7 @@ class CIS_Report:
                 debug("__create_regional_signers: error reading " + str(self.__config))
                 self.__errors.append({"id": "__create_regional_signers", "error": str(e)})
                 raise RuntimeError("Failed to create regional clients for data collection: " + str(e))
-
+    
 
     ##########################################################################
     # Check for Managed PaaS Compartment
@@ -1343,11 +1343,11 @@ class CIS_Report:
         domain_dict = oci.util.to_dict(domain_data)
         try:
             debug("__identity_read_domain_info: Getting Identity Domain Password Policy for: " +  domain_data.display_name)
-            idcs_url = domain_data.url + "/admin/v1/PasswordPolicies/PasswordPolicy"
+            idcs_url = domain_data.url + "/admin/v1/PasswordPolicies/PasswordPolicy" 
             raw_pwd_policy_resp = requests.get(url=idcs_url, auth=self.__signer)
             raw_pwd_policy_dict = json.loads(raw_pwd_policy_resp.content)
             debug("__identity_read_domain_info: Recieved Identity Domain Password Policy for: " +  domain_data.display_name)
-
+            
             # Creating Identity Domains Client and storing it
             debug("__identity_read_domain_info: Creating Identity Domain Client for: " +  domain_data.display_name)
             domain_dict['IdentityDomainClient'] = oci.identity_domains.IdentityDomainsClient(\
@@ -1356,9 +1356,9 @@ class CIS_Report:
 
             pwd_policy_dict =  oci.util.to_dict(domain_dict['IdentityDomainClient'].get_password_policy(\
                     password_policy_id=raw_pwd_policy_dict['ocid']).data)
-
+            
             domain_dict['password_policy'] = pwd_policy_dict
-            domain_dict['errors'] = None
+            domain_dict['errors'] = None 
             self.__identity_domains.append(domain_dict)
             debug("-" * 100)
             debug(f"__identity_read_domain_info: Domain Dict is: {domain_dict}")
@@ -1370,7 +1370,7 @@ class CIS_Report:
 
     def __identity_read_domains(self):
         if not(self.__identity_domains_enabled):
-            return
+            return 
         print("Processing Identity Domains...")
         raw_identity_domains = []
         # Finding all Identity Domains in the tenancy
@@ -1387,23 +1387,23 @@ class CIS_Report:
             except Exception as e:
                 debug("__identity_read_domains: Exception collecting Identity Domains\n" + str(e))
                 # If this fails the tenancy likely doesn't have identity domains or the permissions are off
-        print("\tFound " + str(len(raw_identity_domains)) + " Identity Domains")
-
+        print("\tFound " + str(len(raw_identity_domains)) + " Identity Domains")                        
+        
         v_domain_reader_threads = []
         for domain in raw_identity_domains:
             debug("__identity_read_domains: Getting password policy for domain: " + domain.display_name)
             thread = Thread(target=self.__identity_read_domain_info, args=([domain]))
             v_domain_reader_threads.append(thread)
-
+            
         for thread in v_domain_reader_threads:
             thread.start()
 
         for thread in v_domain_reader_threads:
-            thread.join()
+            thread.join()    
 
-        print("\tProcessed " + str(len(self.__identity_domains)) + " Identity Domains")
-        return
-
+        print("\tProcessed " + str(len(self.__identity_domains)) + " Identity Domains")                        
+        return 
+    
     ##########################################################################
     # Load Groups
     ##########################################################################
@@ -1416,7 +1416,7 @@ class CIS_Report:
                 debug("processing __identity_read_groups for Identity Domain: " + identity_domain['display_name'])
                 id_domain_deep_link = self.__oci_identity_domains_uri + identity_domain['id']
                 try:
-                    groups_data = self.__identity_domains_get_all_results(func=identity_domain['IdentityDomainClient'].list_groups,
+                    groups_data = self.__identity_domains_get_all_results(func=identity_domain['IdentityDomainClient'].list_groups, 
                                                                           args={'attribute_sets' : ['default']})
                     print(f"\tRead {str(len(groups_data))} groups in Identity Domain: " + identity_domain['display_name'])
                     for grp in groups_data:
@@ -1435,8 +1435,8 @@ class CIS_Report:
                                 }
                         # Adding one record per group with no membership info
                         self.__groups[grp.ocid] = group_record
-
-
+                        
+                        
                 except Exception as e:
                     self.__errors.append({"id" : "__identity_read_groups", "error" : identity_domain['display_name']+" : "+str(e)})
                     print("__identity_read_groups: error reading" + str(e))
@@ -1444,7 +1444,7 @@ class CIS_Report:
                         "Error in __identity_read_groups" + str(e.args))
             return self.__groups
 
-        else:
+        else:        
             try:
                 debug("processing __identity_read_groups_and_membership for Non Identity Domains Tenancy")
                 groups_data = oci.pagination.list_call_get_all_results(
@@ -1498,8 +1498,8 @@ class CIS_Report:
                 debug("__identity_read_groups: error reading" + str(e))
                 RuntimeError(
                     "Error in __identity_read_groups" + str(e.args))
-
-
+    
+    
     ##########################################################################
     # Identity Domains Helper function for pagination
     ##########################################################################
@@ -1510,28 +1510,28 @@ class CIS_Report:
         try:
             members += self.__identity_domains_get_all_results(func=domain_client.list_users,
                                                                         args={'filter' : filter, 'attribute_sets' : ['default']})
-            debug("__identity_read_domains_group_members: Collected total keys: " + str(len(members)))
-
+            debug("__identity_read_domains_group_members: Collected total keys: " + str(len(members))) 
+        
             return members
         except Exception as e:
             self.__errors.append({"id" : f"__identity_read_groups_and_membership: {group_ocid}", "error" : str(e)})
             print(f"__identity_read_groups_and_membership: {group_ocid}\n \t{str(e)}")
             return members
 
-
+    
     ##########################################################################
     # Identity Domains Helper function for pagination
     ##########################################################################
     def __identity_domains_get_all_results(self, func, args):
-
+                
         if "start_index" not in args:
             args['start_index'] = 1
         if "count" not in args:
-            args["count"] = 500
+            args["count"] = 500     
         if "filter" not in args:
             args["filter"] = ''
         if "attributes" not in args:
-            args["attributes"] = ''
+            args["attributes"] = ''        
         if "attribute_sets" not in args:
             args["attribute_sets"] = ['all']
 
@@ -1549,22 +1549,22 @@ class CIS_Report:
             next_index = result.start_index + result.items_per_page
             if next_index > result.total_results:
                 break
-
+            
             args['start_index'] = next_index
 
-        return resources
+        return resources        
     ##########################################################################
     # Load users
     ##########################################################################
     def __identity_read_users_per_domain(self, identity_domain):
-
+        
         try:
-            users_data = self.__identity_domains_get_all_results(func=identity_domain['IdentityDomainClient'].list_users,
+            users_data = self.__identity_domains_get_all_results(func=identity_domain['IdentityDomainClient'].list_users, 
                                                                 args={'attributes':'urn:ietf:params:scim:schemas:oracle:idcs:extension:user:User:isFederatedUser,urn:ietf:params:scim:schemas:oracle:idcs:extension:capabilities:User, groups,urn:ietf:params:scim:schemas:oracle:idcs:extension:userCredentials:User, urn:ietf:params:scim:schemas:oracle:idcs:extension:userState:User:lastSuccessfulLoginDate','attribute_sets':['default'],'count' : 400})
             # Local scoped list to store users per domains
             v_domain_users = []
             # Adding record to the users
-
+            
             for user in users_data:
                 record = {}
                 deep_link = self.__oci_identity_domains_uri + identity_domain['id'] + "/users/" + user.ocid
@@ -1622,7 +1622,7 @@ class CIS_Report:
             # Concat the list of users from this domain to the global __users list
             print(f"\tRead {str(len(users_data))} users in: "+identity_domain['display_name'])
             self.__users.extend(v_domain_users)
-
+                
         except Exception as e:
             debug("__identity_read_users_per_domain: Identity Domains are : " + str(self.__identity_domains_enabled))
             self.__errors.append({'id' : "__identity_read_users", 'error' : str(e)})
@@ -1637,7 +1637,7 @@ class CIS_Report:
                 for identity_domain in self.__identity_domains:
                     thread = Thread(target=self.__identity_read_users_per_domain, args=([identity_domain]))
                     v_domain_user_reader_threads.append(thread)
-
+            
                 for thread in v_domain_user_reader_threads:
                     thread.start()
 
@@ -1668,7 +1668,7 @@ class CIS_Report:
                             'email': user.email,
                             'email_verified': user.email_verified,
                             'external_identifier': user.external_identifier,
-                            'is_federated': True if user.identity_provider_id is not None else False,
+                            'is_federated': True if user.identity_provider_id is not None else False, 
                             'is_mfa_activated': user.is_mfa_activated,
                             'lifecycle_state': True if user.lifecycle_state == 'ACTIVE' else False,
                             'domain_name' : "",
@@ -1714,7 +1714,7 @@ class CIS_Report:
     def __identity_read_user_api_key(self, user_ocid, identity_domain=None):
         api_keys = []
         debug("__identity_read_user_api_key: Initiating API Keys collection for User ID: " + user_ocid)
-        try:
+        try: 
             if self.__identity_domains_enabled:
                 debug("__identity_read_user_api_key: Initiating API Keys collection for Identity Domain User ID: " + user_ocid)
                 filter = f'user.ocid eq \"{user_ocid}\"'
@@ -1745,7 +1745,7 @@ class CIS_Report:
                     apikey_used_in_45_days = self.__identity_check_logging_for_api_activity(user_ocid=user_ocid, api_key=api_key.fingerprint)
                     record['apikey_used_in_45_days'] = apikey_used_in_45_days
                     api_keys.append(record)
-
+            
             return api_keys
 
         except Exception as e:
@@ -1766,11 +1766,11 @@ class CIS_Report:
 
         def numOfDays(date1, date2):
         #check which date is greater to avoid days output in -ve number
-            if date2 > date1:
+            if date2 > date1:   
                 return (date2-date1).days
             else:
                 return (date1-date2).days
-
+        
         ##########################################################################
         # Inputs: start_date(date), end_date(date), data_ranges(list) max_days_between(int)
         # Returns: List of dicts with {"start_date" : start_date, "end_date" : end_date}}
@@ -1785,10 +1785,10 @@ class CIS_Report:
 
                 date_ranges.append({"start_date" : start_date, "end_date" : end_date})
                 return date_ranges
-
+            
         ##########################################################################
         # Inputs: search_query, start_date and end_date in datetime, results
-        # Returns: Bool if the key was used in
+        # Returns: Bool if the key was used in 
         ##########################################################################
         def run_logging_search_query_api_usage(search_query, api_key_used, start_date: datetime, end_date: datetime):
             if self.__disable_api_keys:
@@ -1798,7 +1798,7 @@ class CIS_Report:
                 print("Processing Audit Logs for API Key Usage...")
                 for region_key, region_values in self.__regions.items():
                     try:
-
+                        
                         response = region_values['logging_search_client'].search_logs(
                             search_logs_details=oci.loggingsearch.models.SearchLogsDetails(
                                 search_query=search_query,
@@ -1812,16 +1812,16 @@ class CIS_Report:
                         if audit_logs.summary.result_count > 0:
                             for result in audit_logs.results:
                                 userInfo = {
-                                            "principalName" : result.data["data.identity.principalName"],
+                                            "principalName" : result.data["data.identity.principalName"], 
                                             "principalId" : result.data["data.identity.principalId"]
                                             }
                                 debug(f'run_logging_search_query_api_usage: Audit search results: {userInfo}')
                                 api_key_used.append(userInfo)
                                 break
-
+                                
                         else:
                             debug('run_logging_search_query_api_usage: No APIKey usage records found in the past 14 days in')
-
+                                
                         return api_key_used
                     except Exception as e:
                         self.__errors.append({"id" : "run_logging_search_query_api_usage", "error" : str(e)})
@@ -1836,15 +1836,15 @@ class CIS_Report:
         tenancy_search_str = f'\"{self.__tenancy.id}/_Audit_Include_Subcompartment\"'
         search_query = "search " + tenancy_search_str + """ | data.identity.credentials = '""" + principle_id + """' and data.identity.tenantId = '""" + self.__tenancy.id + """' | summarize count() by data.identity.principalId,  data.identity.principalName"""
         debug(f'__identity_check_logging_for_api_activity: Search Query is: {search_query}')
-
+        
         end_date = self.start_datetime
         start_date = end_date - datetime.timedelta(days=self.__days_used)
-
+       
         search_date_range = get_date_ranges(start_date=start_date, \
                                         end_date=end_date, \
                                         date_ranges=[],
                                         max_days_between=13)
-
+        
         debug(f'__identity_check_logging_for_api_activity: Initiated Threads for dates range :  {str(search_date_range)}')
 
         threads = []
@@ -1922,9 +1922,9 @@ class CIS_Report:
                     record['time_created'] = self.get_date_iso_format(full_record['meta']['created'])
                     record['time_expires'] = full_record['expires_on']
                     customer_secret_key.append(record)
-
+                
                 return customer_secret_key
-
+                
             else:
                 customer_secret_key_data = oci.pagination.list_call_get_all_results(
                     self.__regions[self.__home_region]['identity_client'].list_customer_secret_keys,
@@ -1996,11 +1996,11 @@ class CIS_Report:
 
                 return database_password
      ##########################################################################
-    # OCI Helper function to search for OCI resource type
+    # OCI Helper function to search for OCI resource type 
     ##########################################################################
 
     def __search_resource_in_region(self, resource: str, region_values: dict):
-
+   
         query = (
             f"query {resource} resources return allAdditionalFields "
             f"where compartmentId != '{self.__managed_paas_compartment_id}'"
@@ -2014,7 +2014,7 @@ class CIS_Report:
         return getattr(resp, "data", []) or []
 
     ##########################################################################
-    # Tenancy IAM Policies
+    # Tenancy IAM Policies 
     ##########################################################################
     def __identity_read_tenancy_policies(self):
         try:
@@ -2077,7 +2077,7 @@ class CIS_Report:
                     debug("__identity_read_dynamic_groups: reading dynamic groups" + str(dynamic_group.name))
                     record = oci.util.to_dict(dynamic_group)
                     record['deep_link'] = self.__generate_csv_hyperlink(deep_link, dynamic_group.name)
-                    record['domain_deeplink'] = None
+                    record['domain_deeplink'] = None 
                     record['domain_name'] = None,
                     record['domain_id'] = None,
                     self.__dynamic_groups.append(record)
@@ -2111,7 +2111,7 @@ class CIS_Report:
                 "Error in __identity_read_availability_domains: " + str(e.args))
 
     ##########################################################################
-    # Get Objects Store Buckets
+    # Get Objects Store Buckets 
     ##########################################################################
     def __os_read_buckets(self):
 
@@ -2177,7 +2177,7 @@ class CIS_Report:
             raise RuntimeError("Error in __os_read_buckets " + str(e.args))
 
     ############################################
-    # Load Block Volumes
+    # Load Block Volumes 
     ############################################
     def __block_volume_read_block_volumes(self):
         try:
@@ -2231,7 +2231,7 @@ class CIS_Report:
             raise RuntimeError("Error in __block_volume_read_block_volumes " + str(e.args))
 
     ############################################
-    # Load Boot Volumes
+    # Load Boot Volumes 
     ############################################
     def __boot_volume_read_boot_volumes(self):
         try:
@@ -2248,7 +2248,7 @@ class CIS_Report:
                             "deep_link": self.__generate_csv_hyperlink(deep_link, boot_volume.display_name),
                             "kms_key_id": boot_volume.additional_details['kmsKeyId'],
                             "lifecycle_state": boot_volume.lifecycle_state,
-                            "compartment_id": boot_volume.compartment_id,
+                            "compartment_id": boot_volume.compartment_id,                        
                             "size_in_gbs": boot_volume.additional_details['sizeInGBs'],
                             "size_in_mbs": boot_volume.additional_details['sizeInMBs'],
                             "availability_domain": boot_volume.availability_domain,
@@ -2284,7 +2284,7 @@ class CIS_Report:
             raise RuntimeError("Error in __boot_volume_read_boot_volumes " + str(e.args))
 
     ############################################
-    # Load FSS
+    # Load FSS 
     ############################################
     def __fss_read_fsss(self):
         try:
@@ -2341,7 +2341,7 @@ class CIS_Report:
             raise RuntimeError("Error in __fss_read_fsss " + str(e.args))
 
     ##########################################################################
-    # Network Security Groups
+    # Network Security Groups 
     ##########################################################################
     def __network_read_network_security_groups_rules(self):
         self.__network_security_groups = []
@@ -2403,7 +2403,7 @@ class CIS_Report:
                 "Error in __network_read_network_security_groups_rules " + str(e.args))
 
     ##########################################################################
-    # Network Security Lists
+    # Network Security Lists 
     ##########################################################################
     def __network_read_network_security_lists(self):
         # Looping Through Compartments Except Managed
@@ -2468,7 +2468,7 @@ class CIS_Report:
                 "Error in __network_read_network_security_lists " + str(e.args))
 
     ##########################################################################
-    # Network Subnets Lists
+    # Network Subnets Lists 
     ##########################################################################
     def __network_read_network_subnets(self):
         try:
@@ -2542,7 +2542,7 @@ class CIS_Report:
                 "Error in __network_read_network_subnets " + str(e.args))
 
     ##########################################################################
-    # Network VCNs Lists
+    # Network VCNs Lists 
     ##########################################################################
     def __network_read_network_vcns(self):
         try:
@@ -2554,7 +2554,7 @@ class CIS_Report:
                     deep_link = self.__oci_networking_uri + vcn.identifier + '?region=' + region_key
                     record = oci.util.to_dict(vcn)
                     record['deep_link'] = self.__generate_csv_hyperlink(deep_link, record['display_name'])
-                    record['subnets'] = {}
+                    record['subnets'] = {} 
                     record['network_security_groups'] = {}
                     record['security_lists'] = {}
                     # Adding VCN to VCN list
@@ -2567,7 +2567,7 @@ class CIS_Report:
                 "Error in __network_read_network_vcns " + str(e.args))
 
     ##########################################################################
-    # Network Capture Filters Dictionary
+    # Network Capture Filters Dictionary 
     ##########################################################################
     def __network_read_network_capturefilters(self):
         try:
@@ -2580,7 +2580,7 @@ class CIS_Report:
                     record = oci.util.to_dict(filter)
                     record['deep_link'] = self.__generate_csv_hyperlink(deep_link, record['display_name'])
 
-                    # Adding CaptureFilter to CaptureFilter Dict
+                    # Adding CaptureFilter to CaptureFilter Dict   
                     self.__network_capturefilters[filter.identifier] = record
 
             print("\tProcessed " + str(len(self.__network_capturefilters)) + " Network Capture Filters ")
@@ -2591,7 +2591,7 @@ class CIS_Report:
                 "Error in __network_read_network_capturefilters " + str(e.args))
 
     ##########################################################################
-    # Load DRG Attachments
+    # Load DRG Attachments 
     ##########################################################################
     def __network_read_drg_attachments(self):
         count_of_drg_attachments = 0
@@ -2674,7 +2674,7 @@ class CIS_Report:
                 "Error in __network_read_drg_attachments " + str(e.args))
 
     ##########################################################################
-    # Load DRGs
+    # Load DRGs 
     ##########################################################################
     def __network_read_drgs(self):
         try:
@@ -2755,7 +2755,7 @@ class CIS_Report:
                 "Error in __network_read_drgs " + str(e.args))
 
     ##########################################################################
-    # Load Network FastConnect
+    # Load Network FastConnect 
     ##########################################################################
     def __network_read_fastonnects(self):
         try:
@@ -2866,7 +2866,7 @@ class CIS_Report:
                 "Error in __network_read_fastonnects " + str(e.args))
 
     ##########################################################################
-    # Load IP Sec Connections
+    # Load IP Sec Connections 
     ##########################################################################
     def __network_read_ip_sec_connections(self):
         try:
@@ -2894,7 +2894,7 @@ class CIS_Report:
                             "number_tunnels_up": 0,
                             "tunnels_up": True,  # It is true unless I find out otherwise
                             "number_tunnels_bgp": 0,
-                            "tunnels_bgp": True, # It is true unless I find out otherwise
+                            "tunnels_bgp": True, # It is true unless I find out otherwise 
                             "notes": ""
                         }
                         # Getting Tunnel Data
@@ -2973,7 +2973,7 @@ class CIS_Report:
 
 
     ############################################
-    # Load Autonomous Databases
+    # Load Autonomous Databases 
     ############################################
     def __adb_read_adbs(self):
         try:
@@ -3024,7 +3024,7 @@ class CIS_Report:
             self.__errors.append({'id' : '__adb_read_adbs', 'error' : str(e)})
 
     ############################################
-    # Load Oracle Integration Cloud
+    # Load Oracle Integration Cloud 
     ############################################
     def __oic_read_oics(self):
         try:
@@ -3098,7 +3098,7 @@ class CIS_Report:
             raise RuntimeError("Error in __oic_read_oics " + str(e.args))
 
     ############################################
-    # Load Oracle Analytics Cloud
+    # Load Oracle Analytics Cloud 
     ############################################
     def __oac_read_oacs(self):
         try:
@@ -3164,7 +3164,7 @@ class CIS_Report:
             raise RuntimeError("Error in __oac_read_oacs " + str(e.args))
 
     ##########################################################################
-    # Events
+    # Events 
     ##########################################################################
     def __events_read_event_rules(self):
 
@@ -3196,7 +3196,7 @@ class CIS_Report:
             raise RuntimeError("Error in events_read_rules " + str(e.args))
 
     ##########################################################################
-    # Logging - Log Groups and Logs
+    # Logging - Log Groups and Logs 
     ##########################################################################
     def __logging_read_log_groups_and_logs(self):
 
@@ -3223,7 +3223,7 @@ class CIS_Report:
                         "notes" : ""
                     }
 
-                    try:
+                    try: 
                         logs = oci.pagination.list_call_get_all_results(
                             region_values['logging_client'].list_logs,
                             log_group_id=log_group.identifier
@@ -3265,7 +3265,7 @@ class CIS_Report:
                                             log_record["capture_filter"] = log.configuration.source.parameters["capture_filter"]
                                         else:
                                             log_record["capture_filter"] = None
-
+             
                                     elif log_record["lifecycle_state"] == "ACTIVE":
                                         log_record["source_category"] = log.log_type
                                         log_record["source_service"] = log.log_type
@@ -3274,10 +3274,10 @@ class CIS_Report:
                                 except Exception as e:
                                     print(log)
                                     print(e)
-
+                                
                                 #### TESTING SOMETHING NEW ####
 
-                                try:
+                                try: 
                                     ## Active means your logging
                                     if log_record['lifecycle_state'] == 'ACTIVE':
                                         if self.__all_logs:
@@ -3287,24 +3287,24 @@ class CIS_Report:
                                                 if log_record["source_category"] in self.__all_logs[log_record["source_service"]]:
                                                     debug("\t__logging_read_log_groups_and_logs: Adding log for existing service and category ")
                                                     self.__all_logs[log_record["source_service"]][log_record["source_category"]][log_record["source_resource"]] = log_record
-
+                                                        
                                                 else:
                                                     debug(f'\t__logging_read_log_groups_and_logs: Adding category {log_record["source_category"]}')
                                                     self.__all_logs[log_record["source_service"]][log_record["source_category"]] = {}
                                                     self.__all_logs[log_record["source_service"]][log_record["source_category"]][log_record["source_resource"]] = log_record
-
+                                                        
                                             else:
                                                 debug(f'\t__logging_read_log_groups_and_logs: Adding Service {log_record["source_service"]}, and category {log_record["source_category"]}')
                                                 self.__all_logs[log_record["source_service"]] = {}
                                                 self.__all_logs[log_record["source_service"]][log_record["source_category"]] = {}
                                                 self.__all_logs[log_record["source_service"]][log_record["source_category"]][log_record["source_resource"]] = log_record
-
+                                                    
                                         else:
                                             debug(f'\t__logging_read_log_groups_and_logs: Starting Dict: Adding Service {log_record["source_service"]}, and category {log_record["source_category"]}' )
                                             self.__all_logs[log_record["source_service"]] = {}
                                             self.__all_logs[log_record["source_service"]][log_record["source_category"]] = {}
                                             self.__all_logs[log_record["source_service"]][log_record["source_category"]][log_record["source_resource"]] = log_record
-
+                                                
 
                                 except Exception as e:
                                     print(f'\tFailed to parse log: {log_record["id"]}')
@@ -3333,7 +3333,7 @@ class CIS_Report:
                 "Error in __logging_read_log_groups_and_logs " + str(e.args))
 
     ##########################################################################
-    # Vault Keys
+    # Vault Keys 
     ##########################################################################
     def __kms_read_keys(self):
         debug("__kms_read_keys: Initiating")
@@ -3346,7 +3346,7 @@ class CIS_Report:
                 vaults_set = set()
                 for key in keys_data:
                     vaults_set.add(key.additional_details['vaultId'])
-
+                
                 for vault in vaults_set:
                     try:
                         debug("\t__kms_read_keys: Getting Vault details for Vault: " + str(vault))
@@ -3364,7 +3364,7 @@ class CIS_Report:
                         region_signer.region_name = region_key
                         region_config = self.__config
                         region_config['region'] = region_key
-                        self.__vaults[vault]['kms_client'] = oci.key_management.KmsManagementClient(config=region_config,
+                        self.__vaults[vault]['kms_client'] = oci.key_management.KmsManagementClient(config=region_config, 
                                                                                                     signer=region_signer,
                                                                                                     service_endpoint=vault_dict['management_endpoint'])
                         if self.__proxy:
@@ -3376,7 +3376,7 @@ class CIS_Report:
                         print(e)
                         self.__vaults[vault] = {"id" : vault, "keys" : [], "kms_client" : None}
                         self.__errors.append({"id" : vault, "error" : str(e) })
-
+                    
                     ### Getting Wrapping Key
                     try:
                         wrapping_key_id = self.__vaults[vault]['kms_client'].get_wrapping_key().data.id
@@ -3413,7 +3413,7 @@ class CIS_Report:
                             print(e)
                             key_record['currentKeyVersion_time_created'] = None
                             self.__errors.append({"id" : key.identifier, "error" : str(e) })
-
+                        
                         self.__vaults[key.additional_details['vaultId']]["keys"].append(key_record)
                         self.__kms_keys.append(key_record)
                     else:
@@ -3488,9 +3488,9 @@ class CIS_Report:
         # QUotas are only in the home region
         quota_data = self.__search_resource_in_region("quota", self.__regions[self.__home_region] )
         debug("\t__quota_read: Recieved " + str(len(quota_data)) + " quotas " + str(self.__regions[self.__home_region]['region_name']))
-        try:
+        try: 
             for quota in quota_data:
-                deep_link = self.__oci_quota_uri + quota.identifier + '?region=' + self.__regions[self.__home_region]['region_name']
+                deep_link = self.__oci_quota_uri + quota.identifier + '?region=' + self.__regions[self.__home_region]['region_name']                
                 record = {
                     "id": quota.identifier,
                     "deep_link": self.__generate_csv_hyperlink(deep_link, quota.identifier),
@@ -3540,7 +3540,7 @@ class CIS_Report:
 
         print("\tProcessed " + str(len(self.__cloud_guard_problems)) + " Cloud Guard Problems")
 
-
+    
     ##########################################################################
     # Cloud Guard Configuration
     ##########################################################################
@@ -3550,7 +3550,7 @@ class CIS_Report:
                 self.__tenancy.id).data
             debug("__cloud_guard_read_cloud_guard_configuration Cloud Guard Configuration is: " + str(self.__cloud_guard_config))
             self.__cloud_guard_config_status = self.__cloud_guard_config.status
-
+            
             print("\tProcessed Cloud Guard Configuration.")
             return self.__cloud_guard_config_status
 
@@ -3626,8 +3626,8 @@ class CIS_Report:
     def __identity_read_tenancy_password_policy(self):
         if self.__identity_domains_enabled:
             self.__tenancy_password_policy = None
-            return self.__tenancy_password_policy
-
+            return self.__tenancy_password_policy 
+        
         print("\tProcessed Tenancy Password Policy...")
 
         try:
@@ -3645,7 +3645,7 @@ class CIS_Report:
         return self.__tenancy_password_policy
 
     ##########################################################################
-    # Oracle Notifications Services for Subscriptions
+    # Oracle Notifications Services for Subscriptions 
     ##########################################################################
     def __ons_read_subscriptions(self):
         debug("__ons_read_subscriptions: Starting: ")
@@ -3713,7 +3713,7 @@ class CIS_Report:
             print("Error in __identity_read_tag_defaults " + str(e.args))
             self.__errors.append({'id' : '__identity_read_tag_defaults', 'error' : str(e)})
     ##########################################################################
-    # Get Service Connectors
+    # Get Service Connectors 
     ##########################################################################
     def __sch_read_service_connectors(self):
 
@@ -3839,7 +3839,7 @@ class CIS_Report:
         print("\tProcessed " + str(len(self.__resources_in_root_compartment)) + " resources in the root compartment")
         return self.__resources_in_root_compartment
 
-
+    
     ##########################################################################
     #  Gets a resource and it's additional fields via Search Servuce
     ##########################################################################
@@ -3852,17 +3852,17 @@ class CIS_Report:
                 query=query),
                 tenant_id=self.__tenancy.id
             ).data
-
+            
             return oci.util.to_dict(results)
         except Exception:
             debug("__search_query_resource_type: failed to get type: " + str(resource_type))
             return []
-
+    
     ##########################################################################
     # All Resources in Tenancy
     ##########################################################################
     def __search_resources_all_resources_in_tenancy(self):
-
+        
         for region_key, region_values in self.__regions.items():
             self.__all_resources_json[region_key] = {}
             try:
@@ -3875,18 +3875,18 @@ class CIS_Report:
 
                 for type in self.__all_resources_json[region_key]:
                     self.__all_resources_json[region_key][type] += self.__search_query_resource_type(type, region_values['search_client'])
-
+                    
             except Exception as e:
                 raise RuntimeError(
                     "Error in __search_resources_all_resources_in_tenancy " + str(e.args))
-
+        
         print("\tProcessed " + str(len(self.__all_resources_json)) + " resources in the tenancy")
-        # print(self.__all_resources_json)
+        # print(self.__all_resources_json)                        
         return self.__all_resources_json
-
+    
     ##########################################################################
     # Get Compute Instances
-    ##########################################################################
+    ##########################################################################  
     def __core_instance_read_compute(self):
         try:
                 # looping through regions
@@ -3906,7 +3906,7 @@ class CIS_Report:
                             full_record = oci.util.to_dict(instance_data)
                             #Remove extended_metadata and metadata fields
                             record = {k: v for k, v in full_record.items() if k not in ["metadata","extended_metadata"]}
-
+                            
                             record['deep_link'] = self.__generate_csv_hyperlink(deep_link, instance['display_name'])
                             record['error'] = ""
                             # self.__all_resources_json[region_key]['Instance'].append(record)
@@ -3934,9 +3934,9 @@ class CIS_Report:
     def __get_region_name_from_key(self,region_key):
         debug("__get_region_name_from_key")
         for key, region_values in self.__regions.items():
-            if region_values['region_key'].upper() == region_key.upper() or region_values['region_name'].upper() == region_key.upper():
+            if region_values['region_key'].upper() == region_key.upper() or region_values['region_name'].upper() == region_key.upper(): 
                 return region_values['region_name']
-
+    
     ##########################################################################
     # Query All certificates in the tenancy
     ##########################################################################
@@ -3978,21 +3978,21 @@ class CIS_Report:
             self.__errors.append({'id' : '__certificates_read_certificates', 'error' : str(e)})
 
         print("\tProcessed " + str(len(self.__raw_oci_certificates)) + " Certificates")
-
+    
     ##########################################################################
     # Query Services Limits
-    ##########################################################################
+    ##########################################################################  
     def __service_limits_utilization(self):
         debug("__service_limits_utilization: Starting")
-
+        
         service_limit_name_limit_value_mapping = {}
-
+        
         def regional_service_limits(oci_region):
 
             thread_pool = concurrent.futures.ThreadPoolExecutor(max_workers=10)
-
+                    
             for oci_service in oci_services:
-
+                
                 thread_pool.submit(service_limit_values, oci_service.name, oci_region)
 
             thread_pool.shutdown(wait=True)
@@ -4002,7 +4002,7 @@ class CIS_Report:
                 self.__regions[oci_region]['limits_client'].list_limit_values,
                 self.__tenancy.id, service_name).data
             service_limit_name_limit_value_mapping[oci_region][service_name] = oci_service_limit_values
-
+        
         def utilization_function(oci_region, service_name, limit_name, availability_domain):
 
                 try:
@@ -4053,26 +4053,26 @@ class CIS_Report:
             oci_services = oci.pagination.list_call_get_all_results(
                 self.__regions[self.__home_region]['limits_client'].list_services,
                     compartment_id=self.__tenancy.id).data
-
+                        
         except Exception as e:
             self.__errors.append({"id": "__service_limits_utilization", \
                           "error" : str(e)})
             raise RuntimeError(
                 "Error in __service_limits_utilization " + str(e))
-
+        
         for region_key in self.__regions.keys():
 
             regional_services={}
 
             for oci_service in oci_services:
-
+                
                 regional_services[oci_service.name]=None
-
+                        
             service_limit_name_limit_value_mapping[region_key] = regional_services
 
         regional_limit_threadpool = concurrent.futures.ThreadPoolExecutor(max_workers=len(self.__regions))
         service_limit_threadpool = concurrent.futures.ThreadPoolExecutor(max_workers=len(self.__regions))
-
+        
         for region_key in self.__regions.keys():
 
             # Get all OCI services
@@ -4120,7 +4120,7 @@ class CIS_Report:
 
 
     def __cis_check_iam_policies(self):
-
+        
         # 1.1 Check - Checking for policy statements that are not restricted to a service
         for policy in self.__policies:
             for statement in policy['statements']:
@@ -4183,7 +4183,7 @@ class CIS_Report:
                                     not(all(permission.upper() in clean_where_clause for permission in self.cis_iam_checks['1.15-storage-admin'][resource])):
                                     debug("__report_cis_analyze_tenancy_data CIS 1.15 no permissions to delete storage: " + str(policy['name']))
                                     pass
-                                # Checking if this is the Storage admin with allowed
+                                # Checking if this is the Storage admin with allowed 
                                 elif all(permission.upper() in clean_where_clause for permission in self.cis_iam_checks['1.15-storage-admin'][resource]) and \
                                     not(all(permission.upper() in clean_where_clause for permission in self.cis_iam_checks['1.15'][resource])):
                                     debug("__report_cis_analyze_tenancy_data CIS 1.15 storage admin policy is: " + str(policy['name']))
@@ -4215,7 +4215,7 @@ class CIS_Report:
         else:
             self.cis_foundations_benchmark_3_0['1.4']['Status'] = None
 
-        # 1.4, 1.5 and 1.6 Checking Identity Domains Password Policy for expiry less than 365 and
+        # 1.4, 1.5 and 1.6 Checking Identity Domains Password Policy for expiry less than 365 and 
         debug("__report_cis_analyze_tenancy_data: Identity Domains Enabled is: " + str(self.__identity_domains_enabled))
         if self.__identity_domains_enabled:
             for domain in self.__identity_domains:
@@ -4264,7 +4264,7 @@ class CIS_Report:
                 self.cis_foundations_benchmark_3_0['1.6']['Status'] = False
             else:
                 self.cis_foundations_benchmark_3_0['1.6']['Status'] = True
-
+            
             # Adding all identity domains to Total
             self.cis_foundations_benchmark_3_0['1.4']['Total'] = self.__identity_domains
             self.cis_foundations_benchmark_3_0['1.5']['Total'] = self.__identity_domains
@@ -4291,7 +4291,7 @@ class CIS_Report:
                             "user_name": user['name'],
                             "user_id": user['id'],
                             "key_id": key['id'],
-                            "domain_deeplink": user['domain_deeplink'],
+                            "domain_deeplink": user['domain_deeplink'], 
                             'fingerprint': key['fingerprint'],
                             # 'inactive_status': key['inactive_status'],
                             # 'lifecycle_state': key['lifecycle_state'],
@@ -4360,7 +4360,7 @@ class CIS_Report:
                 for key in user['database_passwords']:
                     if self.api_key_time_max_datetime >= datetime.datetime.strptime(key['time_created'], self.__iso_time_format):
                         self.cis_foundations_benchmark_3_0['1.11']['Status'] = False
-
+                        
                         finding = {
                             "user_name": user['name'],
                             "user_id": user['id'],
@@ -4375,7 +4375,7 @@ class CIS_Report:
 
                 # CIS Total 1.11 Adding - Keys to CIS Total
                     self.cis_foundations_benchmark_3_0['1.11']['Total'].append(key)
-
+                    
 
         # CIS 1.12 Active Admins with API keys
         # Iterating through all users to see if they have API Keys and if they are active users
@@ -4450,7 +4450,7 @@ class CIS_Report:
 
 
 
-        # CIS 1.17  Check - Ensure there is only one active API Key for any single OCI IAM user
+        # CIS 1.17  Check - Ensure there is only one active API Key for any single OCI IAM user 
         for user in self.__users:
             if user['api_keys'] and not(len(user['api_keys']) < 2):
                 self.cis_foundations_benchmark_3_0['1.17']['Findings'].append(user)
@@ -4461,7 +4461,7 @@ class CIS_Report:
             self.cis_foundations_benchmark_3_0['1.17']['Status'] = True
         # CIS Total 1.17 Adding - All IAM Policies for to CIS Total
         self.cis_foundations_benchmark_3_0['1.17']['Total'] = self.__users
-
+    
     def __cis_check_dynamic_groups(self):
         # CIS 1.14 Check - Ensure Dynamic Groups are used for OCI instances, OCI Cloud Databases and OCI Function to access OCI resources
         # Iterating through all dynamic groups ensure there are some for fnfunc, instance or autonomous.  Using reverse logic so starts as a false
@@ -4633,13 +4633,13 @@ class CIS_Report:
                     debug(f"__report_cis_analyze_tenancy_data {instance['display_name']} doesn't disable IMDSv1")
                     self.cis_foundations_benchmark_3_0['3.1']['Status'] = False
                     self.cis_foundations_benchmark_3_0['3.1']['Findings'].append(instance)
-
+                
                 # CIS Check 3.2 Secure Boot enabled
                 if instance['platform_config'] is None or not(instance['platform_config']['is_secure_boot_enabled']):
                     debug(f"__report_cis_analyze_tenancy_data {instance['display_name']} doesn't enable secure boot")
                     self.cis_foundations_benchmark_3_0['3.2']['Status'] = False
                     self.cis_foundations_benchmark_3_0['3.2']['Findings'].append(instance)
-
+                
                 # CIS Check 3.3 Encryption in Transit enabled
                 if instance['launch_options'] is None or not(instance['launch_options']['is_pv_encryption_in_transit_enabled']):
                     debug(f"__report_cis_analyze_tenancy_data {instance['display_name']} doesn't enable encryption in transit")
@@ -4669,7 +4669,7 @@ class CIS_Report:
                 self.cis_foundations_benchmark_3_0['4.2']['Status'] = True
             else:
                 self.cis_foundations_benchmark_3_0['4.2']['Findings'].append(sub)
-
+        
 
 
         # CIS Check 4.2 Total - All Subscriptions to CIS Total
@@ -4759,7 +4759,7 @@ class CIS_Report:
             else:
                 for region in non_compliant:
                     self.cis_foundations_benchmark_3_0[key]['Findings'].append({'region' : region})
-
+        
         ### Testing ###
         # CIS Check 4.13 - VCN FlowLog enable
         # Generate list of subnets IDs
@@ -4769,7 +4769,7 @@ class CIS_Report:
             try:
                 if self.__all_logs and 'flowlogs' in self.__all_logs and \
                 'vcn' in self.__all_logs['flowlogs'] and vcn_id in self.__all_logs['flowlogs']['vcn']:
-
+                    
                     debug(f"__report_cis_analyze_tenancy_data: Flowlogs checking VCN {vcn_id} for Subnet: {subnet['id']} ")
                     if self.__all_logs['flowlogs']['vcn'][vcn_id]['capture_filter']:
                         capture_filter_id = self.__all_logs['flowlogs']['vcn'][vcn_id]['capture_filter']
@@ -4784,14 +4784,14 @@ class CIS_Report:
                             self.cis_foundations_benchmark_3_0['4.13']['Findings'].append(subnet)
 
                 elif self.__all_logs and 'flowlogs' in self.__all_logs and \
-                    'subnet' in self.__all_logs['flowlogs'] and subnet['id'] in self.__all_logs['flowlogs']['subnet']:
-
+                    'subnet' in self.__all_logs['flowlogs'] and subnet['id'] in self.__all_logs['flowlogs']['subnet']: 
+                    
                     debug(f"__report_cis_analyze_tenancy_data: Flowlogs checking Subnet {subnet['id']} in subnet")
                     debug(self.__all_logs['flowlogs']['subnet'][subnet['id']]['capture_filter'])
                     if self.__all_logs['flowlogs']['subnet'][subnet['id']]['capture_filter']:
                         debug(f"__report_cis_analyze_tenancy_data: Flowlogs checking Subnet {subnet['id']} capture filter in subnet")
                         capture_filter_id = self.__all_logs['flowlogs']['subnet'][subnet['id']]['capture_filter']
-                        capture_filter = self.__network_capturefilters[capture_filter_id]
+                        capture_filter = self.__network_capturefilters[capture_filter_id]    
                         if not(self.all_traffic_rules[0] in capture_filter['additional_details']['flowLogCaptureFilterRules'] or \
                             self.all_traffic_rules[1] in capture_filter['additional_details']['flowLogCaptureFilterRules']):
                         # VCN is being logging but it is has a capture filter we need to check
@@ -4801,14 +4801,14 @@ class CIS_Report:
 
                 elif self.__all_logs and self.__all_logs['flowlogs'] and \
                 'all' in self.__all_logs['flowlogs'] and subnet['id'] in self.__all_logs['flowlogs']['all']:
-
+                    
                     debug(f"__report_cis_analyze_tenancy_data: Flowlogs checking Subnet {subnet['id']} in all")
                     debug(self.__all_logs['flowlogs']['all'][subnet['id']]['capture_filter'])
                     if self.__all_logs['flowlogs']['all'][subnet['id']]['capture_filter']:
                         debug(f"__report_cis_analyze_tenancy_data: Flowlogs checking Subnet {subnet['id']} capture filter in all")
 
                         capture_filter_id = self.__all_logs['flowlogs']['all'][subnet['id']]['capture_filter']
-                        capture_filter = self.__network_capturefilters[capture_filter_id]
+                        capture_filter = self.__network_capturefilters[capture_filter_id]    
                         if not(self.all_traffic_rules[0] in capture_filter['additional_details']['flowLogCaptureFilterRules'] or \
                             self.all_traffic_rules[1] in capture_filter['additional_details']['flowLogCaptureFilterRules']):
                         # VCN is being logging but it is has a capture filter we need to check
@@ -4822,7 +4822,7 @@ class CIS_Report:
                     self.cis_foundations_benchmark_3_0['4.13']['Findings'].append(subnet)
 
             except Exception as e:
-                self.cis_foundations_benchmark_3_0['4.13']['Status'] = False
+                self.cis_foundations_benchmark_3_0['4.13']['Status'] = False            
                 if ".capturefilter." in str(e):
                     print(f"Unable to read capturefilter rules for:  {str(e)}.\n*** Please ensure your auditor has permissions: 'to read capture-filters in tenancy. ***")
                     self.__errors.append({"id" : str(e), "error" : "Unable to read capturefilter rules *** Please ensure your auditor has permissions: 'to read capture-filters in tenancy'."})
@@ -4832,7 +4832,7 @@ class CIS_Report:
                     msg = f'Unable to process all logs and capture filter rules: {str(e)}'
                     print(msg)
                     self.__errors.append({"id": "__network_subnet_logs", "error": msg})
-
+        
         # CIS Check 4.13 Total - Adding All Subnets to total
         self.cis_foundations_benchmark_3_0['4.13']['Total'] = self.__network_subnets
 
@@ -4856,11 +4856,11 @@ class CIS_Report:
                         self.cis_foundations_benchmark_3_0['4.16']['Status'] = False
                         self.cis_foundations_benchmark_3_0['4.16']['Findings'].append(
                             key)
-                except Exception:
+                except Exception:    
                         self.cis_foundations_benchmark_3_0['4.16']['Status'] = False
                         self.cis_foundations_benchmark_3_0['4.16']['Findings'].append(
                             key)
-
+            
             # CIS Check 4.16 Total - Adding Key to total
             self.cis_foundations_benchmark_3_0['4.16']['Total'].append(key)
 
@@ -4868,7 +4868,7 @@ class CIS_Report:
         # Generating list of buckets names and need to make sure they have write level bucekt logs
         if self.__all_logs and 'objectstorage' in self.__all_logs and\
               'write' in self.__all_logs['objectstorage']:
-
+            
             for bucket in self.__buckets:
                 if not (bucket['name'] + "-" + bucket['region'] in self.__all_logs['objectstorage']['write']):
                     self.cis_foundations_benchmark_3_0['4.17']['Status'] = False
@@ -5002,10 +5002,10 @@ class CIS_Report:
                     "status": False
                 }
             }
-
-
+        
+    
     ##########################################################################
-    # OBP Budgets Check
+    # OBP Budgets Check 
     ##########################################################################
     def __obp_check_budget(self):
         if len(self.__budgets) > 0:
@@ -5018,23 +5018,23 @@ class CIS_Report:
                         if alert.type == "FORECAST":
                             self.obp_foundations_checks["Cost_Tracking_Budgets"]["Status"] = True
                             self.obp_foundations_checks["Cost_Tracking_Budgets"]["OBP"].append(budget)
-                            break
-                    else:
+                            break  
+                    else:  
                         self.obp_foundations_checks["Cost_Tracking_Budgets"]["Findings"].append(budget)
                 else:
                     self.obp_foundations_checks["Cost_Tracking_Budgets"]["Findings"].append(budget)
 
     #######################################
     # OBP Quotas Checks
-    #######################################
+    #######################################    
     def __obp_check_quotas(self):
         if self.__quotas:
             self.obp_foundations_checks['Quotas']['Status'] = True
             self.obp_foundations_checks['Quotas']['OBP'] = self.__quotas
-
+    
     #######################################
     # OBP Audit Logs to SIEM check
-    #######################################
+    #######################################    
     def __obp_check_audit_log_compartments(self):
         # Building a Hash Table of Parent Child Hierarchy for Audit
         dict_of_compartments = {}
@@ -5055,7 +5055,7 @@ class CIS_Report:
                         if source['compartment_id'] == self.__tenancy.id and source['log_group_id'].upper() == "_Audit_Include_Subcompartment".upper():
                             self.__obp_regional_checks[sch_values['region']]['Audit']['tenancy_level_audit'] = True
                             self.__obp_regional_checks[sch_values['region']]['Audit']['tenancy_level_include_sub_comps'] = True
-
+    
                         # Since it is not the Tenancy we should add the compartment to the list and check if sub compartment are included
                         elif source['log_group_id'].upper() == "_Audit_Include_Subcompartment".upper():
                             self.__obp_regional_checks[sch_values['region']]['Audit']['compartments'] += self.__get_children(source['compartment_id'], dict_of_compartments)
@@ -5064,7 +5064,7 @@ class CIS_Report:
                     except Exception:
                         # There can be empty log groups
                         pass
-
+    
         # Analyzing Service Connector Audit Logs to see if each region has all compartments
         for region_key, region_values in self.__obp_regional_checks.items():
             # Checking if I already found the tenancy ocid with all child compartments included
@@ -5078,20 +5078,20 @@ class CIS_Report:
                 else:
                     region_values['Audit']['tenancy_level_audit'] = True
                     region_values['Audit']['findings'] = []
-
+    
         # Consolidating Audit findings into the OBP Checks
         for region_key, region_values in self.__obp_regional_checks.items():
             # If this flag is set all compartments are not logged in region
             if not region_values['Audit']['tenancy_level_audit']:
                 self.obp_foundations_checks['SIEM_Audit_Log_All_Comps']['Status'] = False
-
+    
             # If this flag is set the region has the tenancy logging and all sub compartments flag checked
             if not region_values['Audit']['tenancy_level_include_sub_comps']:
                 self.obp_foundations_checks['SIEM_Audit_Incl_Sub_Comp']['Status'] = False
                 self.obp_foundations_checks['SIEM_Audit_Incl_Sub_Comp']['Findings'].append({"region_name": region_key})
             else:
                 self.obp_foundations_checks['SIEM_Audit_Incl_Sub_Comp']['OBP'].append({"region_name": region_key})
-
+    
             # Compartment Logs that are missed in the region
             for compartment in region_values['Audit']['findings']:
                 try:
@@ -5129,7 +5129,7 @@ class CIS_Report:
                 exists_already = list(filter(lambda source: source['id'] == record['id'] and source['region'] == record['region'], self.obp_foundations_checks['SIEM_Audit_Log_All_Comps']['Findings']))
                 if not exists_already:
                     self.obp_foundations_checks['SIEM_Audit_Log_All_Comps']['Findings'].append(record)
-
+    
             # Compartment logs that are not missed in the region
             for compartment in region_values['Audit']['compartments']:
                 try:
@@ -5167,10 +5167,10 @@ class CIS_Report:
                 exists_already = list(filter(lambda source: source['id'] == record['id'] and source['region'] == record['region'], self.obp_foundations_checks['SIEM_Audit_Log_All_Comps']['OBP']))
                 if not exists_already:
                     self.obp_foundations_checks['SIEM_Audit_Log_All_Comps']['OBP'].append(record)
-
+    
     #######################################
     # OBP Cloud Guard Check
-    #######################################
+    #######################################    
     def __obp_check_cloud_guard(self):
         #######################################
         # Cloud Guard Checks
@@ -5250,9 +5250,9 @@ class CIS_Report:
                 if self.obp_foundations_checks[key]['Findings']:
                     self.obp_foundations_checks[key]['Status'] = False
                 else:
-                    self.obp_foundations_checks[key]['Status'] = True
+                    self.obp_foundations_checks[key]['Status'] = True    
 
-
+      
     #######################################
     # OBP Networking Checks
     #######################################
@@ -5346,25 +5346,25 @@ class CIS_Report:
             # Checking if this there is a hub and spoke basically two VCNs to one DRG
             if not number_of_valid_connected_vcns >= 2:
                 self.obp_foundations_checks['Networking_Hub_Spoke']['Findings'].append(record)
-            else:
+            else: 
                 self.obp_foundations_checks['Networking_Hub_Spoke']['OBP'].append(record)
 
             # Checking if this DRG has been upgraded to Version 2
             if not drg_upgrade_status == "UPGRADED":
                 self.obp_foundations_checks["Networking_DRG_Upgraded"]["Findings"].append(record)
-            else:
+            else: 
                 self.obp_foundations_checks["Networking_DRG_Upgraded"]["OBP"].append(record)
 
           # Checking if this DRG IPSec connection has two connetions
             if not number_of_valid_site_to_site_connection >= 2:
                 self.obp_foundations_checks["Networking_IPSec_connections"]["Findings"].append(record)
-            else:
+            else: 
                 self.obp_foundations_checks["Networking_IPSec_connections"]["OBP"].append(record)
-
+          
           # Checking if this DRG IPSec connection has two connetions
             if not number_of_valid_bgp_site_to_site_connection >= 2:
                 self.obp_foundations_checks["Networking_IPSec_bgp"]["Findings"].append(record)
-            else:
+            else: 
                 self.obp_foundations_checks["Networking_IPSec_bgp"]["OBP"].append(record)
 
 
@@ -5374,21 +5374,21 @@ class CIS_Report:
             # I assume you are well connected in all regions if find one region that is not it fails
             self.obp_foundations_checks["Networking_Redudancy"]["Findings"] += region_values["Network_Connectivity"]["findings"]
             self.obp_foundations_checks["Networking_Redudancy"]["OBP"] += region_values["Network_Connectivity"]["drgs"]
-
+        
         for key in self.obp_foundations_checks.keys():
             if key.startswith("Networking_"):
                 if self.obp_foundations_checks[key]['Findings']:
                     self.obp_foundations_checks[key]['Status'] = False
                 else:
-                    self.obp_foundations_checks[key]['Status'] = True
+                    self.obp_foundations_checks[key]['Status'] = True    
 
     #######################################
     # OBP Certificate Expiry Check
-    #######################################
+    #######################################        
     def __obp_check_certificates(self):
         for cert in self.__raw_oci_certificates:
             debug("\t__obp_analyze_tenancy_data: Iterating through certificates")
-
+            
             try:
                 if cert['current_version_summary']['validity'] and \
                 datetime.datetime.strptime(self.get_date_iso_format(cert['current_version_summary']['validity']['time_of_validity_not_after']), self.__iso_time_format) >= self.cert_key_time_max_datetime:
@@ -5414,7 +5414,7 @@ class CIS_Report:
             cis_logged_subnets.add(subnet['id'])
         for subnet in self.cis_foundations_benchmark_3_0['4.13']['Total']:
             all_subnet_nets.add(subnet['id'])
-
+    
         list_of_properly_logged_subnets = all_subnet_nets - cis_logged_subnets
         # need to check for no logs
         for sch_id, sch_values in self.__service_connectors.items():
@@ -5430,19 +5430,19 @@ class CIS_Report:
                         for vcn_id, vcn_values in self.__network_vcns.items():
                             if subnet_id in vcn_values['subnets']:
                                 log_values = self.__all_logs['flowlogs']['vcn'][vcn_id]
-
+                    
                     log_id = log_values['id']
                     log_group_id = log_values['log_group_id']
                     log_record = {"sch_id": sch_id, "sch_name": sch_values['display_name'], "id": subnet_id}
-
+    
                     subnet_log_group_in_sch = list(filter(lambda source: source['log_group_id'] == log_group_id, sch_values['log_sources']))
                     subnet_log_in_sch = list(filter(lambda source: source['log_id'] == log_id, sch_values['log_sources']))
-
+    
                     if subnet_log_group_in_sch and not (subnet_log_in_sch):
                         self.__obp_regional_checks[sch_values['region']]['VCN']['subnets'].append(log_record)
                     elif subnet_log_in_sch:
                         self.__obp_regional_checks[sch_values['region']]['VCN']['subnets'].append(log_record)
-
+    
         for region_values in self.__obp_regional_checks.values():
             for finding in region_values['VCN']['subnets']:
                 logged_subnet = list(filter(lambda subnet: subnet['id'] == finding['id'], self.__network_subnets))
@@ -5453,12 +5453,12 @@ class CIS_Report:
                     record['sch_name'] = finding['sch_name']
                 if logged_subnet and not (existing_finding):
                     self.obp_foundations_checks['SIEM_VCN_Flow_Logging']['OBP'].append(record)
-
+    
         for finding in self.__network_subnets:
             logged_subnet = list(filter(lambda subnet: subnet['id'] == finding['id'], self.obp_foundations_checks['SIEM_VCN_Flow_Logging']['OBP']))
             if not (logged_subnet):
                 self.obp_foundations_checks['SIEM_VCN_Flow_Logging']['Findings'].append(finding)
-
+    
         if self.obp_foundations_checks['SIEM_VCN_Flow_Logging']['Findings']:
             self.obp_foundations_checks['SIEM_VCN_Flow_Logging']['Status'] = False
         else:
@@ -5483,7 +5483,7 @@ class CIS_Report:
 
                         bucket_log_group_in_sch = any(source['log_group_id'] == log_group_id and sch_values['region'] == log_region for source in sch_values['log_sources'])
                         bucket_log_in_sch = any(source['log_id'] == log_id and sch_values['region'] == log_region for source in sch_values['log_sources'])
-
+                        
                         # Checking if the Bucket's log group in is in SCH's log sources & the log_id is empty so it covers everything in the log group
                         if bucket_log_group_in_sch and not (bucket_log_in_sch):
                             self.__obp_regional_checks[sch_values['region']]['Write_Bucket']['buckets'].append(log_record)
@@ -5568,15 +5568,15 @@ class CIS_Report:
             self.obp_foundations_checks['SIEM_Read_Bucket_Logs']['Findings'] += self.__buckets
         else:
             self.obp_foundations_checks['SIEM_Read_Bucket_Logs']['Status'] = True
-
+    
     #######################################
     # OBP Subnet and Bucket Log Checks
     #######################################
     def __obp_check_log_retention(self):
         for log_group in self.__logging_list:
             for log in log_group['logs']:
-                required_keys = ['id', 'display_name', 'deep_link', 'compartment_id', 'is_enabled',
-                                 'lifecycle_state', 'log_group_id', 'log_type', 'retention_duration',
+                required_keys = ['id', 'display_name', 'deep_link', 'compartment_id', 'is_enabled', 
+                                 'lifecycle_state', 'log_group_id', 'log_type', 'retention_duration', 
                                  'time_created', 'time_last_modified', 'defined_tags', 'freeform_tags', 'region']
                 record = {key: log[key] for key in required_keys if key in log}
 
@@ -5584,12 +5584,12 @@ class CIS_Report:
                     self.obp_foundations_checks['Log_Retention']['Findings'].append(record)
                 else:
                     self.obp_foundations_checks['Log_Retention']['OBP'].append(record)
-
+        
         if self.obp_foundations_checks['Log_Retention']['Findings']:
             self.obp_foundations_checks['Log_Retention']['Status'] = False
         elif self.obp_foundations_checks['Log_Retention']['OBP']:
             self.obp_foundations_checks['Log_Retention']['Status'] = True
-
+    
     #######################################
     # OBP Account Lockout Duration 5 or more
     #######################################
@@ -5621,16 +5621,16 @@ class CIS_Report:
                 self.obp_foundations_checks['IAM_Account_Lockout']['OBP'].append(record)
             else:
                 self.obp_foundations_checks['IAM_Account_Lockout']['Findings'].append(record)
-
+        
         if self.obp_foundations_checks['IAM_Account_Lockout']['Findings']:
             self.obp_foundations_checks['IAM_Account_Lockout']['Status'] = False
         elif self.obp_foundations_checks['IAM_Account_Lockout']['OBP']:
             self.obp_foundations_checks['IAM_Account_Lockout']['Status'] = True
-
+    
 
     #######################################
     # OBP Service Limit Check
-    #######################################
+    #######################################    
     def __obp_check_close_service_limits(self):
         if True:
             for limit in self.__service_limits:
@@ -5639,14 +5639,14 @@ class CIS_Report:
                     self.obp_foundations_checks['Service_Limits']['Findings'].append(limit)
                 else:
                     self.obp_foundations_checks['Service_Limits']['OBP'].append(limit)
-
+            
             if self.obp_foundations_checks['Service_Limits']['Findings']:
                 self.obp_foundations_checks['Service_Limits']['Status'] = False
             elif self.obp_foundations_checks['Service_Limits']['OBP']:
                 self.obp_foundations_checks['Service_Limits']['Status'] = True
     #######################################
     # OBP ADB Checks
-    #######################################
+    #######################################    
     def __obp_check_adbs(self):
         for adb in self.__autonomous_databases:
             if not adb['is_mtls_connection_required']:
@@ -5661,13 +5661,13 @@ class CIS_Report:
             if not adb['private_endpoint_ip']:
                 self.obp_foundations_checks['ADB_Private_IP']['Findings'].append(adb)
             else:
-                self.obp_foundations_checks['ADB_Private_IP']['OBP'].append(adb)
+                self.obp_foundations_checks['ADB_Private_IP']['OBP'].append(adb)          
 
             if not adb['data_safe_status'] == "REGISTERED":
                 self.obp_foundations_checks['ADB_DataSafe']['Findings'].append(adb)
             else:
                 self.obp_foundations_checks['ADB_DataSafe']['OBP'].append(adb)
-
+            
             if not adb['customer_contacts']:
                 self.obp_foundations_checks['ADB_Contacts']['Findings'].append(adb)
             else:
@@ -5678,7 +5678,7 @@ class CIS_Report:
                 if self.obp_foundations_checks[key]['Findings']:
                     self.obp_foundations_checks[key]['Status'] = False
                 else:
-                    self.obp_foundations_checks[key]['Status'] = True
+                    self.obp_foundations_checks[key]['Status'] = True       
 
     ##########################################################################
     # OBP Check Aggregated Policy statements in all Compartment Chains
@@ -5699,19 +5699,19 @@ class CIS_Report:
                 cid = self.__raw_compartment[cid]['compartment_id']
             parts = [f"{self.__raw_compartment[x]['name']}({self.__raw_compartment[x]['statements_in_compartment']})" for x in reversed(path)]
             total = sum(self.__raw_compartment[x]['statements_in_compartment'] for x in path)
-
+             
             record = {
-                "total":total,
+                "total":total, 
                 "compartment_hierarchy": ' --> '.join(parts)
                 }
-
-            #Check compartment hierarchy total statements against the statement threshold.
+            
+            #Check compartment hierarchy total statements against the statement threshold. 
             policy_stmt_utilization_per_hierarchy = round((total*100.0)/policy_stmt_limit)
             if policy_stmt_utilization_per_hierarchy >= self.__service_utilization_limit or total >= policy_stmt_limit:
                 self.obp_foundations_checks['IAM_Stmt_Comp_Hierarchy_Count']['Findings'].append(record)
             else:
                 self.obp_foundations_checks['IAM_Stmt_Comp_Hierarchy_Count']['OBP'].append(record)
-
+            
             if self.obp_foundations_checks['IAM_Stmt_Comp_Hierarchy_Count']['Findings']:
                 self.obp_foundations_checks['IAM_Stmt_Comp_Hierarchy_Count']['Status'] = False
             elif self.obp_foundations_checks['IAM_Stmt_Comp_Hierarchy_Count']['OBP']:
@@ -5719,21 +5719,21 @@ class CIS_Report:
 
             self.__compartment_hierarchy_info.append(record)
 
-        #Check root compartment total statements against the statement threshold.
+        #Check root compartment total statements against the statement threshold. 
         policy_stmt_utilization_at_root = round((self.__raw_compartment[self.__tenancy.id]["statements_in_compartment"]*100.0)/policy_stmt_limit)
         record = {"Statements_at_root":self.__raw_compartment[self.__tenancy.id]["statements_in_compartment"]}
         if policy_stmt_utilization_at_root >= self.__service_utilization_limit or self.__raw_compartment[self.__tenancy.id]["statements_in_compartment"] >= policy_stmt_limit:
             self.obp_foundations_checks['IAM_Stmt_Root_Count']['Findings'].append(record)
         else:
             self.obp_foundations_checks['IAM_Stmt_Root_Count']['OBP'].append(record)
-
+        
         if self.obp_foundations_checks['IAM_Stmt_Root_Count']['Findings']:
             self.obp_foundations_checks['IAM_Stmt_Root_Count']['Status'] = False
         elif self.obp_foundations_checks['IAM_Stmt_Root_Count']['OBP']:
             self.obp_foundations_checks['IAM_Stmt_Root_Count']['Status'] = True
 
-
-
+        
+         
 
     ##########################################################################
     # Analyzes Tenancy Data for Oracle Best Practices Report
@@ -5742,7 +5742,7 @@ class CIS_Report:
         self.__obp_init_regional_checks()
         self.__obp_check_budget()
         self.__obp_check_audit_log_compartments()
-        self.__obp_check_cloud_guard()
+        self.__obp_check_cloud_guard()    
         self.__obp_check_networking()
         self.__obp_check_certificates()
         self.__obp_check_bucket_logs()
@@ -5752,7 +5752,7 @@ class CIS_Report:
         self.__obp_check_adbs()
         self.__obp_check_quotas()
         self.__obp_check_policy_statements_in_comp_chains()
-        self.__obp_check_iam_account_lockout()
+        self.__obp_check_iam_account_lockout() 
 
     ##########################################################################
     # Orchestrates data collection and CIS report generation
@@ -5780,7 +5780,7 @@ class CIS_Report:
                             / len(recommendation.get('Total') or []) * 100
                         )) if len(recommendation.get('Total') or []) > 0 else 0) + "%")
                 record = {
-                    "Recommendation #": f"{key}",
+                    "Recommendation #": f"{key}", 
                     "Section": recommendation['section'],
                     "Level": str(recommendation['Level']),
                     "Compliant": compliant_output if compliant_output != "Not Applicable" else "N/A",
@@ -5978,7 +5978,7 @@ class CIS_Report:
                         str_item = str(item[key])
                         items_to_redact = re.findall(self.__oci_ocid_pattern, str_item)
                         emails_to_redact = re.findall(self.__simple_email, str_item)
-                        items_to_redact += emails_to_redact
+                        items_to_redact += emails_to_redact                        
                         for redact_me in items_to_redact:
                             str_item = str_item.replace(redact_me, hashlib.sha256(str.encode(redact_me)).hexdigest())
 
@@ -6299,7 +6299,7 @@ class CIS_Report:
 
         thread_compartments.join()
         thread_cloud_guard_config.join()
-
+        
         thread_identity_domains = Thread(target=self.__identity_read_domains)
         thread_identity_domains.start()
         thread_identity_domains.join()
@@ -6309,7 +6309,7 @@ class CIS_Report:
         thread_identity_groups.join()
 
         print("\nProcessing Home Region resources...")
-
+        
         cis_home_region_functions = [
             self.__identity_read_users,
             self.__identity_read_tenancy_password_policy,
@@ -6575,13 +6575,13 @@ class CIS_Report:
             # if no data
             if len(data) == 0:
                 return None
-
+            
             # get the file name of the JSON
             file_path = self.__get_output_file_path(header, file_subject, '.json')
 
             # Serializing JSON to string
             json_object = json.dumps(data, indent=4)
-
+          
             # If this flag is set all OCIDs are Hashed to redact them
             if self.__redact_output:
                 items_to_redact = re.findall(self.__oci_ocid_pattern,json_object)
@@ -6594,16 +6594,16 @@ class CIS_Report:
             # Writing to json file
             with open(file_path, mode='w', newline='') as json_file:
                 json_file.write(json_object)
-
+            
             print("JSON: " + file_subject.ljust(22) + " --> " + file_path)
-
+            
             # Used by Upload
             return file_path
-
+        
         except Exception as e:
             raise Exception("Error in print_to_json_file: " + str(e.args))
-
-
+    
+        
     ##########################################################################
     # Orchestrates Data collection and reports
     ##########################################################################
@@ -6894,12 +6894,12 @@ def execute_report():
                         dest='is_instance_principals', help='Use Instance Principals for Authentication.')
     parser.add_argument('-dt', action='store_true', default=False,
                         dest='is_delegation_token', help='Use Delegation Token for Authentication in Cloud Shell.')
-    parser.add_argument('-st', action='store_true', default=False,
+    parser.add_argument('-st', action='store_true', default=False, 
                         dest='is_security_token', help='Authenticate using Security Token.')
     parser.add_argument('-v', action='store_true', default=False,
                         dest='version', help='Show the version of the script and exit.')
     parser.add_argument('--debug', action='store_true', default=False,
-                        dest='debug', help='Enables debugging messages printed to screen.')
+                        dest='debug', help='Enables debugging messages printed to screen.')    
     cmd = parser.parse_args()
 
     if cmd.version:
